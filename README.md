@@ -40,21 +40,34 @@ Its visual language draws from command consoles, HUD structures, recursive bluep
 ```text
 DIGITAL-ODYSSEY/
 ├── README.md                          # Main entry (RO/EN bridge)
-├── JOURNAL-EN.md                       # Bilingual learning journal (English)
-├── JOURNAL-RO.md                       # Bilingual learning journal (Romanian)
-├── docs/
-│   ├── legend-en.md                   # Comment tag legend (English)
-│   ├── legend-ro.md                   # Comment tag legend (Romanian)
-│   └── notes/                         # Captain's working notes (per-source sheets)
+├── JOURNAL-EN.md                      # Bilingual learning journal (English)
+├── JOURNAL-RO.md                      # Bilingual learning journal (Romanian)
+├── BACKLOG-EN.md                      # Ideas, postponed features, technical debt (English)
+├── BACKLOG-RO.md                      # The same register (Romanian)
+├── CULTURE-EN.md                      # The cultural references that shape the ship (English)
+├── CULTURE-RO.md                      # The same catalogue (Romanian)
+├── DEPLOY.md                          # How a change reaches the live site, and rollback
+├── Makefile                           # deploy, deploy-status, rollback
+├── CLAUDE.md                          # Notes for AI assistants working on the repository
+├── 404.html                           # The GitHub Pages 404 (no root index.html, by design)
+├── .nojekyll                          # Serve the files as they are (no Jekyll build)
+├── .github/
+│   └── workflows/                     # deploy.yml (publish to Pages), lint.yml (the four guards)
+├── docs/                              # The reference shelf, indexed in docs/README.md
+├── tools/                             # Checkers and tests, see tools/README.md
 ├── en/                                # English volume
-│   ├── README.md                      # English volume readme
+│   ├── README.md                      # A copy of this README
+│   ├── index.html                     # Volume entry / home
 │   ├── bibliography.html              # References and resources
+│   ├── bibliography.js                # Renders the bibliography from shared/data
 │   ├── recursive-blueprint.html       # Self-documenting code explorer
 │   ├── transmission.html              # The Astrogation Charter — the message in the bottle
 │   ├── vault.html                     # The Seldon Vault — the novel's sealed chamber
 │   ├── style.css                      # Local stylesheet
 │   ├── script.js                      # Interactive logic
 │   ├── favicon.svg                    # Brand icon
+│   ├── apple-touch-icon.png           # Home-screen icon
+│   ├── site.webmanifest               # Web app manifest
 │   ├── frontend/                      # Frontend chapter
 │   │   ├── html-log.html
 │   │   ├── css-log.html
@@ -85,26 +98,30 @@ DIGITAL-ODYSSEY/
 │       ├── deployment-pipeline-log.html
 │       ├── git-log.html
 │       └── github-log.html
-└── ro/                                # Romanian volume (mirrors en/)
-    ├── README.md                      # Romanian volume readme
-    ├── index.html
-    ├── bibliography.html
-    ├── recursive-blueprint.html
-    ├── transmission.html
-    ├── vault.html
-    ├── style.css
-    ├── script.js
-    ├── favicon.svg
-    ├── frontend/
-    ├── backend/
-    ├── database/
-    ├── data-bridge/
-    ├── ux/
-    └── delivery/
+├── ro/                                # Romanian volume (mirrors en/)
+│   ├── README.md                      # The Romanian translation of this README
+│   ├── index.html
+│   ├── bibliography.html
+│   ├── bibliography.js
+│   ├── recursive-blueprint.html
+│   ├── transmission.html
+│   ├── vault.html
+│   ├── style.css
+│   ├── script.js
+│   ├── favicon.svg
+│   ├── apple-touch-icon.png
+│   ├── site.webmanifest
+│   ├── frontend/
+│   ├── backend/
+│   ├── database/
+│   ├── data-bridge/
+│   ├── ux/
+│   └── delivery/
 └── shared/                            # Shared across both volumes
-    ├── README.md                      # What lives here and why
-    ├── assets/                        # icons, images, textures
-    └── data/                          # bibliography-links, navigation-map, volume-status
+    ├── README.md                      # What lives here and why (English)
+    ├── README-ro.md                   # The same, in Romanian
+    ├── assets/images/                 # Images: brand (link-preview card, icon master), screenshots
+    └── data/                          # bibliography-links, navigation-map, volume-status, vault-transmissions
 ```
 
 ## Current Scope
@@ -135,8 +152,11 @@ Then open the English or Romanian entry point locally with a development server 
 
 ## Deploy
 
-Production deploy is one command: `make deploy`. See [`DEPLOY.md`](./DEPLOY.md)
-for prerequisites and rollback steps.
+A change reaches the live site when its pull request is merged into `main`: the
+deploy workflow then publishes to GitHub Pages by itself. `make deploy-status` watches
+that run, and `make rollback` undoes the newest commit on `main` in an emergency.
+`make deploy` (a direct push) still exists, but it is not the normal path.
+See [`DEPLOY.md`](./DEPLOY.md) for prerequisites and rollback steps.
 
 ## Status
 

@@ -65,7 +65,8 @@ have.
 python3 tools/check-noopener.py --self-test
 ```
 
-`tools/fixtures/` holds markup with **known** violations — a plain one,
+`tools/fixtures/violations.html` and `violations.js` hold markup with
+**known** violations — a plain one,
 one wrapped across lines, one half-fixed with `rel="noopener"` only, one
 using single quotes, plus both JavaScript shapes — alongside two links
 that are correct and must *not* be reported.
@@ -202,6 +203,38 @@ calls `gh` hundreds of times in ten seconds.
 
 ---
 
+## `test-rollback.py` — the emergency-button drill
+
+`make rollback` reverts the newest commit on `main` and pushes, and the
+push redeploys the public site. Since pull requests are merged with
+*Create a merge commit*, that newest commit is usually a merge, and the
+first version ran a plain `git revert HEAD`, which git refuses on a merge.
+The button failed exactly when it was needed, and still exited 0
+(audit 2026-11-04, F10). `DEPLOY.md` (Rollback) lists what the target
+must do; this test proves each point.
+
+```bash
+python3 tools/test-rollback.py                    # the repo's Makefile
+python3 tools/test-rollback.py --makefile OTHER   # e.g. an old copy
+```
+
+It never touches GitHub or the real repository. Each scenario builds a
+throwaway world in a temporary folder: a bare repository that plays
+`origin` and a working clone of it, with the Makefile under test
+committed into the clone. A stand-in `gh` answers the `deploy-status`
+hand-over locally. Before every run the test checks that the clone's
+`origin` really is the temporary bare repo and refuses to go on
+otherwise: a rollback test that could push to the live site would be the
+incident it is meant to prevent. Each scenario checks the facts, not
+only the exit code: where `origin`'s `main` points afterwards, whether
+the files match the commit before the undone one, and which commit
+`deploy-status` was asked to watch.
+
+Like `test-deploy-status.py`, it is run by hand when the Makefile
+changes; it is not part of `lint.yml`.
+
+---
+
 ## `check-uc-banner.py` — the honesty gate
 
 Guards one rule, taken verbatim from `BACKLOG-EN.md` #008: **no log page
@@ -210,7 +243,8 @@ banner.**
 
 ### Why the rule exists
 
-The ship carries 46 log decks whose entries are still `Lorem ipsum`.
+Of the ship's 48 log decks, 26 still carry entries in `Lorem ipsum`
+(the count when this was written; `check-uc-banner.py -v` gives today's).
 That is fine — a vessel under construction is allowed to be under
 construction. What is not fine is a deck that *looks* finished: the
 layout is complete, the typography is confident, the paragraphs are the
@@ -306,6 +340,20 @@ Both run in `.github/workflows/lint.yml`. Both prefer git history for the
 richest sample but fall back to the working tree, because CI clones at
 depth 1 and a guard that errors in CI is a guard everyone learns to mute.
 
+### `test-uc-stale-control.py` — proving the STALE half bites
+
+```
+python3 tools/test-uc-stale-control.py
+```
+
+A negative control for the gate itself. It puts a banner back onto
+`en/delivery/git-log.html`, a deck whose prose is real and finished (the
+exact regression that once shipped 22 lying notices), runs
+`check-uc-banner.py`, and requires it to come back red with a `STALE`
+verdict. The page is restored afterwards either way. It runs in
+`lint.yml` right after the gate, so the claim "the gate fails in both
+directions" is demonstrated on every push, not just asserted.
+
 Two wordings are emitted, chosen per page by counting entries:
 
 - **full** — every entry on the deck is filler ("Nothing here is real
@@ -318,13 +366,14 @@ would be its own small dishonesty.
 
 ### The newline trap
 
-Four RO log pages are stored with **mixed CRLF / CR / LF** terminators.
+One RO log page, `ro/data-bridge/json-log.html`, is still stored with
+**mixed CRLF / CR / LF** terminators (when the trap was found, there were four).
 Python's text mode silently translates every terminator to `\n` on read,
 and writing that back rewrites *every line in the file* — turning a
 ten-line banner insertion into an eleven-hundred-line diff that buries
 the real change in review and in `git log -p`.
 
-Both this script's file I/O (`read_source` / `write_source`) uses
+This script's file I/O (`read_source` / `write_source`) uses
 `newline=""`, and the inserted block inherits the terminator its
 surrounding file uses. If you write another tool that edits these pages,
 do the same.
@@ -333,3 +382,28 @@ do the same.
 it rebuilds a file line-by-line, restoring HEAD's own terminator for
 every line that HEAD still contains, and refuses to write if the
 LF-normalised content would change by even one byte.
+
+```
+python3 tools/restore-eol.py            # report only
+python3 tools/restore-eol.py --apply    # write the repaired files
+```
+
+Its list of target files is fixed in the script: the four RO pages of the
+original incident. Edit the list before using it on any other file.
+
+---
+
+## What CI runs
+
+`.github/workflows/lint.yml` runs on every push to `main` and on every
+pull request:
+
+| Job | Steps |
+|---|---|
+| `noopener` | `check-noopener.py --self-test`, then `check-noopener.py` |
+| `under-construction` | `check-uc-banner.py`, `test-uc-stale-control.py`, `test-uc-prune-selftest.py`, `test-uc-prune-safety.py` |
+| `log-prose` | `check-log-prose.py --self-test`, `check-log-prose.py`, `inject_log_content.py --self-test` |
+| `parity` | `check-parity.py --self-test`, then `check-parity.py` |
+
+`test-deploy-status.py` and `test-rollback.py` are not in CI: they test
+the Makefile, and are run by hand when it changes.

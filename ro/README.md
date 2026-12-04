@@ -1,8 +1,12 @@
 # D::0dy55ey
 
+> Acest fișier este traducerea în română a [`README.md`](../README.md) din rădăcină, care este sursa. README-ul din rădăcină, copia lui din [`en/README.md`](../en/README.md) și această traducere se schimbă împreună, în același commit.
+
 > Un jurnal-interfață bilingv care cartografiază codul, structura și învățarea recursivă printr-un sistem web cinematic.
 
-English version: [README.md](../README.md) · Engleză: [`en/README.md`](../en/README.md)
+Versiunea engleză: [`README.md`](../README.md) · copia ei: [`en/README.md`](../en/README.md)
+
+EN: *D::0dy55ey* is a bilingual, experimental portfolio built at the intersection of technical documentation, learning journal and cinematic interface design.
 
 ## Prezentare generală
 
@@ -19,6 +23,12 @@ Funcționează ca o arhivă vie a explorării, în care codul, cercetarea, desig
 
 Limbajul său vizual se inspiră din console de comandă, structuri HUD, blueprint-uri recursive și o logică de navigație cinematică, transformând documentația într-o parte a experienței. Designul este inspirat de filosofia explorării, astronomie, astrofizică, literatură, artă, fotografie, muzică, cinema și operele care conturează tonul contemplativ și tehnic al proiectului — cu `Solaris` ca referință atmosferică centrală.
 
+## Trei piloni
+
+- **Pilonul tehnic** — informatică, logică, arhitectură web, disciplina implementării. A scrie cod care funcționează, care este curat și care respectă standardele.
+- **Pilonul didactic** — pedagogie, teoria învățării, transmiterea limpede a cunoașterii. A face codul explicabil din interior, astfel încât fișierele-sursă să predea în timp ce documentează.
+- **Pilonul narativ** — cultură umanistă, atmosferă literară, imaginație artistică. A transforma o interfață tehnică într-un spațiu care spune povestea unei explorări și a unei descoperiri.
+
 ## Obiective principale
 
 - Construirea unui spațiu de proiect bilingv în engleză și română.
@@ -31,22 +41,35 @@ Limbajul său vizual se inspiră din console de comandă, structuri HUD, bluepri
 
 ```text
 DIGITAL-ODYSSEY/
-├── README.md                          # Punct de intrare principal (EN)
-├── JOURNAL-EN.md                       # Jurnal de învățare bilingv (engleză)
-├── JOURNAL-RO.md                       # Jurnal de învățare bilingv (română)
-├── docs/
-│   ├── legend-en.md                   # Legendă etichete comentarii (engleză)
-│   ├── legend-ro.md                   # Legendă etichete comentarii (română)
-│   └── notes/                         # Notele de lucru ale căpitanului (foi per sursă)
+├── README.md                          # Punct de intrare principal (punte EN/RO)
+├── JOURNAL-EN.md                      # Jurnal de învățare bilingv (engleză)
+├── JOURNAL-RO.md                      # Jurnal de învățare bilingv (română)
+├── BACKLOG-EN.md                      # Idei, funcționalități amânate, datorie tehnică (engleză)
+├── BACKLOG-RO.md                      # Același registru (română)
+├── CULTURE-EN.md                      # Referințele culturale care modelează nava (engleză)
+├── CULTURE-RO.md                      # Același catalog (română)
+├── DEPLOY.md                          # Cum ajunge o schimbare pe site-ul public, și rollback-ul
+├── Makefile                           # deploy, deploy-status, rollback
+├── CLAUDE.md                          # Note pentru asistenții AI care lucrează în repository
+├── 404.html                           # Pagina 404 a GitHub Pages (fără index.html în rădăcină, intenționat)
+├── .nojekyll                          # Fișierele se servesc așa cum sunt (fără build Jekyll)
+├── .github/
+│   └── workflows/                     # deploy.yml (publicarea pe Pages), lint.yml (cei patru paznici)
+├── docs/                              # Raftul de referință, cu indexul în docs/README-ro.md
+├── tools/                             # Verificatoare și teste, vezi tools/README.md
 ├── en/                                # Volumul englez
-│   ├── README.md                      # README-ul volumului englez
+│   ├── README.md                      # O copie a README-ului din rădăcină
+│   ├── index.html                     # Intrarea în volum / pagina principală
 │   ├── bibliography.html              # Referințe și resurse
+│   ├── bibliography.js                # Construiește bibliografia din shared/data
 │   ├── recursive-blueprint.html       # Explorer de cod auto-documentat
-│   ├── transmission.html              # Manifestul proiectului / jurnal de semnale
+│   ├── transmission.html              # Carta de Astronavigație — mesajul din sticlă
 │   ├── vault.html                     # Seiful lui Seldon — camera sigilată a romanului
 │   ├── style.css                      # Foaie de stil locală
 │   ├── script.js                      # Logică interactivă
 │   ├── favicon.svg                    # Iconiță de brand
+│   ├── apple-touch-icon.png           # Iconița pentru ecranul principal
+│   ├── site.webmanifest               # Manifestul aplicației web
 │   ├── frontend/                      # Capitolul frontend
 │   │   ├── html-log.html
 │   │   ├── css-log.html
@@ -77,26 +100,30 @@ DIGITAL-ODYSSEY/
 │       ├── deployment-pipeline-log.html
 │       ├── git-log.html
 │       └── github-log.html
-└── ro/                                # Volumul român (oglindă pentru en/)
-    ├── README.md                      # README-ul volumului român
-    ├── index.html
-    ├── bibliography.html
-    ├── recursive-blueprint.html
-    ├── transmission.html              # Carta de Astronavigație (mesajul din sticlă, ZIUA 00)
-    ├── vault.html                     # Seiful lui Seldon — camera sigilată a romanului
-    ├── style.css
-    ├── script.js
-    ├── favicon.svg
-    ├── frontend/
-    ├── backend/
-    ├── database/
-    ├── data-bridge/
-    ├── ux/
-    └── delivery/
+├── ro/                                # Volumul român (oglindă pentru en/)
+│   ├── README.md                      # Acest fișier: traducerea în română a README-ului din rădăcină
+│   ├── index.html
+│   ├── bibliography.html
+│   ├── bibliography.js
+│   ├── recursive-blueprint.html
+│   ├── transmission.html
+│   ├── vault.html
+│   ├── style.css
+│   ├── script.js
+│   ├── favicon.svg
+│   ├── apple-touch-icon.png
+│   ├── site.webmanifest
+│   ├── frontend/
+│   ├── backend/
+│   ├── database/
+│   ├── data-bridge/
+│   ├── ux/
+│   └── delivery/
 └── shared/                            # Partajat între ambele volume
-    ├── README.md                      # Ce se află aici și de ce
-    ├── assets/                        # iconițe, imagini, texturi
-    └── data/                          # bibliography-links, navigation-map, volume-status
+    ├── README.md                      # Ce se află aici și de ce (engleză)
+    ├── README-ro.md                   # Același lucru, în română
+    ├── assets/images/                 # Imagini: brand (cardul de previzualizare, masterul iconiței), capturi de ecran
+    └── data/                          # bibliography-links, navigation-map, volume-status, vault-transmissions
 ```
 
 ## Aria actuală
@@ -124,6 +151,14 @@ cd digital-odyssey
 ```
 
 Apoi deschide punctul de intrare în engleză sau română local, cu un server de development precum Live Server în VS Code.
+
+## Publicare (deploy)
+
+O schimbare ajunge pe site-ul public atunci când pull request-ul ei este unit (merge) în `main`:
+workflow-ul de deploy publică apoi singur pe GitHub Pages. `make deploy-status` urmărește
+acea rulare, iar `make rollback` anulează, în caz de urgență, cel mai nou commit de pe `main`.
+`make deploy` (un push direct) există încă, dar nu mai este calea obișnuită.
+Vezi [`DEPLOY.md`](../DEPLOY.md) pentru cerințe și pașii de rollback.
 
 ## Status
 

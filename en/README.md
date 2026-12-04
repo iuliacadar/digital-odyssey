@@ -1,5 +1,7 @@
 # D::0dy55ey
 
+> This file is a copy of the root [`README.md`](../README.md), which is the source. The root README, this copy and its Romanian translation, [`ro/README.md`](../ro/README.md), change together, in the same commit.
+
 > A bilingual interface-journal mapping code, structure, and recursive learning through a cinematic web system.
 
 Romanian version: [`ro/README.md`](../ro/README.md)
@@ -21,6 +23,12 @@ It functions as a living archive of exploration, where code, research, interface
 
 Its visual language draws from command consoles, HUD structures, recursive blueprints, and cinematic navigation logic, turning documentation into part of the experience itself. The design is inspired by the philosophy of exploration, astronomy, astrophysics, literature, art, photography, music, cinema, and the works that shape the contemplative and technical tone of the project — with `Solaris` as a central atmospheric reference.
 
+## Three Pillars
+
+- **Technical pillar** — computer science, logic, web architecture, implementation discipline. Writing code that works, that is clean, and that follows standards.
+- **Didactic pillar** — pedagogy, learning theory, clear transfer of knowledge. Making code explainable from within so that the source files teach as they document.
+- **Narrative pillar** — humanistic culture, literary atmosphere, artistic imagination. Turning a technical interface into a space that tells a story of exploration and discovery.
+
 ## Core Goals
 
 - Build a bilingual project space in English and Romanian.
@@ -34,21 +42,34 @@ Its visual language draws from command consoles, HUD structures, recursive bluep
 ```text
 DIGITAL-ODYSSEY/
 ├── README.md                          # Main entry (RO/EN bridge)
-├── JOURNAL-EN.md                       # Bilingual learning journal (English)
-├── JOURNAL-RO.md                       # Bilingual learning journal (Romanian)
-├── docs/
-│   ├── legend-en.md                   # Comment tag legend (English)
-│   ├── legend-ro.md                   # Comment tag legend (Romanian)
-│   └── notes/                         # Captain's working notes (per-source sheets)
+├── JOURNAL-EN.md                      # Bilingual learning journal (English)
+├── JOURNAL-RO.md                      # Bilingual learning journal (Romanian)
+├── BACKLOG-EN.md                      # Ideas, postponed features, technical debt (English)
+├── BACKLOG-RO.md                      # The same register (Romanian)
+├── CULTURE-EN.md                      # The cultural references that shape the ship (English)
+├── CULTURE-RO.md                      # The same catalogue (Romanian)
+├── DEPLOY.md                          # How a change reaches the live site, and rollback
+├── Makefile                           # deploy, deploy-status, rollback
+├── CLAUDE.md                          # Notes for AI assistants working on the repository
+├── 404.html                           # The GitHub Pages 404 (no root index.html, by design)
+├── .nojekyll                          # Serve the files as they are (no Jekyll build)
+├── .github/
+│   └── workflows/                     # deploy.yml (publish to Pages), lint.yml (the four guards)
+├── docs/                              # The reference shelf, indexed in docs/README.md
+├── tools/                             # Checkers and tests, see tools/README.md
 ├── en/                                # English volume
-│   ├── README.md                      # English volume readme
+│   ├── README.md                      # A copy of this README
+│   ├── index.html                     # Volume entry / home
 │   ├── bibliography.html              # References and resources
+│   ├── bibliography.js                # Renders the bibliography from shared/data
 │   ├── recursive-blueprint.html       # Self-documenting code explorer
-│   ├── transmission.html              # The Astrogation Charter (message in the bottle, DAY 00)
+│   ├── transmission.html              # The Astrogation Charter — the message in the bottle
 │   ├── vault.html                     # The Seldon Vault — the novel's sealed chamber
 │   ├── style.css                      # Local stylesheet
 │   ├── script.js                      # Interactive logic
 │   ├── favicon.svg                    # Brand icon
+│   ├── apple-touch-icon.png           # Home-screen icon
+│   ├── site.webmanifest               # Web app manifest
 │   ├── frontend/                      # Frontend chapter
 │   │   ├── html-log.html
 │   │   ├── css-log.html
@@ -79,26 +100,30 @@ DIGITAL-ODYSSEY/
 │       ├── deployment-pipeline-log.html
 │       ├── git-log.html
 │       └── github-log.html
-└── ro/                                # Romanian volume (mirrors en/)
-    ├── README.md                      # Romanian volume readme
-    ├── index.html
-    ├── bibliography.html
-    ├── recursive-blueprint.html
-    ├── transmission.html
-    ├── vault.html
-    ├── style.css
-    ├── script.js
-    ├── favicon.svg
-    ├── frontend/
-    ├── backend/
-    ├── database/
-    ├── data-bridge/
-    ├── ux/
-    └── delivery/
+├── ro/                                # Romanian volume (mirrors en/)
+│   ├── README.md                      # The Romanian translation of this README
+│   ├── index.html
+│   ├── bibliography.html
+│   ├── bibliography.js
+│   ├── recursive-blueprint.html
+│   ├── transmission.html
+│   ├── vault.html
+│   ├── style.css
+│   ├── script.js
+│   ├── favicon.svg
+│   ├── apple-touch-icon.png
+│   ├── site.webmanifest
+│   ├── frontend/
+│   ├── backend/
+│   ├── database/
+│   ├── data-bridge/
+│   ├── ux/
+│   └── delivery/
 └── shared/                            # Shared across both volumes
-    ├── README.md                      # What lives here and why
-    ├── assets/                        # icons, images, textures
-    └── data/                          # bibliography-links, navigation-map, volume-status
+    ├── README.md                      # What lives here and why (English)
+    ├── README-ro.md                   # The same, in Romanian
+    ├── assets/images/                 # Images: brand (link-preview card, icon master), screenshots
+    └── data/                          # bibliography-links, navigation-map, volume-status, vault-transmissions
 ```
 
 ## Current Scope
@@ -126,6 +151,14 @@ cd digital-odyssey
 ```
 
 Then open the English or Romanian entry point locally with a development server such as Live Server in VS Code.
+
+## Deploy
+
+A change reaches the live site when its pull request is merged into `main`: the
+deploy workflow then publishes to GitHub Pages by itself. `make deploy-status` watches
+that run, and `make rollback` undoes the newest commit on `main` in an emergency.
+`make deploy` (a direct push) still exists, but it is not the normal path.
+See [`DEPLOY.md`](../DEPLOY.md) for prerequisites and rollback steps.
 
 ## Status
 
