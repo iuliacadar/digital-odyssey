@@ -82,7 +82,7 @@ jobs:
       # @reason: --prune edits pages that other work is actively writing, so
       #   "it removed the banner" is not a sufficient claim: it must remove
       #   NOTHING ELSE. These two run together deliberately — the safety
-      #   proof shows the removal is surgical across all 46 banner pages, and
+      #   proof shows the removal is surgical on every banner page, and
       #   the self-test shows that proof can still fail, by injecting three
       #   real faults (newline normalisation, over-eager line deletion, a
       #   half-removed banner) and requiring each to be caught. A safety

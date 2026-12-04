@@ -150,7 +150,7 @@ git clone https://github.com/iuliacadar/digital-odyssey.git
 cd digital-odyssey
 ```
 
-Apoi deschide punctul de intrare în engleză sau română local, cu un server de development precum Live Server în VS Code.
+Apoi deschide local punctul de intrare, în engleză sau în română, cu un server de dezvoltare precum Live Server din VS Code.
 
 ## Publicare (deploy)
 
@@ -171,10 +171,10 @@ Căpitanul din spatele acestei console a început să cartografieze cosmosul dig
 
 **Iulia Cadar** — Căpitan al acestei nave, rătăcitoare a planurilor cosmice.
 
-Prin formație: o filosoafă care a studiat arhitecturile stranii ale spațiului narativ în literatura americană (weird tales, masterat). Prin expediția actuală: o programatoare care cartografiază peisajele logice ale frontend-ului, backend-ului, bazelor de date și deployment-ului — câte un commit la un moment dat.
+Prin formație: o filosoafă care a studiat arhitecturile stranii ale spațiului narativ în literatura americană (weird tales, masterat). Prin expediția actuală: o programatoare care cartografiază peisajele logice ale frontend-ului, backend-ului, bazelor de date și deployment-ului — commit cu commit.
 
 Această navă este jurnalul ei de bord, laboratorul ei și scrisoarea ei de dragoste către arta de a învăța cu voce tare.
 
 ## Licență
 
-În prezent, acest proiect nu are o licență adăugată. O licență va fi inclusă într-un update viitor.
+În prezent, acest proiect nu are o licență adăugată. O licență va fi inclusă într-o actualizare viitoare.

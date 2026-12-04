@@ -1,7 +1,7 @@
 # shared/ — Resurse partajate de ambele volume lingvistice
 
 Resurse și date structurate destinate **ambelor** volume (`en/` și `ro/`).
-Nimic de aici nu este specific unei limbi; orice lucru care diferă per limbă
+Nimic de aici nu este specific unei limbi; orice lucru care diferă de la o limbă la alta
 stă în propriul folder al volumului respectiv. Păstrarea stratului partajat separat
 previne duplicarea și menține fiecare volum autosuficient.
 
@@ -17,16 +17,16 @@ shared/
 │           ├── html/              #   Capturi din capitolul HTML (ex. charset1024bytes_rule.png)
 │           └── delivery/          #   Capturi din capitolul Delivery (ex. istoric git)
 └── data/                          # Date structurate partajate, citite de JS
-    ├── bibliography-links.json    # Lista de referințe partajată (index ↔ bibliografie)
+    ├── bibliography-links.json    # Catalogul de referințe; citit doar de bibliography.js din en/ și ro/ (paginile Bibliografie)
     ├── navigation-map.json        # Harta site-ului / structura de navigație partajată (deocamdată goală)
-    ├── volume-status.json         # Statusul de completare / progres per volum (deocamdată gol)
+    ├── volume-status.json         # Stadiul de completare / progresul fiecărui volum (deocamdată gol)
     └── vault-transmissions.json   # Seiful lui Seldon: capsulele romanului + testele Nav-Gate
 ```
 
 ## Convenții
 
-- Referiți o resursă partajată dintr-un volum ca `../shared/<cale>`.
-- Adăugați imagini pentru o pagină de jurnal sub `assets/images/prt-sc/<capitol>/`
+- Dintr-un volum, trimiteți la o resursă partajată prin `../shared/<cale>`.
+- Adăugați imagini pentru o pagină de jurnal în `assets/images/prt-sc/<capitol>/`
   pentru ca capturile să rămână grupate pe temă.
 - `bibliography-links.json` și `vault-transmissions.json` conțin date reale.
   `navigation-map.json` și `volume-status.json` sunt încă fișiere goale, locțiitori
