@@ -17,7 +17,7 @@ shared/
 │           ├── html/              #   HTML chapter captures (e.g. charset1024bytes_rule.png)
 │           └── delivery/          #   Delivery chapter captures (e.g. git history)
 └── data/                          # Machine-readable shared data, read by JS
-    ├── bibliography-links.json    # Shared reference list (index ↔ bibliography)
+    ├── bibliography-links.json    # The reference catalogue; read only by bibliography.js in en/ and ro/ (the Bibliography pages)
     ├── navigation-map.json        # Site map / nav structure shared across volumes (empty for now)
     ├── volume-status.json         # Completion / progress status per volume (empty for now)
     └── vault-transmissions.json   # The Seldon Vault: novel capsules + Nav-Gate quizzes

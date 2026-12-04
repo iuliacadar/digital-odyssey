@@ -22,13 +22,13 @@ coloana Fișiere dă numele reale.
 | Registrul costurilor | Cât a costat călătoria, rundă cu rundă, la prețurile API-ului: tabelele, totalurile și metoda, ținute de Intendent; rândurile *Jurnalul combustibilului* din jurnal trimit aici | `ledger/cost-ledger.md` / `ledger/cost-ledger-ro.md` |
 | Audituri | Audituri datate, doar în citire, ale întregului repository; fiecare spune ce commit a auditat | `audits/` (doar în engleză) |
 | Ciorne | Ciorne de lucru, nu text final (de exemplu retușul ZILEI 22, punctul 011 din BACKLOG) | `drafts/day22-draft-en.md` / `drafts/day22-draft-ro.md` |
-| Note | Notele de lucru ale căpitanului, câte o foaie per sursă și per capitol, și biblioteca de resurse (registrul tuturor surselor); materia brută pentru paginile `*-log.html` | `notes/` (vezi propriul README) |
+| Note | Notele de lucru ale căpitanului, câte o foaie pentru fiecare sursă și fiecare capitol, și biblioteca de resurse (registrul tuturor surselor); materia brută pentru paginile `*-log.html` | `notes/` (vezi propriul README) |
 
 ## Convenții
 
-- Referiți un document din rădăcina proiectului sau dintr-un volum ca `docs/<fișier>`.
+- Din rădăcina proiectului sau dintr-un volum, trimiteți la un document prin `docs/<fișier>`.
 - Fiecare document nou de referință se adaugă ca pereche EN/RO, tradus integral.
-- Mențineți acest tabel sincronizat când un document este adăugat sau redenumit.
+- Țineți acest tabel la zi când un document este adăugat sau redenumit.
   `README.md`-ul din rădăcină trimite aici în loc să enumere fiecare document, așa că
   acesta este tabelul de actualizat.
 
