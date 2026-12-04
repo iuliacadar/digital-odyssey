@@ -14,23 +14,19 @@ source, kept in the folder of its chapter:
 docs/notes/
 ├── README.md          <- this file, the room's signpost
 ├── _template-source-notes.md
+├── resource-library.md     <- the ledger of every source, consulted or queued
+├── resource-library-ro.md  <- the same ledger, in Romanian
 ├── html/              <- HTML chapter
 │   ├── khan-academy-intro-html-css.md
 │   └── ... (one file per source, as they are consulted)
-├── css/               <- CSS chapter
-├── javascript/        <- JavaScript chapter
 ├── typescript/        <- TypeScript chapter
-├── react/             <- React chapter
-├── angular/           <- Angular chapter
 ├── backend/           <- Backend chapter
-├── sql/               <- SQL (relational) chapter
-├── nosql/             <- NoSQL chapter
-├── json/              <- JSON / data-bridge chapter
-├── ux/                <- UX chapter
-└── delivery/          <- Deployment / Git / GitHub chapter
+└── database/          <- Database chapter (SQL and NoSQL)
 ```
 
-The table below is the chapter index; the folders hold only note sheets.
+A chapter folder is created with its first sheet, so only four exist so far.
+The table below is the chapter index, including the chapters that have no folder
+yet; the folders hold only note sheets.
 
 Rules of the sheet:
 
@@ -59,18 +55,17 @@ whenever a better arrangement emerges.
 
 | Folder | Chapter | Source sheets | Status |
 |---|---|---|---|
-| `html/` | HTML | Khan Academy (starting) | notes in progress |
-| `css/` | CSS | — | not begun |
-| `javascript/` | JavaScript | — | not begun |
-| `react/` | React | — | not begun |
-| `angular/` | Angular | — | not begun |
-| `backend/` | Backend | MDN — Introduction to the server side, web.dev — Rendering on the Web | not begun |
-| `sql/` | SQL (relational) | — | not begun |
-| `nosql/` | NoSQL | — | not begun |
-| `json/` | JSON / data bridge | — | not begun |
-| `typescript/` | TypeScript | Handbook, Total TypeScript, Deep Dive, Type Challenges | not begun |
-| `ux/` | UX | — | not begun |
-| `delivery/` | Delivery (Git, GitHub, pipeline) | — | not begun |
+| `html/` | HTML | Khan Academy — Intro to HTML/CSS | in progress |
+| — | CSS | — | not begun (no folder yet) |
+| — | JavaScript | — | not begun (no folder yet) |
+| `typescript/` | TypeScript | Handbook, Total TypeScript, Deep Dive, Type Challenges | queued |
+| — | React | — | not begun (no folder yet) |
+| — | Angular | — | not begun (no folder yet) |
+| `backend/` | Backend | MDN — Introduction to the server side, web.dev — Rendering on the Web | not started |
+| `database/` | Database (SQL and NoSQL) | Khan Academy — Intro to SQL (in progress); C. J. Date — *An Introduction to Database Systems*, Hernandez — *Database Design for Mere Mortals*, GeeksforGeeks — Introduction of ER Model (queued) | in progress |
+| — | JSON / data bridge | — | not begun (no folder yet) |
+| — | UX | — | not begun (no folder yet) |
+| — | Delivery (Git, GitHub, pipeline) | — | not begun (no folder yet) |
 
 ---
 
