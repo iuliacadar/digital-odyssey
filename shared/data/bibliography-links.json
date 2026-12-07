@@ -1155,6 +1155,24 @@
       "annotation": "Interactive visualization of branches."
     },
     {
+      "title": "Git Unboxed (handout)",
+      "url": "https://www.techworld-with-nana.com/git-handout",
+      "category": "delivery-deck",
+      "kind": "guide",
+      "status": "queued",
+      "access": "free",
+      "annotation": "TechWorld with Nana; 17-page illustrated handout: commits, staging, branches & HEAD, remotes, merging, pull requests, undo. Download asks for an email sign-up."
+    },
+    {
+      "title": "TechWorld with Nana — YouTube channel",
+      "url": "https://www.youtube.com/@TechWorldwithNana",
+      "category": "delivery-deck",
+      "kind": "video",
+      "status": "queued",
+      "access": "free",
+      "annotation": "Git, DevOps, Docker, Kubernetes and CI/CD tutorials."
+    },
+    {
       "title": "Git and GitHub for Beginners — Crash Course",
       "url": "https://www.youtube.com/watch?v=RGOj5yH7evk",
       "category": "delivery-deck",

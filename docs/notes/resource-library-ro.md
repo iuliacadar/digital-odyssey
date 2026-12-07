@@ -277,6 +277,8 @@ aici pentru că serverul e jumătatea pe care o explică.
 | Pro Git (ed. a II-a) | Scott Chacon & Ben Straub | Carte | https://git-scm.com/book/en/v2 | gratuit | coadă | — |
 | Git Pocket Guide | Richard E. Silverman (O'Reilly, 2013) | Carte | O'Reilly / Everand | abonament | coadă | — |
 | Learn Git Branching | pcottle | Curs (interactiv) | https://learngitbranching.js.org/ | gratuit | coadă | — |
+| Git Unboxed (broșură de 17 pagini; descărcarea cere o înscriere cu adresa de email) | TechWorld with Nana | Ghid | https://www.techworld-with-nana.com/git-handout | gratuit | coadă | — |
+| TechWorld with Nana — canal YouTube (Git, DevOps, Docker, Kubernetes, CI/CD) | TechWorld with Nana | Video | https://www.youtube.com/@TechWorldwithNana | gratuit | coadă | — |
 | Git and GitHub for Beginners — Crash Course | freeCodeCamp (Beau Carnes) | Video | https://www.youtube.com/watch?v=RGOj5yH7evk | gratuit | coadă | — |
 | Learn Git — Full Course for Beginners | freeCodeCamp | Video | https://www.youtube.com/watch?v=zTjRZNkhiEU | gratuit | coadă | — |
 | Git Basics | The Odin Project | Curs | https://www.theodinproject.com/paths/foundations/courses/foundations | gratuit | coadă | — |
