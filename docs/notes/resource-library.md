@@ -319,6 +319,8 @@ opens. They live here because the server is the half they explain.
 | Pro Git (2nd ed.) | Scott Chacon & Ben Straub | Book | https://git-scm.com/book/en/v2 | free | queued | — |
 | Git Pocket Guide | Richard E. Silverman (O'Reilly, 2013) | Book | O'Reilly / Everand | subscription | queued | — |
 | Learn Git Branching | pcottle | Course (interactive) | https://learngitbranching.js.org/ | free | queued | — |
+| Git Unboxed (handout, 17 pages; download asks for an email sign-up) | TechWorld with Nana | Guide | https://www.techworld-with-nana.com/git-handout | free | queued | — |
+| TechWorld with Nana — YouTube channel (Git, DevOps, Docker, Kubernetes, CI/CD) | TechWorld with Nana | Video | https://www.youtube.com/@TechWorldwithNana | free | queued | — |
 | Git and GitHub for Beginners — Crash Course | freeCodeCamp (Beau Carnes) | Video | https://www.youtube.com/watch?v=RGOj5yH7evk | free | queued | — |
 | Learn Git — Full Course for Beginners | freeCodeCamp | Video | https://www.youtube.com/watch?v=zTjRZNkhiEU | free | queued | — |
 | Git Basics | The Odin Project | Course | https://www.theodinproject.com/paths/foundations/courses/foundations | free | queued | — |
