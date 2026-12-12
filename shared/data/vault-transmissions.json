@@ -960,6 +960,23 @@
 				]
 			},
 			"days": []
+		},
+		{
+			"id": "vault-second-brain",
+			"volume": "second-brain",
+			"day": "DAY ??",
+			"status": "pending",
+			"requiredShipHours": 7,
+			"journalSection": null,
+			"title": {
+				"en": "The Navigator's Logbook",
+				"ro": "Jurnalul de Bord al Navigatorului"
+			},
+			"teaser": {
+				"en": "A memory kept outside the skull, through which every other hold is read. The logbook lies open; its first page waits for the first lesson.",
+				"ro": "O memorie ținută în afara craniului, prin care se citesc toate celelalte cale. Jurnalul stă deschis; prima lui pagină așteaptă prima lecție."
+			},
+			"days": []
 		}
 	]
 }

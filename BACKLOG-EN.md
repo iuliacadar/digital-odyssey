@@ -336,6 +336,42 @@ At time of writing, canonical URLs in `og:url` and `link[rel=canonical]` point t
 
 ---
 
+### 018 — Second Brain Log: the first content, after the Obsidian lesson
+
+**Title:** Second Brain Log: the first content, after the Obsidian lesson
+
+**Description:** The seventh volume, The Exocortex (study methods: Obsidian, the second brain, note-taking), enters as an empty structure, like the Command Line Log: `second-brain/second-brain-log.html` in EN and RO, with the Under Construction banner. Its first days are written from her own notes, after her Obsidian lesson with Prof. Ada and the ~6 h front-load of `docs/CURRICULUM.md` §3 "Continuous — The Exocortex".
+
+**Status:** Planned
+**Priority:** Medium
+**Phase:** Content creation, after the Obsidian lesson
+
+**Affected files:** `en/second-brain/second-brain-log.html`, `ro/second-brain/second-brain-log.html`
+
+**Completion conditions:**
+- every day on the page carries her real prose, in EN and RO;
+- `tools/check-uc-banner.py` reports both pages as CONTENT, with no banner left.
+
+---
+
+### 019 — Nav-Gate quiz for the seventh capsule, *The Navigator's Logbook*
+
+**Title:** Nav-Gate quiz for the seventh capsule
+
+**Description:** The vault's seventh capsule (`vault-second-brain` in `shared/data/vault-transmissions.json`) ships as a shell: `DAY ??`, `pending`, 7 ship-hours, and no `quiz` key. Its Nav-Gate quiz is owed: five questions, EN + RO, in the shape of the other capsules' quizzes, written from her notes once 018 has content, not before.
+
+**Status:** Planned
+**Priority:** Medium
+**Phase:** After 018
+
+**Affected files:** `shared/data/vault-transmissions.json`
+
+**Completion conditions:**
+- the capsule carries a `quiz` with `title`, `passThreshold` and its questions, in EN and RO;
+- the questions test what her own notes say.
+
+---
+
 ## Implemented
 
 Move completed items here, keeping the date and a short note about what changed.

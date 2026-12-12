@@ -80,12 +80,15 @@ This file records the decisions that shape the ship: what was decided, why, and 
 | 66 | 2026-09-21 | v1 is retired, with a redirect | site structure |
 | 67 | 2026-11-20 | Nothing illegal on the bibliography page | content |
 | 68 | 2026-11-21 | No real calendar in the JOURNAL from DAY 33; the dates live in the concordance | vault & novel |
+| 69 | 2026-12-12 | One capsule per volume (supersedes 36); the 3×2 symmetry is solved by a full-row capsule | vault & novel |
+| 70 | 2026-12-12 | The seventh volume: The Exocortex (study methods), a Continuous curriculum row | site structure |
 
 ## Entries
 
 ### 1 · 2026-07-17 · Six volumes in one hull, in a fixed learning order
 - **Decision.** The site is one ship with six volumes: Frontend, Data Bridge, Backend, Database, UX, Delivery. The Data Bridge (JSON) is an annex placed second, "a corridor between the surface and the logic beneath".
 - **Why.** The order follows the natural build sequence: "From what you can touch to what you cannot." (DAY 11)
+- **Later.** Entry 70: a seventh volume, The Exocortex.
 - **Source.** JOURNAL DAY 08 "The Ship Takes Shape: Six Compartments, One Hull" (commit `7a1fd8e`, "finalize volume architecture and learning rationale"); DAY 11 "Six volumes, one progression" and "The Data Bridge as an annex".
 
 ### 2 · 2026-07-17 · Commit messages as `type(scope): message`
@@ -269,6 +272,7 @@ This file records the decisions that shape the ship: what was decided, why, and 
 - **Decision.** The Seldon Vault keeps six FIXED capsules, one per home-page volume; no capsule is added for later DAYs (43 and on). The Database, UX and Delivery capsules wait until the journal is finished; then the remaining entries are split among them.
 - **Why.** They match the six volumes of method 1.
 - **Still to do (not a choice).** Fix the stale note "When the captain writes DAY 27…" (`daysWritten` 27), and plan the split when the time comes (card `t_499b6977`).
+- **Later.** Superseded by entry 69: one capsule per volume, so seven capsules for seven volumes.
 - **Source.** Card `t_499b6977`, comment `[HER DECISION 2026-11-19]`.
 
 ### 37 · 2026-11-19 · The inspiration: Arcade Explorers
@@ -470,3 +474,16 @@ Parts of the v1 journal were drafted by an AI chat from her sessions. Only first
 - *"the journal's form is the fiction (the space and time) and the content is real. So, real dates are pointless in this."*
 - Her go-ahead, 2026-11-23: *"Real dates since DAY 33: follow @writer's advice."*
 - **Source.** Card `t_7f221902` (the writer's memo `dates-memo.md`, recommendation §c); card `t_9f964a15`, comment `[HER-OK 2026-11-23]`; `docs/work-deontology.md` §10.3.
+
+### 69 · 2026-12-12 · One capsule per volume; the symmetry is a design problem
+- **Decision.** Supersedes entry 36. The Seldon Vault holds exactly one capsule per volume: the number of capsules is the number of volumes. With a seventh volume there are seven capsules. The 3×2 layout of `.capsule-constellation` does not limit that number; it is solved in the layout: on desktop the seventh capsule spans the whole last row (`grid-column: 1 / -1`). The seventh capsule, *The Navigator's Logbook*, starts as a shell (`DAY ??`, `pending`, 7 ship-hours) with no Nav-Gate quiz until her notes exist.
+- *"Not the rule is broke here, but the display/design."*
+- **Why.** The rule from entry 36 was one capsule per volume, and that part holds. Only the fixed count of six came from the layout.
+- **Source.** The 7th-volume consult cards `t_8e249940` (writer), `t_0642ef44` (researcher), `t_497b3700` (UI/UX); her words and her *"All recommended."* in the PM's build cards of 2026-12-12; `shared/data/vault-transmissions.json` (`vault-second-brain`).
+
+### 70 · 2026-12-12 · The seventh volume: The Exocortex
+- **Decision.** The ship gets a seventh volume, for study methods (Obsidian, the second brain, note-taking): EN **The Exocortex**, RO **Exocortexul**, slug `second-brain`, log page *Second Brain Log* / *Jurnal Second Brain* (`second-brain-log.html`). It is a volume with equal rights: a curriculum row, a vault capsule, a place in the Command Deck menu. In the curriculum it is a **Continuous** row like Delivery (~25 h, front-loaded after her Obsidian lesson with Prof. Ada) and gates nothing. It ships as an empty structure, like the Command Line Log. `shared/data/volume-status.json` stays empty; all seven volumes are filled in later, in a PR of their own. On the index it is an annex after the Delivery Deck, in the Data Bridge pattern, in mint.
+- *"It connects all the other decks, the way the Data Bridge connects frontend and backend"*; *"it's how I learn everything else"*; *"this volume a volume with equal rights"*.
+- **Why.** It is how every other volume is learned, so it runs beside all of them instead of after them.
+- **Later.** Extends entry 1 (six volumes) to seven.
+- **Source.** Consult cards `t_8e249940`, `t_0642ef44`, `t_497b3700`; `docs/CURRICULUM.md` §2 and §3 "Continuous — The Exocortex"; `docs/notes/resource-library.md` "The Exocortex — study methods (the second brain)".

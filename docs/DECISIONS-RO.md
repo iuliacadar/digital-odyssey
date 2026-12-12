@@ -80,12 +80,15 @@ Acest fișier păstrează deciziile care dau forma navei: ce s-a hotărât, de c
 | 66 | 2026-09-21 | v1 e retrasă, cu redirecționare | structura site-ului |
 | 67 | 2026-11-20 | Nimic ilegal pe pagina de bibliografie | conținut |
 | 68 | 2026-11-21 | Niciun calendar real în JURNAL de la ZIUA 33; datele stau în concordanță | seif & roman |
+| 69 | 2026-12-12 | O capsulă pentru fiecare volum (înlocuiește 36); simetria 3×2 se rezolvă cu o capsulă pe tot rândul | seif & roman |
+| 70 | 2026-12-12 | Al șaptelea volum: Exocortexul (metode de studiu), un rând Continuu în curriculum | structura site-ului |
 
 ## Intrări
 
 ### 1 · 2026-07-17 · Șase volume într-o singură carenă, într-o ordine fixă
 - **Decizia.** Site-ul e o singură navă cu șase volume: Frontend, Data Bridge, Backend, Database, UX, Delivery. Data Bridge (JSON) e o anexă așezată a doua, un coridor între suprafață și logica de dedesubt.
 - **De ce.** Ordinea urmează firul firesc al construcției: de la ce poți atinge la ce nu poți atinge (ZIUA 11).
+- **Mai târziu.** Intrarea 70: un al șaptelea volum, Exocortexul.
 - **Sursa.** JOURNAL ZIUA 08 „The Ship Takes Shape: Six Compartments, One Hull” (commit `7a1fd8e`, „finalize volume architecture and learning rationale”); ZIUA 11, „Six volumes, one progression” și „The Data Bridge as an annex”.
 
 ### 2 · 2026-07-17 · Mesaje de commit `type(scope): message`
@@ -269,6 +272,7 @@ Acest fișier păstrează deciziile care dau forma navei: ce s-a hotărât, de c
 - **Decizia.** Seiful lui Seldon păstrează șase capsule FIXE, câte una pentru fiecare volum de pe pagina principală; nu se adaugă nicio capsulă pentru ZILELE de mai târziu (43 și următoarele). Capsulele Database, UX și Delivery așteaptă până se termină jurnalul; apoi intrările rămase se împart între ele.
 - **De ce.** Se potrivesc cu cele șase volume ale metodei 1.
 - **De făcut (nu e o alegere).** Corectarea notei învechite „When the captain writes DAY 27…” (`daysWritten` 27) și planificarea împărțirii, când îi vine vremea (cardul `t_499b6977`).
+- **Mai târziu.** Înlocuită de intrarea 69: o capsulă pentru fiecare volum, deci șapte capsule pentru șapte volume.
 - **Sursa.** Cardul `t_499b6977`, comentariul `[HER DECISION 2026-11-19]`.
 
 ### 37 · 2026-11-19 · Inspirația: Arcade Explorers
@@ -470,3 +474,16 @@ Părți din jurnalul de pe v1 au fost scrise de un chat AI, pornind de la sesiun
 - *"the journal's form is the fiction (the space and time) and the content is real. So, real dates are pointless in this."* („Forma jurnalului e ficțiunea (spațiul și timpul), iar conținutul e real. Așa că datele reale n-au rost aici.”)
 - Acordul ei, 2026-11-23: *"Real dates since DAY 33: follow @writer's advice."* („Datele reale de la ZIUA 33: urmați sfatul lui @writer.”)
 - **Sursa.** Cardul `t_7f221902` (memoriul Scribului, `dates-memo.md`, recomandarea §c); cardul `t_9f964a15`, comentariul `[HER-OK 2026-11-23]`; `docs/work-deontology-ro.md` §10.3.
+
+### 69 · 2026-12-12 · O capsulă pentru fiecare volum; simetria e o problemă de design
+- **Decizia.** Înlocuiește intrarea 36. Seiful lui Seldon are exact o capsulă pentru fiecare volum: câte volume, atâtea capsule. Cu al șaptelea volum, capsulele sunt șapte. Grila 3×2 a `.capsule-constellation` nu limitează numărul lor; se rezolvă în layout: pe desktop, a șaptea capsulă ocupă tot ultimul rând (`grid-column: 1 / -1`). A șaptea capsulă, *Jurnalul de Bord al Navigatorului*, pornește ca o simplă carcasă (`DAY ??`, `pending`, 7 ore-navă), fără test Nav-Gate până nu există notițele ei.
+- *"Not the rule is broke here, but the display/design."* („Nu regula e stricată aici, ci afișarea, designul.”)
+- **De ce.** Regula din intrarea 36 era o capsulă pentru fiecare volum, și partea aceasta rămâne. Doar numărul fix, șase, venea din layout.
+- **Sursa.** Cardurile de consultare pentru al șaptelea volum: `t_8e249940` (Scribul), `t_0642ef44` (cercetătorul), `t_497b3700` (UI/UX); cuvintele ei și *"All recommended."* („Toate, cum ați recomandat.”) în cardurile de construcție ale PM-ului din 2026-12-12; `shared/data/vault-transmissions.json` (`vault-second-brain`).
+
+### 70 · 2026-12-12 · Al șaptelea volum: Exocortexul
+- **Decizia.** Nava primește un al șaptelea volum, pentru metodele de studiu (Obsidian, the second brain, luatul notițelor): EN **The Exocortex**, RO **Exocortexul**, slug `second-brain`, pagina de jurnal *Second Brain Log* / *Jurnal Second Brain* (`second-brain-log.html`). E un volum cu drepturi egale: un rând în curriculum, o capsulă în seif, un loc în meniul Command Deck. În curriculum e un rând **Continuu**, ca Livrarea (~25 h, încărcate în față după lecția ei de Obsidian cu Prof. Ada), și nu condiționează nimic. Intră ca structură goală, ca Command Line Log. `shared/data/volume-status.json` rămâne gol; toate cele șapte volume se completează mai târziu, într-un PR separat. Pe pagina principală e o anexă după Delivery Deck, după tiparul Data Bridge, în mentă.
+- *"It connects all the other decks, the way the Data Bridge connects frontend and backend"*; *"it's how I learn everything else"*; *"this volume a volume with equal rights"*. („Leagă toate celelalte punți, cum leagă Data Bridge frontendul de backend”; „e felul în care învăț tot restul”; „volumul acesta, un volum cu drepturi egale”.)
+- **De ce.** Prin el se învață toate celelalte volume, așa că merge alături de ele, nu după ele.
+- **Mai târziu.** Extinde intrarea 1 (șase volume) la șapte.
+- **Sursa.** Cardurile de consultare `t_8e249940`, `t_0642ef44`, `t_497b3700`; `docs/CURRICULUM-ro.md` §2 și §3 „Continuu — Exocortexul”; `docs/notes/resource-library-ro.md` „Exocortexul — metode de studiu (the second brain)”.

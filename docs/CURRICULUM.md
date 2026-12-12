@@ -74,7 +74,7 @@ still learning is not a weakness — it is calibration you cannot get any other 
 
 ## 2. Sector order, and why
 
-The six decks are **not** studied in the order they appear in the ledger. Two
+The seven decks are **not** studied in the order they appear in the ledger. Two
 principles set the sequence:
 
 1. **Employability first.** The frontend junior bar is HTML/CSS → JavaScript →
@@ -92,8 +92,9 @@ principles set the sequence:
 | 4 | The other half | 25–30 | 180 | Database — SQL, then Backend M0 |
 | 5 | Continuous | 1–30 | ~60 | Delivery — Git/GitHub, from week 1 |
 | 6 | Woven | 1–30 | ~40 | UX Lab — never a block, always a lens |
+| 7 | Continuous | from the Obsidian lesson to 30 | ~25 | The Exocortex — study methods, how every other deck is learned |
 
-**UX and Delivery are deliberately not phases.** Git is used from day one on
+**UX, Delivery and the Exocortex are deliberately not phases.** Git is used from day one on
 real commits, so it is learned by use, not by course. UX/accessibility is
 applied to every artifact as it is built — a WCAG pass on a page you made
 teaches more than a WCAG course you watched.
@@ -216,6 +217,28 @@ Think* is a two-evening read, worth it. The Google UX Certificate is
 **~6 months** — that is a career-change program for a UX designer, not a
 frontend engineer. **Not on this plan.**
 
+### Continuous — The Exocortex (~25 h, gates nothing)
+
+The seventh volume is the one every other volume is learned through. In the
+captain's words: *"It connects all the other decks, the way the Data Bridge
+connects frontend and backend"* — *"it's how I learn everything else"*.
+
+Front-load **~6 h in the week after the Obsidian lesson with Prof. Ada**:
+**Obsidian Help** (the basics: vaults, links, backlinks), the
+**zettelkasten.de introduction**, and Forte's two free articles, **PARA** and
+**CODE**. Then **~1 h/week to week 30**, spent on the notes themselves rather
+than on reading about notes.
+
+| Role | Source |
+|---|---|
+| Spine | **zettelkasten.de — Introduction to the Zettelkasten Method** |
+| Spine | **Obsidian Help** (official manual) |
+| Reference | **Forte, *Building a Second Brain*** — the PARA and CODE articles carry the method; the book is for looking things up |
+| Seventh day | **Karpathy, *LLM Wiki*** · **Clark & Chalmers, *The Extended Mind*** (on the philosophy shelf) |
+
+**No exit gate.** This deck gates nothing; its evidence is the other decks'
+note sheets.
+
 ### The seventh day — the Humanities Deck
 
 Added at the captain's request; her background is **philosophy and philology**.
@@ -244,7 +267,7 @@ Then, in rough order of usefulness-to-this-curriculum:
 | When discouraged | **Dijkstra, *The Humble Programmer*** — aphoristic, superbly bad-tempered, and about the limits of the human mind rather than the machine's. |
 | For the recursion | **Hofstadter, *Gödel, Escher, Bach*** — this project's own central metaphor, at 800 pages. A years-long companion, not a task. |
 
-Full shelf — 28 entries across *Origins*, *The craft as a human activity*,
+Full shelf — 29 entries across *Origins*, *The craft as a human activity*,
 *Narrative histories*, *Bookish but load-bearing*, and *Magazines* — in
 `docs/notes/resource-library.md`. Almost all free or Archive.org borrowable.
 

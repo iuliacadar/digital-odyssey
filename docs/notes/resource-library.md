@@ -421,6 +421,19 @@ What each one covers:
 | Deploy a Website with Netlify | Scrimba / Coursera | Course | https://www.coursera.org/learn/how-to-deploy-with-netlify | free | queued | — |
 | GitLab CI/CD learning path | GitLab University | Course | https://university.gitlab.com/pages/ci-cd-content | free | queued | — |
 
+## The Exocortex — study methods (the second brain)
+
+The seventh volume: how the other six are learned. Spine: zettelkasten.de and
+Obsidian Help. *Building a Second Brain* is reference; the LLM Wiki is
+seventh-day reading, beside Clark & Chalmers on the philosophy shelf below.
+
+| Resource | Author / Channel | Kind | Where | Access | Status | Notes sheet |
+|---|---|---|---|---|---|---|
+| Building a Second Brain (2022): capture what you learn, organise it, turn it into work (PARA: https://fortelabs.com/blog/para/ · CODE: https://fortelabs.com/blog/basboverview/) | Tiago Forte (Atria / Simon & Schuster, 2022) | Book | https://www.buildingasecondbrain.com/book | purchase / borrow (library); the PARA and CODE articles are free | queued | — |
+| Introduction to the Zettelkasten Method: Luhmann's slip-box, atomic notes, links, why it works | Sascha Fast & Christian Tietze (zettelkasten.de) | Article | https://zettelkasten.de/introduction/ | free | queued | — *Note:* Sönke Ahrens' *How to Take Smart Notes* (2017) is the book that made the method known in English, and it is about writing *from* reading; read it after this introduction if the slip-box takes hold (https://www.soenkeahrens.de/en/takesmartnotes). |
+| Obsidian Help: the official manual (vaults, links, backlinks, graph view, core plugins) | Obsidian | Docs | https://help.obsidian.md/ | free | queued | — |
+| LLM Wiki: an "idea file" for a personal knowledge base that an LLM agent builds and maintains in Markdown | Andrej Karpathy | Article (idea file, gist) | https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f | free | queued | — |
+
 ---
 
 ## The Humanities Deck — beletristic, historical, philosophical
@@ -459,6 +472,7 @@ Read one of these on the seventh day, when the six study days are done.
 | Tools for Conviviality | Ivan Illich | Book | https://archive.org/details/toolsforconvivia0000illi | borrow | queued | — |
 | Close to the Machine | Ellen Ullman | Book | https://archive.org/details/closetomachinete0000ullm | borrow | queued | — |
 | Gödel, Escher, Bach: An Eternal Golden Braid | Douglas Hofstadter | Book | https://archive.org/details/godel-escher-bach-an-eternal-golden-braid-douglas-r.-hofstadter | borrow | queued | — |
+| The Extended Mind (1998), *Analysis* 58(1): 7–19, doi:10.1093/analys/58.1.7. Notebooks and tools can be part of the mind (Otto's notebook) | Andy Clark & David J. Chalmers | Paper | https://consc.net/papers/extended.html | free (author-hosted); journal copy paywalled | queued | — |
 
 ### Narrative histories — the ones that read like novels
 
