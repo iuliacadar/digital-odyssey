@@ -1,0 +1,143 @@
+<!doctype html>
+<!-- @block: DESIGN ARCHIVE — NOT A PAGE OF THE SITE
+  Concept 1 · Reactor Core: one of three static prototypes drawn for the Command Deck menu and
+  the Seldon Vault once the ship had seven volumes. It is kept exactly as it
+  was drawn, apart from these comments and its top caption.
+  @structure: One self-contained file: inline CSS, no JavaScript, the menu
+  shown open and a mock of the vault. Its links are mock-ups that point where
+  the real menu's links point (./frontend/...), so from this folder they lead
+  nowhere.
+  @bridge: README.md in this folder says which concept was built and why;
+  CONCEPTS.md is the designer's own comparison of the three.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept 1 · Reactor Core: Command Deck + Seldon Vault (concept prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<style>
+/* @manifest: DESIGN ARCHIVE — NOT LIVE CODE. Concept 1 · Reactor Core.
+   The site never loads this stylesheet: changing it changes nothing aboard.
+   This is the concept that was built. Its live version is in en/style.css and
+   ro/style.css (sub-modules 11.5.1 and 31.3.1, sections 00.2.B.5 and 00.2.D)
+   and in the Command Deck panels of index.html and recursive-blueprint.html.
+   @warning: The rules are compressed onto single lines, as the prototype was
+   drawn, and the site's colours are copied in by hand as local tokens
+   (--mint, --pink, --blue, --amber ...). They are a sketch of the design, not
+   the site's own custom properties.
+   @concept: Every concept keeps the same three rules: motion only under
+   prefers-reduced-motion: no-preference, a plain list of seven volumes for
+   screen readers, and a visible 2px starlight-blue focus ring. */
+:root{--space-dark:#0d0f14;--void-black:#0a0b14;--deck:#0a0b1e;--card:#111226;--mint:#a7f3d0;--pink:#ff007f;--blue:#00d2ff;--amber:#ffb300;--stardust:#e2e8f0;--dim:#a2a2aa;--wire:rgba(255,255,255,.1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--void-black);color:var(--stardust);font-family:"Space Grotesk",sans-serif;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+.proto-note{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);background:#000;padding:8px 16px;border-bottom:1px solid var(--wire)}
+.proto-note b{color:var(--mint);font-weight:700}
+.hud-bar{display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 40px;background:#111317;border-bottom:1px solid var(--wire)}
+.logo{color:var(--pink);font-weight:700;letter-spacing:3px;font-size:1.05rem}
+.hud-toggle{font:inherit;font-size:.7rem;letter-spacing:2px;color:var(--mint);background:transparent;border:1px dashed var(--mint);padding:6px 10px;border-radius:2px;cursor:pointer}
+.stage{background:var(--deck);padding:36px 40px 56px;position:relative;overflow:hidden}
+.stage + .stage{border-top:1px solid var(--wire)}
+.stage-label{font-size:.62rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--dim);text-align:center;margin-bottom:24px}
+.vol-title{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--pink);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--wire)}
+.links{list-style:none;display:flex;flex-wrap:wrap;gap:2px 14px}
+.links a{font-size:.72rem;color:var(--stardust);text-decoration:none;text-transform:uppercase;letter-spacing:1px;display:inline-block;padding:4px 0}
+.links a:hover{color:var(--mint);text-shadow:0 0 6px rgba(167,243,208,.3)}
+a:focus-visible,button:focus-visible,.hud-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+.vault-head{text-align:center;margin-bottom:28px}
+.vault-head h2{font-size:1.5rem;letter-spacing:4px;text-transform:uppercase;color:var(--pink);text-shadow:0 0 10px rgba(255,0,127,.35)}
+.vault-head p{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--mint);margin-top:8px}
+.cap-slot{list-style:none}
+.capsule{font:inherit;color:var(--stardust);text-align:left;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px 16px;min-height:130px;width:100%;height:100%;background:rgba(10,11,30,.85);border:1px solid rgba(255,255,255,.12);border-radius:10px;cursor:pointer;transition:border-color .3s ease,box-shadow .3s ease}
+.capsule:hover{border-color:rgba(167,243,208,.6)}
+.capsule-volume{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--pink)}
+.capsule-day{position:absolute;top:14px;right:14px;font-size:.6rem;letter-spacing:1.5px;color:var(--dim)}
+.capsule-title{font-size:.95rem;font-weight:600;line-height:1.3;margin-top:4px}
+.capsule-lock{margin-top:auto;font-size:.58rem;letter-spacing:1.5px;color:rgba(255,255,255,.55);text-transform:uppercase}
+.capsule--open{border-color:var(--mint);box-shadow:0 0 18px rgba(167,243,208,.18)}
+.capsule--open .capsule-lock{color:var(--mint)}
+.sleeper-crystal{max-width:1200px;margin:28px auto 0;padding:18px;background:rgba(10,11,30,.5);border:1px solid rgba(255,255,255,.15);border-radius:10px;min-height:90px}
+.sleeper-crystal p{font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--mint)}
+.sleeper-crystal p + p{margin-top:10px;color:rgba(255,255,255,.8);text-transform:none;letter-spacing:.3px;font-size:.9rem}
+.num{font-weight:700;letter-spacing:1px}
+@media (max-width:719px){.hud-bar{padding:0 16px}.stage{padding:28px 16px 44px}}
+@media (prefers-reduced-motion:no-preference){
+ @keyframes boot{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+}
+
+.reactor{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto var(--gap-row,200px) auto;max-width:1200px;margin:0 auto;position:relative}
+.reactor > .vol,.reactor > .cap-slot{margin:0 10px;position:relative}
+.reactor > .vol{padding:14px 16px 16px;background:var(--card);border-left:2px solid var(--pink);border-radius:4px}
+.reactor > :nth-child(-n+3){grid-row:1}
+.reactor > :nth-child(5){grid-area:3/1}.reactor > :nth-child(6){grid-area:3/2}.reactor > :nth-child(7){grid-area:3/3}
+/* ports: where a conduit plugs into a compartment */
+.reactor > :nth-child(-n+3)::after,.reactor > :nth-child(n+5)::before{content:"";position:absolute;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--deck);border:1px solid var(--mint);box-shadow:0 0 8px rgba(167,243,208,.6);z-index:2}
+.reactor > :nth-child(-n+3)::after{bottom:-5px}.reactor > :nth-child(n+5)::before{top:-5px}
+.conduits{grid-area:2/1/3/4;width:100%;height:100%;overflow:visible}
+.conduits path{fill:none;vector-effect:non-scaling-stroke}
+.conduits .base path{stroke:rgba(167,243,208,.32);stroke-width:1.2}
+.conduits .pulse path{stroke:var(--mint);stroke-width:2;stroke-dasharray:3 22;opacity:0}
+.core{grid-area:2/2;justify-self:center;align-self:center;z-index:3;width:var(--core,176px);height:var(--core,176px);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;
+ background:radial-gradient(circle at 50% 45%,rgba(167,243,208,.16),rgba(10,11,30,.96) 62%);border:1px solid var(--mint);
+ box-shadow:0 0 0 7px var(--deck),0 0 0 8px rgba(167,243,208,.35),0 0 46px rgba(167,243,208,.22),inset 0 0 26px rgba(167,243,208,.12)}
+.core::before{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px dashed rgba(167,243,208,.45);pointer-events:none}
+.core{position:relative}
+.core .vol-title{color:var(--mint);border:0;margin:0 0 2px;padding:0;letter-spacing:3px}
+.core .kicker{font-size:.56rem;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.core .links{justify-content:center}
+.core .links a{color:var(--stardust)}
+/* vault */
+.reactor--vault{--gap-row:236px;--core:216px}
+.reactor--vault > .cap-slot{margin:0 7px}
+.capsule--core{align-items:center;text-align:center;justify-content:center;border-radius:50%;min-height:0;padding:24px;
+ background:radial-gradient(circle at 50% 45%,rgba(167,243,208,.14),rgba(10,11,30,.97) 62%);border:1px solid var(--mint);
+ box-shadow:0 0 0 7px var(--deck),0 0 0 8px rgba(167,243,208,.35),0 0 46px rgba(167,243,208,.2)}
+.capsule--core .capsule-day{position:static;order:-1}
+.capsule--core .capsule-volume{color:var(--mint)}
+.capsule--core .capsule-lock{margin-top:6px;color:var(--amber)}
+.capsule--core:focus-visible{outline-offset:12px;border-radius:50%}
+@media (prefers-reduced-motion:no-preference){
+ .reactor > *{animation:boot .5s ease both}
+ .reactor > .core,.reactor > .cap-slot--core{animation-delay:.05s}
+ .reactor > :nth-child(2),.reactor > :nth-child(6){animation-delay:.15s}
+ .reactor > :nth-child(1),.reactor > :nth-child(3),.reactor > :nth-child(5),.reactor > :nth-child(7){animation-delay:.25s}
+ .conduits{animation:none}
+ .conduits .pulse path{opacity:.9;animation:flow 2.8s linear infinite}
+ .core::before,.capsule--core::before{animation:spin 48s linear infinite}
+ @keyframes flow{to{stroke-dashoffset:-50}}
+ @keyframes spin{to{transform:rotate(360deg)}}
+}
+.capsule--core::before{content:"";position:absolute;inset:-20px;border-radius:50%;border:1px dashed rgba(167,243,208,.45);pointer-events:none}
+/* phones: the same 3 + core + 3, stacked on a vertical spine (the middle conduit, unrolled) */
+@media (max-width:719px){
+ .reactor{grid-template-columns:1fr;grid-template-rows:none;gap:26px}
+ .reactor > *{grid-area:auto !important;margin:0 !important}
+ .reactor::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid rgba(167,243,208,.32)}
+ .conduits{display:none}
+ .reactor > :nth-child(-n+3)::after,.reactor > :nth-child(n+5)::before{display:block}
+ .reactor > :nth-child(n+5)::after,.reactor > :nth-child(-n+3)::before{content:"";position:absolute;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--deck);border:1px solid var(--mint)}
+ .reactor > :nth-child(n+5)::after{bottom:-5px}.reactor > :nth-child(2)::before,.reactor > :nth-child(3)::before{top:-5px}
+ .reactor > :nth-child(7)::after,.reactor > :nth-child(1)::before{display:none}
+ .core{--core:156px;margin:8px auto !important}
+ .reactor--vault{--core:200px}
+ .reactor--vault .cap-slot--core{justify-self:center;width:200px;height:200px;margin:10px auto !important}
+}
+.reactor--vault .cap-slot--core{grid-area:2/2;justify-self:center;align-self:center;width:var(--core);height:var(--core);z-index:3;margin:0}
+
+.reactor > .conduit-li{grid-area:2/1/3/4;margin:0;z-index:0;pointer-events:none}
+.reactor > .conduit-li::before,.reactor > .conduit-li::after{display:none !important}
+.reactor > .conduit-li .conduits{display:block;width:100%;height:100%}
+.reactor > .vol,.reactor > .cap-slot{z-index:1}
+@media (max-width:719px){.reactor > .conduit-li{display:none}}
+</style></head>
+<body>
+<p class="proto-note"><b>Concept 1 · Reactor Core</b> · the 3×2 table kept, the Exocortex as the core at its centre · static prototype · design archive, not the site</p>
+<div class="hud-bar"><span class="logo">D::ODY55EY</span><button class="hud-toggle" type="button" aria-expanded="true">Command Deck <span aria-hidden="true">▴</span></button></div>
+<section class="stage stage--menu" aria-labelledby="m-h"><h2 class="stage-label" id="m-h">Command Deck · open</h2>
+<nav aria-label="Command Deck"><ul class="reactor"><li class="vol" data-vol="frontend"><h3 class="vol-title">Frontend Landscape</h3><ul class="links"><li><a href="./frontend/html-log.html">HTML Log</a></li><li><a href="./frontend/css-log.html">CSS Log</a></li><li><a href="./frontend/javascript-log.html">JavaScript Log</a></li><li><a href="./frontend/react-log.html">React Log</a></li><li><a href="./frontend/angular-log.html">Angular Log</a></li></ul></li><li class="vol" data-vol="data-bridge"><h3 class="vol-title">Data Bridge</h3><ul class="links"><li><a href="./data-bridge/json-log.html">JSON Log</a></li></ul></li><li class="vol" data-vol="backend"><h3 class="vol-title">Backend Sector</h3><ul class="links"><li><a href="./backend/backend-core-log.html">Core Log</a></li><li><a href="./backend/api-log.html">API Log</a></li><li><a href="./backend/auth-security-log.html">Auth &amp; Security Log</a></li><li><a href="./backend/backend-architecture-log.html">Architecture Log</a></li><li><a href="./backend/backend-language-log.html">Languages Log</a></li><li><a href="./backend/middlware-log.html">Middleware Log</a></li><li><a href="./backend/testing-log.html">Testing Log</a></li><li><a href="./backend/documentation-log.html">Documentation Log</a></li><li><a href="./backend/performance-log.html">Performance Log</a></li><li><a href="./backend/deployment-log.html">Deployment Log</a></li></ul></li><li class="core" data-vol="second-brain"><h3 class="vol-title">Exocortex</h3><p class="kicker">links all six</p><ul class="links"><li><a href="./second-brain/second-brain-log.html">Second Brain Log</a></li></ul></li><li class="vol" data-vol="database"><h3 class="vol-title">Database Void</h3><ul class="links"><li><a href="./database/sql-log.html">SQL Log</a></li><li><a href="./database/nosql-log.html">NoSQL Log</a></li></ul></li><li class="vol" data-vol="ux"><h3 class="vol-title">UX Lab</h3><ul class="links"><li><a href="./ux/ux-foundations-log.html">UX Foundations Log</a></li><li><a href="./ux/accessibility-log.html">Accessibility Log</a></li></ul></li><li class="vol" data-vol="delivery"><h3 class="vol-title">Delivery Deck</h3><ul class="links"><li><a href="./delivery/git-log.html">Git Log</a></li><li><a href="./delivery/github-log.html">GitHub Log</a></li><li><a href="./delivery/deployment-pipeline-log.html">Pipeline Log</a></li><li><a href="./delivery/command-line-log.html">Command Line Log</a></li></ul></li><li class="conduit-li" aria-hidden="true"><svg class="conduits" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<g class="base"><path d="M100,0 C100,70 300,35 300,100"/><path d="M100,200 C100,130 300,165 300,100"/><path d="M300,0 C300,70 300,35 300,100"/><path d="M300,200 C300,130 300,165 300,100"/><path d="M500,0 C500,70 300,35 300,100"/><path d="M500,200 C500,130 300,165 300,100"/></g><g class="pulse"><path d="M100,0 C100,70 300,35 300,100"/><path d="M100,200 C100,130 300,165 300,100"/><path d="M300,0 C300,70 300,35 300,100"/><path d="M300,200 C300,130 300,165 300,100"/><path d="M500,0 C500,70 300,35 300,100"/><path d="M500,200 C500,130 300,165 300,100"/></g></svg></li></ul></nav></section>
+<section class="stage stage--vault" aria-labelledby="v-h"><div class="vault-head"><h2 id="v-h">The Seldon Vault</h2><p>Capsules earned 1 / 7 · Frontend shown opened to demo the state</p></div>
+<ul class="reactor reactor--vault"><li class="cap-slot " data-slot="frontend"><button class="capsule capsule--open" data-capsule="vault-frontend" type="button"><span class="capsule-volume">frontend</span><span class="capsule-day">DAY 00 – 21</span><span class="capsule-title">The First Cargo Hold Loaded</span><span class="capsule-lock">OPEN · replay transmission</span></button></li><li class="cap-slot " data-slot="data-bridge"><button class="capsule capsule--sealed" data-capsule="vault-data-bridge" type="button"><span class="capsule-volume">data-bridge</span><span class="capsule-day">DAY 22</span><span class="capsule-title">The Encrypted Ferry</span><span class="capsule-lock">DUAL KEY: quiz + time</span></button></li><li class="cap-slot " data-slot="backend"><button class="capsule capsule--sealed" data-capsule="vault-backend" type="button"><span class="capsule-volume">backend</span><span class="capsule-day">DAY 23 – 26</span><span class="capsule-title">The Voice Speaks of Itself</span><span class="capsule-lock">DUAL KEY: quiz + time</span></button></li><li class="cap-slot cap-slot--core" data-slot="second-brain"><button class="capsule capsule--core capsule--forge" data-capsule="vault-second-brain" type="button"><span class="capsule-volume">second-brain</span><span class="capsule-day">DAY ??</span><span class="capsule-title">The Navigator’s Logbook</span><span class="capsule-lock">GATE NOT YET FORGED</span></button></li><li class="cap-slot " data-slot="database"><button class="capsule capsule--sealed" data-capsule="vault-database" type="button"><span class="capsule-volume">database</span><span class="capsule-day">DAY ??</span><span class="capsule-title">The Dialogue in the Chart Room</span><span class="capsule-lock">DUAL KEY: quiz + time</span></button></li><li class="cap-slot " data-slot="ux"><button class="capsule capsule--sealed" data-capsule="vault-ux" type="button"><span class="capsule-volume">ux</span><span class="capsule-day">DAY ??</span><span class="capsule-title">The Habitable Atmosphere</span><span class="capsule-lock">DUAL KEY: quiz + time</span></button></li><li class="cap-slot " data-slot="delivery"><button class="capsule capsule--sealed" data-capsule="vault-delivery" type="button"><span class="capsule-volume">delivery</span><span class="capsule-day">DAY ??</span><span class="capsule-title">The Recurring Wednesday</span><span class="capsule-lock">DUAL KEY: quiz + time</span></button></li><li class="conduit-li" aria-hidden="true"><svg class="conduits" viewBox="0 0 600 236" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<g class="base"><path d="M100,0 C100,83 300,41 300,118"/><path d="M100,236 C100,153 300,195 300,118"/><path d="M300,0 C300,83 300,41 300,118"/><path d="M300,236 C300,153 300,195 300,118"/><path d="M500,0 C500,83 300,41 300,118"/><path d="M500,236 C500,153 300,195 300,118"/></g><g class="pulse"><path d="M100,0 C100,83 300,41 300,118"/><path d="M100,236 C100,153 300,195 300,118"/><path d="M300,0 C300,83 300,41 300,118"/><path d="M300,236 C300,153 300,195 300,118"/><path d="M500,0 C500,83 300,41 300,118"/><path d="M500,236 C500,153 300,195 300,118"/></g></svg></li></ul>
+<div class="sleeper-crystal" role="status"><p>Sleeper sleeps</p><p>Choose a capsule. The transmission projects here.</p></div></section>
+</body></html>

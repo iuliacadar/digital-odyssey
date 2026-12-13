@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- @block: DESIGN ARCHIVE — NOT A PAGE OF THE SITE
+  Concept 3 · Astrolabe: one of three static prototypes drawn for the Command Deck menu and
+  the Seldon Vault once the ship had seven volumes. It is kept exactly as it
+  was drawn, apart from these comments and its top caption.
+  @structure: One self-contained file: inline CSS, no JavaScript, the menu
+  shown open and a mock of the vault. Its links are mock-ups that point where
+  the real menu's links point (./frontend/...), so from this folder they lead
+  nowhere.
+  @bridge: README.md in this folder says which concept was built and why;
+  CONCEPTS.md is the designer's own comparison of the three.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept 3 · Astrolabe: Command Deck + Seldon Vault (concept prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<style>
+/* @manifest: DESIGN ARCHIVE — NOT LIVE CODE. Concept 3 · Astrolabe.
+   The site never loads this stylesheet: changing it changes nothing aboard.
+   This concept was not built. It is kept so the choice can be seen, and
+   because the owner liked all three.
+   @warning: The rules are compressed onto single lines, as the prototype was
+   drawn, and the site's colours are copied in by hand as local tokens
+   (--mint, --pink, --blue, --amber ...). They are a sketch of the design, not
+   the site's own custom properties.
+   @concept: Every concept keeps the same three rules: motion only under
+   prefers-reduced-motion: no-preference, a plain list of seven volumes for
+   screen readers, and a visible 2px starlight-blue focus ring. */
+:root{--space-dark:#0d0f14;--void-black:#0a0b14;--deck:#0a0b1e;--card:#111226;--mint:#a7f3d0;--pink:#ff007f;--blue:#00d2ff;--amber:#ffb300;--stardust:#e2e8f0;--dim:#a2a2aa;--wire:rgba(255,255,255,.1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--void-black);color:var(--stardust);font-family:"Space Grotesk",sans-serif;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+.proto-note{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);background:#000;padding:8px 16px;border-bottom:1px solid var(--wire)}
+.proto-note b{color:var(--mint);font-weight:700}
+.hud-bar{display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 40px;background:#111317;border-bottom:1px solid var(--wire)}
+.logo{color:var(--pink);font-weight:700;letter-spacing:3px;font-size:1.05rem}
+.hud-toggle{font:inherit;font-size:.7rem;letter-spacing:2px;color:var(--mint);background:transparent;border:1px dashed var(--mint);padding:6px 10px;border-radius:2px;cursor:pointer}
+.stage{background:var(--deck);padding:36px 40px 56px;position:relative;overflow:hidden}
+.stage + .stage{border-top:1px solid var(--wire)}
+.stage-label{font-size:.62rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--dim);text-align:center;margin-bottom:24px}
+.vol-title{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--pink);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--wire)}
+.links{list-style:none;display:flex;flex-wrap:wrap;gap:2px 14px}
+.links a{font-size:.72rem;color:var(--stardust);text-decoration:none;text-transform:uppercase;letter-spacing:1px;display:inline-block;padding:4px 0}
+.links a:hover{color:var(--mint);text-shadow:0 0 6px rgba(167,243,208,.3)}
+a:focus-visible,button:focus-visible,.hud-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+.vault-head{text-align:center;margin-bottom:28px}
+.vault-head h2{font-size:1.5rem;letter-spacing:4px;text-transform:uppercase;color:var(--pink);text-shadow:0 0 10px rgba(255,0,127,.35)}
+.vault-head p{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--mint);margin-top:8px}
+.cap-slot{list-style:none}
+.capsule{font:inherit;color:var(--stardust);text-align:left;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px 16px;min-height:130px;width:100%;height:100%;background:rgba(10,11,30,.85);border:1px solid rgba(255,255,255,.12);border-radius:10px;cursor:pointer;transition:border-color .3s ease,box-shadow .3s ease}
+.capsule:hover{border-color:rgba(167,243,208,.6)}
+.capsule-volume{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--pink)}
+.capsule-day{position:absolute;top:14px;right:14px;font-size:.6rem;letter-spacing:1.5px;color:var(--dim)}
+.capsule-title{font-size:.95rem;font-weight:600;line-height:1.3;margin-top:4px}
+.capsule-lock{margin-top:auto;font-size:.58rem;letter-spacing:1.5px;color:rgba(255,255,255,.55);text-transform:uppercase}
+.capsule--open{border-color:var(--mint);box-shadow:0 0 18px rgba(167,243,208,.18)}
+.capsule--open .capsule-lock{color:var(--mint)}
+.sleeper-crystal{max-width:1200px;margin:28px auto 0;padding:18px;background:rgba(10,11,30,.5);border:1px solid rgba(255,255,255,.15);border-radius:10px;min-height:90px}
+.sleeper-crystal p{font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--mint)}
+.sleeper-crystal p + p{margin-top:10px;color:rgba(255,255,255,.8);text-transform:none;letter-spacing:.3px;font-size:.9rem}
+.num{font-weight:700;letter-spacing:1px}
+@media (max-width:719px){.hud-bar{padding:0 16px}.stage{padding:28px 16px 44px}}
+@media (prefers-reduced-motion:no-preference){
+ @keyframes boot{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+}
+
+.astro-wrap{position:relative;width:min(100%,1120px);height:var(--ah,780px);margin:0 auto}
+.chart{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chart *{vector-effect:non-scaling-stroke;fill:none}
+.chart .orbit{stroke:rgba(167,243,208,.28);stroke-dasharray:2 8}
+.chart .orbit--inner{stroke:rgba(255,255,255,.12);stroke-dasharray:none}
+.chart .star{stroke:rgba(255,0,127,.35);stroke-width:1}
+.chart .star--faint{stroke:rgba(255,255,255,.08)}
+.chart .fan line{stroke:rgba(167,243,208,.42);stroke-width:1}
+.chart .ticks circle{fill:var(--deck);stroke:var(--mint)}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.hub b{display:block;font-size:2.4rem;letter-spacing:6px;color:var(--stardust);font-weight:300}
+.hub span{font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:var(--dim)}
+.astro{list-style:none;position:absolute;inset:0}
+.astro > li{--rx:42%;--ry:38.5%;position:absolute;width:var(--cw,232px);left:calc(50% + sin(var(--a)) * var(--rx));top:calc(50% - cos(var(--a)) * var(--ry));translate:-50% -50%}
+.astro > li:nth-child(1){--a:0deg}.astro > li:nth-child(2){--a:51.43deg}.astro > li:nth-child(3){--a:102.86deg}.astro > li:nth-child(4){--a:154.29deg}
+.astro > li:nth-child(5){--a:205.71deg}.astro > li:nth-child(6){--a:257.14deg}.astro > li:nth-child(7){--a:308.57deg}
+.astro > .vol{background:var(--card);border:1px solid rgba(255,255,255,.1);border-top:2px solid var(--pink);border-radius:4px;padding:22px 16px 14px}
+.astro .num{position:absolute;top:-15px;left:14px;min-width:30px;height:30px;padding:0 6px;border-radius:15px;display:grid;place-items:center;font-size:.68rem;background:var(--deck);border:1px solid var(--pink);color:var(--pink)}
+.astro [data-vol=second-brain],.astro [data-slot=second-brain] .capsule{border-top-color:var(--mint)}
+.astro [data-vol=second-brain] .vol-title{color:var(--mint)}
+.astro [data-vol=second-brain] .num,.astro [data-slot=second-brain] .num{border-color:var(--mint);color:var(--mint);box-shadow:0 0 12px rgba(167,243,208,.45)}
+.astro .kicker{font-size:.56rem;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin:-2px 0 6px}
+.astro-wrap--vault{--ah:640px}
+.astro--vault > li{--cw:206px;--rx:41%;--ry:37%}
+.astro--vault .capsule{border-top:2px solid var(--pink);padding-top:22px;min-height:118px}
+.astro--vault .capsule--open{border-color:var(--mint)}
+.astro--vault [data-slot=second-brain] .capsule-volume{color:var(--mint)}
+.astro--vault [data-slot=second-brain] .capsule-lock{color:var(--amber)}
+@media (max-width:1240px){.astro > li{--cw:200px;--rx:40%}}
+@media (prefers-reduced-motion:no-preference){
+ .astro > li{animation:boot .5s ease both}
+ .astro > li:nth-child(1){animation-delay:.05s}.astro > li:nth-child(2){animation-delay:.1s}.astro > li:nth-child(3){animation-delay:.15s}
+ .astro > li:nth-child(4){animation-delay:.2s}.astro > li:nth-child(5){animation-delay:.25s}.astro > li:nth-child(6){animation-delay:.3s}.astro > li:nth-child(7){animation-delay:.35s}
+ .chart .star,.chart .fan{opacity:0;animation:fade .9s .45s ease forwards}
+ .chart .fan{animation-delay:.9s}
+ .chart .orbit{animation:drift 30s linear infinite}
+ @keyframes draw{to{stroke-dashoffset:0}} @keyframes fade{to{opacity:1}} @keyframes drift{to{stroke-dashoffset:-200}}
+}
+/* fallback below 960px: the ring unrolls into a rail, I to VII, and a bracket closes it back to I */
+@media (max-width:959px){
+ .astro-wrap{height:auto;width:auto;max-width:560px}
+ .chart,.hub{display:none}
+ .astro{position:relative;display:flex;flex-direction:column;gap:22px;padding:16px 0 16px 46px}
+ .astro::before{content:"";position:absolute;left:14px;top:30px;bottom:30px;width:22px;border:1px dashed rgba(167,243,208,.5);border-right:0;border-radius:22px 0 0 22px}
+ .astro > li{position:relative;left:auto;top:auto;translate:none;width:auto}
+ .astro .num{left:-46px;top:12px}
+ .astro--vault .capsule{padding-top:18px}
+ .astro--vault .num{left:-46px;top:12px}
+}
+</style></head>
+<body>
+<p class="proto-note"><b>Concept 3 · Astrolabe</b> · a heptagonal star chart: seven equal stations, VII closes the ring · static prototype · design archive, not the site</p>
+<div class="hud-bar"><span class="logo">D::ODY55EY</span><button class="hud-toggle" type="button" aria-expanded="true">Command Deck <span aria-hidden="true">▴</span></button></div>
+<section class="stage stage--menu" aria-labelledby="m-h"><h2 class="stage-label" id="m-h">Command Deck · open</h2>
+<nav aria-label="Command Deck"><div class="astro-wrap"><svg class="chart" viewBox="0 0 1000 780" preserveAspectRatio="none" aria-hidden="true" focusable="false"><ellipse class="orbit" cx="500.0" cy="390.0" rx="420" ry="300"/><ellipse class="orbit orbit--inner" cx="500.0" cy="390.0" rx="176" ry="126"/><polygon class="star" points="500.0,90.0 682.2,660.3 171.6,203.0 909.5,456.8 90.5,456.8 828.4,203.0 317.8,660.3"/><polygon class="star star--faint" points="500.0,90.0 909.5,456.8 317.8,660.3 171.6,203.0 828.4,203.0 682.2,660.3 90.5,456.8"/><g class="fan"><line x1="171.6" y1="203.0" x2="500.0" y2="90.0"/><line x1="171.6" y1="203.0" x2="828.4" y2="203.0"/><line x1="171.6" y1="203.0" x2="909.5" y2="456.8"/><line x1="171.6" y1="203.0" x2="682.2" y2="660.3"/><line x1="171.6" y1="203.0" x2="317.8" y2="660.3"/><line x1="171.6" y1="203.0" x2="90.5" y2="456.8"/></g><g class="ticks"><circle cx="500.0" cy="90.0" r="5"/><circle cx="828.4" cy="203.0" r="5"/><circle cx="909.5" cy="456.8" r="5"/><circle cx="682.2" cy="660.3" r="5"/><circle cx="317.8" cy="660.3" r="5"/><circle cx="90.5" cy="456.8" r="5"/><circle cx="171.6" cy="203.0" r="5"/></g></svg><div class="hub" aria-hidden="true"><b>VII</b><span>decks · one ship</span></div><ul class="astro"><li class="vol" data-vol="frontend"><span class="num" aria-hidden="true">I</span><h3 class="vol-title">Frontend Landscape</h3><ul class="links"><li><a href="./frontend/html-log.html">HTML Log</a></li><li><a href="./frontend/css-log.html">CSS Log</a></li><li><a href="./frontend/javascript-log.html">JavaScript Log</a></li><li><a href="./frontend/react-log.html">React Log</a></li><li><a href="./frontend/angular-log.html">Angular Log</a></li></ul></li><li class="vol" data-vol="data-bridge"><span class="num" aria-hidden="true">II</span><h3 class="vol-title">Data Bridge</h3><ul class="links"><li><a href="./data-bridge/json-log.html">JSON Log</a></li></ul></li><li class="vol" data-vol="backend"><span class="num" aria-hidden="true">III</span><h3 class="vol-title">Backend Sector</h3><ul class="links"><li><a href="./backend/backend-core-log.html">Core Log</a></li><li><a href="./backend/api-log.html">API Log</a></li><li><a href="./backend/auth-security-log.html">Auth &amp; Security Log</a></li><li><a href="./backend/backend-architecture-log.html">Architecture Log</a></li><li><a href="./backend/backend-language-log.html">Languages Log</a></li><li><a href="./backend/middlware-log.html">Middleware Log</a></li><li><a href="./backend/testing-log.html">Testing Log</a></li><li><a href="./backend/documentation-log.html">Documentation Log</a></li><li><a href="./backend/performance-log.html">Performance Log</a></li><li><a href="./backend/deployment-log.html">Deployment Log</a></li></ul></li><li class="vol" data-vol="database"><span class="num" aria-hidden="true">IV</span><h3 class="vol-title">Database Void</h3><ul class="links"><li><a href="./database/sql-log.html">SQL Log</a></li><li><a href="./database/nosql-log.html">NoSQL Log</a></li></ul></li><li class="vol" data-vol="ux"><span class="num" aria-hidden="true">V</span><h3 class="vol-title">UX Lab</h3><ul class="links"><li><a href="./ux/ux-foundations-log.html">UX Foundations Log</a></li><li><a href="./ux/accessibility-log.html">Accessibility Log</a></li></ul></li><li class="vol" data-vol="delivery"><span class="num" aria-hidden="true">VI</span><h3 class="vol-title">Delivery Deck</h3><ul class="links"><li><a href="./delivery/git-log.html">Git Log</a></li><li><a href="./delivery/github-log.html">GitHub Log</a></li><li><a href="./delivery/deployment-pipeline-log.html">Pipeline Log</a></li><li><a href="./delivery/command-line-log.html">Command Line Log</a></li></ul></li><li class="vol" data-vol="second-brain"><span class="num" aria-hidden="true">VII</span><h3 class="vol-title">Exocortex</h3><p class="kicker">closes the ring · links all six</p><ul class="links"><li><a href="./second-brain/second-brain-log.html">Second Brain Log</a></li></ul></li></ul></div></nav></section>
+<section class="stage stage--vault" aria-labelledby="v-h"><div class="vault-head"><h2 id="v-h">The Seldon Vault</h2><p>Capsules earned 1 / 7 · Frontend shown opened to demo the state</p></div>
+<div class="astro-wrap astro-wrap--vault"><svg class="chart" viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true" focusable="false"><ellipse class="orbit" cx="500.0" cy="320.0" rx="410" ry="237"/><ellipse class="orbit orbit--inner" cx="500.0" cy="320.0" rx="172" ry="100"/><polygon class="star" points="500.0,83.0 677.9,533.5 179.4,172.2 899.7,372.7 100.3,372.7 820.6,172.2 322.1,533.5"/><polygon class="star star--faint" points="500.0,83.0 899.7,372.7 322.1,533.5 179.4,172.2 820.6,172.2 677.9,533.5 100.3,372.7"/><g class="fan"><line x1="179.4" y1="172.2" x2="500.0" y2="83.0"/><line x1="179.4" y1="172.2" x2="820.6" y2="172.2"/><line x1="179.4" y1="172.2" x2="899.7" y2="372.7"/><line x1="179.4" y1="172.2" x2="677.9" y2="533.5"/><line x1="179.4" y1="172.2" x2="322.1" y2="533.5"/><line x1="179.4" y1="172.2" x2="100.3" y2="372.7"/></g><g class="ticks"><circle cx="500.0" cy="83.0" r="5"/><circle cx="820.6" cy="172.2" r="5"/><circle cx="899.7" cy="372.7" r="5"/><circle cx="677.9" cy="533.5" r="5"/><circle cx="322.1" cy="533.5" r="5"/><circle cx="100.3" cy="372.7" r="5"/><circle cx="179.4" cy="172.2" r="5"/></g></svg><div class="hub" aria-hidden="true"><b>1/7</b><span>capsules earned</span></div><ul class="astro astro--vault"><li class="cap-slot " data-slot="frontend"><button class="capsule capsule--open" data-capsule="vault-frontend" type="button"><span class="num" aria-hidden="true">I</span><span class="capsule-volume">frontend</span><span class="capsule-day">DAY 00 – 21</span><span class="capsule-title">The First Cargo Hold Loaded</span><span class="capsule-lock">OPEN · replay transmission</span></button></li><li class="cap-slot " data-slot="data-bridge"><button class="capsule capsule--sealed" data-capsule="vault-data-bridge" type="button"><span class="num" aria-hidden="true">II</span><span class="capsule-volume">data-bridge</span><span class="capsule-day">DAY 22</span><span class="capsule-title">The Encrypted Ferry</span><span class="capsule-lock">DUAL KEY: quiz + time</span></button></li><li class="cap-slot " data-slot="backend"><button class="capsule capsule--sealed" data-capsule="vault-backend" type="button"><span class="num" aria-hidden="true">III</span><span class="capsule-volume">backend</span><span class="capsule-day">DAY 23 – 26</span><span class="capsule-title">The Voice Speaks of Itself</span><span class="capsule-lock">DUAL KEY: quiz + time</span></button></li><li class="cap-slot " data-slot="database"><button class="capsule capsule--sealed" data-capsule="vault-database" type="button"><span class="num" aria-hidden="true">IV</span><span class="capsule-volume">database</span><span class="capsule-day">DAY ??</span><span class="capsule-title">The Dialogue in the Chart Room</span><span class="capsule-lock">DUAL KEY: quiz + time</span></button></li><li class="cap-slot " data-slot="ux"><button class="capsule capsule--sealed" data-capsule="vault-ux" type="button"><span class="num" aria-hidden="true">V</span><span class="capsule-volume">ux</span><span class="capsule-day">DAY ??</span><span class="capsule-title">The Habitable Atmosphere</span><span class="capsule-lock">DUAL KEY: quiz + time</span></button></li><li class="cap-slot " data-slot="delivery"><button class="capsule capsule--sealed" data-capsule="vault-delivery" type="button"><span class="num" aria-hidden="true">VI</span><span class="capsule-volume">delivery</span><span class="capsule-day">DAY ??</span><span class="capsule-title">The Recurring Wednesday</span><span class="capsule-lock">DUAL KEY: quiz + time</span></button></li><li class="cap-slot " data-slot="second-brain"><button class="capsule capsule--forge" data-capsule="vault-second-brain" type="button"><span class="num" aria-hidden="true">VII</span><span class="capsule-volume">second-brain</span><span class="capsule-day">DAY ??</span><span class="capsule-title">The Navigator’s Logbook</span><span class="capsule-lock">GATE NOT YET FORGED</span></button></li></ul></div>
+<div class="sleeper-crystal" role="status"><p>Sleeper sleeps</p><p>Choose a capsule. The transmission projects here.</p></div></section>
+</body></html>
