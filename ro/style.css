@@ -934,11 +934,13 @@ laser ascunse de energie de 1px și sclipiri simetrice de shunting de contrast r
 @sub-module: 11.3 — Containerul Suprafeței Holografice
 @sub-module: 11.4 — Grila Panourilor de Sticlă
 @sub-module: 11.5 — Cardurile de Volum
+@sub-module: 11.5.1 — Miezul Reactorului (Exocortexul în centrul celor șase)
 @sub-module: 11.6 — Titlurile de Volum
 @sub-module: 11.7 — Listele de Link-uri de Jurnal
 @sub-module: 11.8 — Link-ul Portalului Icosaedru
 Domeniu: .hud-toggle, .hud-arrow, .hud-overlay, .hud-panel, .hud-volume,
-      .hud-volume-title, .hud-log-links, .reactor-portal.
+      .hud-volume--core, .hud-core-kicker, .hud-volume-title, .hud-log-links,
+      .reactor-portal.
 Scop: Implementează panoul de navigare glassmorphism care alunecă în jos, înlocuind
 vechile liste de 2 link-uri nav de pe paginile index și recursive. Oferă un overlay
 comutabil cu animație eșalonată de secvență de pornire, textură de scanline CRT și
@@ -1002,8 +1004,8 @@ adaptare mobilă pe ecran complet.
 .hud-panel {
   display: grid; /* @layout: Tip de cutie — trece la modul Grid, activând controlul bidimensional de layout cu plasare explicită pe rânduri și coloane. */
   grid-template-columns: repeat(3, 1fr); /* @layout: Definiția pistelor de coloană — împarte grila în coloane: repeat(3, 1fr). */
-  gap: 20px; /* @layout: Canal inter-celular — setează spațierea între copiii grid/flex la 20px. */
-  padding: 30px 40px; /* @layout: Spațiere interioară (padding) — 30px sus și jos, 40px stânga și dreapta. */
+  gap: 0; /* @layout: Fără canal în grilă. Cei 20px dintre două carduri vin acum din marginile laterale de 10px ale fiecărui card (11.5), iar spațiul dintre cele două rânduri este rândul Miezului Reactorului (11.5.1). @reason: Un canal ar trage centrul fiecărei coloane departe de 1/6, 1/2 și 5/6 din lățimea grilei, exact acolo unde ajung conductele desenate în 11.5.1; cu margini, fiecare centru de coloană rămâne fix acolo. */
+  padding: 30px; /* @layout: Spațiere interioară — 30px pe toate cele patru laturi. Cu marginile laterale de 10px ale cardurilor, cardurile din margine stau tot la 40px de marginile panoului, ca pe vremea padding-ului de 40px. */
   max-width: 1200px; /* @layout: Constrângerea maximă a lățimii — limitează expansiunea la 1200px. Previne depășirea acestei limite de către element, păstrând integritatea layout-ului. */
   margin: 0 auto; /* @layout: Spațiere exterioară (margin) — 0 sus și jos; auto stânga și dreapta împarte egal lățimea rămasă, ceea ce centrează blocul. */
   height: 100%; /* @layout: Dimensiune verticală — setează înălțimea elementului la 100%. Determină spațiul vertical de ecran alocat acestei componente. */
@@ -1019,46 +1021,205 @@ adaptare mobilă pe ecran complet.
   border-left: 2px solid var(--nebula-pink); /* @component: Graniță de margine — desenează un border stâng: 2px solid var(--nebula-pink). Borderul definește perimetrul elementului și îl separă de componentele adiacente. */
   background: rgba(255, 255, 255, 0.03); /* @theme: Randare de suprafață — aplică rgba(255, 255, 255, 0.03) ca fundal. Servește ca fundație vizuală pe care este afișat tot conținutul. */
   border-radius: 4px; /* @component: Curbură de colț — rotunjește colțurile la 4px. Înmoaie aspectul geometric rigid, sugerând margini hardware lustruite. */
+  position: relative; /* @layout: Context de poziționare — porturile conductelor (11.5.1) sunt așezate absolut pe marginile cardului, deci se măsoară de la card. */
+  margin: 0 10px; /* @layout: Margini laterale — 10px stânga și dreapta, 20px între doi vecini: canalul pe care panoul nu-l mai are (11.4). */
 }
 
-.hud-volume:nth-child(1) {
-  animation-delay: 0.05s; /* @theme: Sub-proprietate de animație — configurează comportamentul de redare: 0.05s. */
+/* @block: SECVENȚA DE PORNIRE IRADIAZĂ DIN MIEZ
+   @concept: Energia pornește din centru. Miezul Exocortexului pornește primul;
+     apoi cele două volume din coloana lui, Puntea de Date deasupra și
+     Laboratorul UX dedesubt; apoi cele patru colțuri. Pe telefon, unde cele
+     șapte stau într-o singură coloană (00.2.B.5), aceleași întârzieri se
+     răspândesc tot din mijlocul coloanei.
+   @structure: Pozițiile sunt ordinea din DOM a meniului din index.html și
+     recursive-blueprint.html: 1 Frontend, 2 Puntea de Date, 3 Backend,
+     4 Exocortexul (miezul), 5 Bazele de Date, 6 UX, 7 Livrare.
+   @warning: Fiecare card are nevoie de o întârziere. Un card fără regulă aici
+     ar porni la 0s, înaintea miezului. */
+.hud-volume--core {
+  animation-delay: 0.05s; /* @theme: Întârzierea animației — miezul se aprinde primul, la 0.05s după ce se deschide panoul. */
 }
-.hud-volume:nth-child(2) {
-  animation-delay: 0.1s; /* @theme: Sub-proprietate de animație — configurează comportamentul de redare: 0.1s. */
-}
-.hud-volume:nth-child(3) {
-  animation-delay: 0.15s; /* @theme: Sub-proprietate de animație — configurează comportamentul de redare: 0.15s. */
-}
-.hud-volume:nth-child(4) {
-  animation-delay: 0.2s; /* @theme: Sub-proprietate de animație — configurează comportamentul de redare: 0.2s. */
-}
-.hud-volume:nth-child(5) {
-  animation-delay: 0.25s; /* @theme: Sub-proprietate de animație — configurează comportamentul de redare: 0.25s. */
-}
+.hud-volume:nth-child(2),
 .hud-volume:nth-child(6) {
-  animation-delay: 0.3s; /* @theme: Sub-proprietate de animație — configurează comportamentul de redare: 0.3s. */
+  animation-delay: 0.15s; /* @theme: Întârzierea animației — vecinii cei mai apropiați ai miezului, drept deasupra și dedesubt, cu 0.1s mai târziu. */
 }
-/* @reason: Al șaptelea volum, banda Exocortexului, pornește ultimul. Fără o
-   întârziere proprie n-ar moșteni niciuna, ar apărea PRIMUL și ar strica
-   secvența de pornire. */
+.hud-volume:nth-child(1),
+.hud-volume:nth-child(3),
+.hud-volume:nth-child(5),
 .hud-volume:nth-child(7) {
-  animation-delay: 0.35s; /* @theme: Sub-proprietate de animație — banda închide circuitul la 0.05s după Livrare. */
+  animation-delay: 0.25s; /* @theme: Întârzierea animației — cele patru colțuri, ultimele, la capetele conductelor curbe. */
 }
 
-/* @sub-module: 11.5.1 — BANDA EXOCORTEXULUI (volumul care trece pe sub toate șase)
-   @concept: Exocortexul este volumul prin care se învață toate celelalte, așa
-     că nu e o a șaptea celulă lângă cele șase: e o chilă sub ele.
-     grid-column: 1 / -1 o întinde de la prima linie a grilei până la ultima,
-     deci acoperă 3 coloane pe desktop, 2 la 1024px și 1 la 768px, fără vreun
-     breakpoint propriu, și niciun card nu rămâne singur pe un rând.
-   @theme: Cardul păstrează marginea și titlul roz ale fraților lui, pentru că
-     în acest meniu niciun volum nu are culoarea lui. Doar marginea de sus,
-     punctată, e solar-mint, culoarea Exocortexului pe index.html, iar titlul
-     poartă sensul, deci culoarea nu-l poartă niciodată singură. */
-.hud-volume--band {
-  grid-column: 1 / -1; /* @layout: Întinderea în grilă — de la prima linie de coloană la ultima, la orice breakpoint. */
-  border-top: 1px dashed var(--solar-mint); /* @theme: Cusătura mentă punctată — semnul conectorului, ecoul chenarului anexei de pe index.html. */
+/* @sub-module: 11.5.1 — MIEZUL REACTORULUI (Exocortexul în centrul celor șase)
+   @concept: Cele șase volume își păstrează tabelul de 3 × 2 din DAY 08: rândul
+     tangibil sus (Frontend, Puntea de Date, Backend) și rândul intangibil jos
+     (Bazele de Date, UX, Livrare). Exocortexul nu este a șaptea cutie lângă
+     ele. Este miezul rotund din spațiul dintre cele două rânduri, iar din el
+     pornesc șase conducte, fiecare spre un port al unui compartiment: volumul
+     prin care se învață toate celelalte, desenat ca lucrul care le alimentează.
+     Trei deasupra, miezul, trei dedesubt: șapte devine simetric față de un punct.
+   @structure: Miezul este al 4-lea dintre cele șapte carduri din DOM, cel din
+     mijloc, așa că Tab merge rândul de sus, miezul, rândul de jos, în ordinea
+     în care îl citește ochiul.
+     Fiecare card este apoi așezat explicit în grilă:
+       cardurile 1-3 -> rândul 1 (iau cele trei coloane, pe rând);
+       miezul        -> rândul 2, coloana 2;
+       cardurile 5-7 -> rândul 3.
+     Rândul 2 nu are înălțime fixă. Este cel puțin cât miezul plus marginile lui
+     de sus și de jos (212px) și, ca celelalte două rânduri, primește o parte
+     egală din înălțimea rămasă a panoului: panoul umple overlay-ul (11.4), iar
+     o grilă își întinde rândurile auto ca să-l umple, exact cum a făcut mereu
+     tabelul de 3 x 2.
+   @bridge: Seiful Seldon desenează aceeași formă cu capsulele lui (31.3.1).
+     Sub 720px cele șapte stau într-o singură coloană, pe o coloană vertebrală
+     (00.2.B.5); piesele în mișcare rulează doar când vizitatorul permite
+     mișcarea (00.2.D). */
+
+/* @block: CONDUCTELE, PĂSTRATE CA DOUĂ PROPRIETĂȚI PERSONALIZATE
+   @pedagogy: Un data URI scrie un fișier întreg în interiorul lui url(): aici
+     un mic SVG cu șase curbe, într-o cutie de 600 x 200. Ele pornesc din
+     mijlocul fiecărei coloane, de pe marginea de sus (x = 100, 300, 500; y = 0)
+     și de pe cea de jos (y = 200), și se termină toate în centru (300, 100).
+     preserveAspectRatio='none' lasă cutia să se întindă la orice lățime și
+     înălțime, iar vector-effect: non-scaling-stroke ține fiecare linie groasă
+     de 1.2px cât timp se întinde. Într-un data URI caracterul '#' ar încheia
+     adresa, de aceea culorile sunt scrise ca rgb() și rgba(), niciodată hex.
+   @reason: Două desene. --reactor-conduits stă pe loc. --reactor-conduits-live
+     adaugă liniuțe scurte mentă care alunecă pe aceleași curbe spre miez.
+     Pagina alege pe care să-l încarce, în propriul ei media query (00.2.D),
+     așa că varianta în mișcare urmează aceeași regulă ca orice mișcare de la
+     bord.
+   @bridge: Desenate de .hud-panel::before mai jos și de
+     .capsule-constellation::before în seif (31.3.1). */
+:root {
+  --reactor-conduits: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'><style>path{fill:none;stroke:rgba(167,243,208,0.32);stroke-width:1.2px;vector-effect:non-scaling-stroke}</style><path d='M100 0C100 70 300 35 300 100M300 0V100M500 0C500 70 300 35 300 100M100 200C100 130 300 165 300 100M300 200V100M500 200C500 130 300 165 300 100'/></svg>"); /* @theme: Cele șase conducte nemișcate, o linie mentă la 32% opacitate. */
+  --reactor-conduits-live: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'><style>path{fill:none;stroke:rgba(167,243,208,0.32);stroke-width:1.2px;vector-effect:non-scaling-stroke}.p{stroke:rgb(167,243,208);stroke-width:2px;stroke-dasharray:3 22;animation:f 2.8s linear infinite}@keyframes f{to{stroke-dashoffset:-50}}</style><path d='M100 0C100 70 300 35 300 100M300 0V100M500 0C500 70 300 35 300 100M100 200C100 130 300 165 300 100M300 200V100M500 200C500 130 300 165 300 100'/><path class='p' d='M100 0C100 70 300 35 300 100M300 0V100M500 0C500 70 300 35 300 100M100 200C100 130 300 165 300 100M300 200V100M500 200C500 130 300 165 300 100'/></svg>"); /* @theme: Aceleași șase conducte, cu un puls la fiecare 25 de unități care alunecă spre miez în 2.8s. */
+}
+
+/* @block: AȘEZAREA ÎN GRILĂ
+   @pedagogy: :nth-child(-n + 3) se potrivește pe pozițiile 3, 2 și 1 (n = 0,
+     1, 2; n = 3 ar da 0, care nu e o poziție). :nth-child(n + 5) se potrivește
+     pe 5, 6, 7 și pe toate cele de după. Când doar rândul e fixat, un card ia
+     următoarea coloană liberă a acelui rând, de la stânga la dreapta. */
+.hud-panel > .hud-volume:nth-child(-n + 3) {
+  grid-row: 1; /* @layout: Rândul 1 — rândul tangibil: Frontend, Puntea de Date, Backend. */
+}
+.hud-panel > .hud-volume:nth-child(n + 5) {
+  grid-row: 3; /* @layout: Rândul 3 — rândul intangibil: Bazele de Date, UX, Livrare. */
+}
+
+/* @block: STRATUL CONDUCTELOR
+   @pedagogy: ::before al unui container grid este și el un element al grilei,
+     așa că grid-area îl poate așeza ca pe orice card: de la linia de rând 2 la
+     3 și de la linia de coloană 1 la 4, tot rândul din mijloc. Nu are text,
+     deci nu adaugă înălțime proprie; se întinde ca să umple rândul pe care îl
+     face miezul.
+   @reason: Un pseudo-element în locul unui element în plus în HTML. Conductele
+     sunt decor: cititoarele de ecran și tasta Tab nu le întâlnesc niciodată. */
+.hud-panel::before {
+  content: ""; /* @component: Conținut generat — o cutie goală; fără o valoare content, pseudo-elementul nu se desenează deloc. */
+  grid-area: 2 / 1 / 3 / 4; /* @layout: Așezare în grilă — linia de rând 2 la 3, linia de coloană 1 la 4: tot rândul din mijloc. */
+  background: var(--reactor-conduits) center / 100% 100% no-repeat; /* @theme: Conductele nemișcate, întinse exact pe cutia rândului din mijloc. */
+  pointer-events: none; /* @component: Fără hit-testing — un clic pe o conductă trece la ce se află dedesubt. */
+}
+
+/* @block: PORTURILE (locul în care o conductă intră într-un compartiment)
+   @layout: Un inel de 9px pe mijlocul marginii cardului. left: 50% pune latura
+     stângă a inelului la mijloc; margin-left: -4.5px, jumătate din lățime, îl
+     trage înapoi ca centrul lui să stea acolo. bottom (sau top): -5px lasă
+     jumătate din el în afara cardului, pe linia unde începe conducta.
+   @structure: Un card din rândul de sus își poartă portul pe ::after, pe
+     marginea de jos; unul din rândul de jos îl poartă pe ::before, pe marginea
+     de sus. */
+.hud-panel > .hud-volume:nth-child(-n + 3)::after,
+.hud-panel > .hud-volume:nth-child(n + 5)::before {
+  content: ""; /* @component: Conținut generat — o cutie goală pentru port. */
+  position: absolute; /* @layout: Scos din flux și așezat față de card (11.5 face din card contextul de poziționare). */
+  left: 50%; /* @layout: Ancora orizontală — mijlocul cardului. */
+  width: 9px; /* @layout: Diametrul portului — 9px lățime... */
+  height: 9px; /* @layout: ...și 9px înălțime. */
+  margin-left: -4.5px; /* @layout: Înapoi cu jumătate din lățime, ca inelul să fie centrat pe mijlocul cardului. */
+  border-radius: 50%; /* @component: Rotund — un pătrat cu colțuri de 50% este un cerc. */
+  background: rgb(10, 11, 30); /* @theme: Culoarea carenei overlay-ului (11.3), ca inelul să pară gol pe dinăuntru. */
+  border: 1px solid var(--solar-mint); /* @theme: Inelul mentă al portului. */
+  box-shadow: 0 0 8px rgba(167, 243, 208, 0.6); /* @theme: O mică strălucire mentă, portul care trage energie. */
+  z-index: 2; /* @layout: Stivuire — deasupra fundalului și a textului cardului. */
+}
+.hud-panel > .hud-volume:nth-child(-n + 3)::after {
+  bottom: -5px; /* @layout: Rândul de sus — portul atârnă pe jumătate în afara marginii de jos a cardului. */
+}
+.hud-panel > .hud-volume:nth-child(n + 5)::before {
+  top: -5px; /* @layout: Rândul de jos — portul atârnă pe jumătate în afara marginii de sus a cardului. */
+}
+
+/* @block: MIEZUL
+   @component: Cardul Exocortexului, făcut rotund. Păstrează animația de
+     pornire a cardului comun și întârzierea din 11.5, și își schimbă forma și
+     culoarea.
+   @theme: Solar-mint este culoarea Exocortexului pe index.html. Culoarea nu e
+     singurul semn: titlul numește volumul, iar forma și locul din centru spun
+     ce este. Contrast: titlul mentă are în jur de 15:1 pe carena întunecată;
+     kicker-ul gri, în jur de 7:1 pe mijlocul ușor luminat al miezului. */
+.hud-volume--core {
+  grid-area: 2 / 2; /* @layout: Așezare în grilă — rândul 2, coloana 2: centrul tabelului. */
+  justify-self: center; /* @layout: Centrat pe lățimea coloanei... */
+  align-self: center; /* @layout: ...și pe înălțimea rândului. */
+  width: 188px; /* @layout: Diametrul miezului — 188px, loc pentru cea mai lungă etichetă, "JURNAL SECOND BRAIN" din meniul românesc, pe un singur rând... */
+  height: 188px; /* @layout: ...în ambele direcții, ca cercul să rămână rotund. */
+  margin: 12px 0; /* @layout: 12px deasupra și dedesubt: împreună cu miezul de 188px fac rândul din mijloc înalt de cel puțin 212px. Înlocuiesc marginile laterale de 10px ale cardurilor. */
+  padding: 12px; /* @layout: Spațiere interioară — ține textul departe de marginea curbă. */
+  display: flex; /* @layout: Flexbox — stivuiește titlul, kicker-ul și linkul... */
+  flex-direction: column; /* @layout: ...de sus în jos... */
+  align-items: center; /* @layout: ...centrate pe lățime... */
+  justify-content: center; /* @layout: ...și pe înălțime, în mijlocul cercului. */
+  text-align: center; /* @layout: Rânduri centrate, pentru text într-un cadru rotund. */
+  border: 1px solid var(--solar-mint); /* @component: O margine mentă de jur împrejur; înlocuiește marginea stângă roz a celorlalte carduri. */
+  border-radius: 50%; /* @component: Rotund — cardul devine un cerc. */
+  background:
+    radial-gradient(circle at 50% 45%, rgba(167, 243, 208, 0.16), rgba(10, 11, 30, 0.96) 62%),
+    rgb(10, 11, 30); /* @theme: Două straturi, primul deasupra: o strălucire mentă slabă în inimă, care se stinge spre carena întunecată, peste o culoare plină de carenă. @reason: Stratul plin face miezul opac, așa că conductele se opresc la margine și nu-i taie niciodată textul. */
+  box-shadow:
+    0 0 0 7px rgb(10, 11, 30),
+    0 0 0 8px rgba(167, 243, 208, 0.35),
+    0 0 46px rgba(167, 243, 208, 0.22),
+    inset 0 0 26px rgba(167, 243, 208, 0.12); /* @theme: Patru umbre, prima deasupra: un gol de 7px în culoarea carenei, care taie conductele înainte să atingă marginea, un inel exterior subțire mentă, un halou larg mentă și o strălucire înăuntru. */
+  z-index: 3; /* @layout: Stivuire — deasupra stratului de conducte și a porturilor. */
+}
+
+/* @block: INELUL PUNCTAT AL MIEZULUI
+   @theme: Un cerc mentă punctat la 18px în afara marginii, carcasa
+     reactorului. Se rotește încet (48s pe tură) doar când mișcarea e
+     permisă (00.2.D). */
+.hud-volume--core::before {
+  content: ""; /* @component: Conținut generat — o cutie goală pentru inel. */
+  position: absolute; /* @layout: Așezat față de miez... */
+  inset: -18px; /* @layout: ...la 18px dincolo de fiecare latură a lui. */
+  border-radius: 50%; /* @component: Rotund, ca miezul. */
+  border: 1px dashed rgba(167, 243, 208, 0.45); /* @theme: Carcasa mentă punctată; punctele sunt cele care fac vizibilă o rotație. */
+  pointer-events: none; /* @component: Fără hit-testing — inelul nu prinde niciodată un clic. */
+}
+
+.hud-volume--core .hud-volume-title {
+  color: var(--solar-mint); /* @theme: Numele Exocortexului în solar-mint. */
+  margin: 0 0 2px; /* @layout: Doar 2px dedesubt, până la kicker. */
+  padding: 0; /* @layout: Fără padding sub titlu... */
+  border-bottom: 0; /* @component: ...și fără subliniere: o linie dreaptă ar tăia un cadru rotund. */
+  letter-spacing: 3px; /* @layout: Spațiere mai largă, pentru un titlu scurt într-un cerc mare. */
+}
+
+/* @component: Kicker-ul, singurul rând de explicație al miezului. */
+.hud-core-kicker {
+  margin: 0 0 6px; /* @layout: 6px deasupra linkului. */
+  font-family: var(--font-main); /* @theme: Fontul meniului. */
+  font-size: 0.56rem; /* @layout: Mic — o legendă, mai discretă decât titlul și linkul. */
+  letter-spacing: 2px; /* @layout: Spațiere largă, vocea de legendă a HUD-ului. */
+  text-transform: uppercase; /* @layout: Majuscule, ca orice etichetă din meniu. */
+  color: #a2a2aa; /* @theme: Gri stins, o etichetă secundară (în jur de 7:1 aici). */
+}
+
+.hud-volume--core .hud-log-links {
+  justify-content: center; /* @layout: Lista de linkuri este un rând flex care se încolonează (11.7); aici linkurile ei sunt centrate. */
+  text-wrap: balance; /* @layout: Dacă o etichetă are nevoie de două rânduri în cerc, browserul face cele două rânduri cam la fel de lungi, în loc să lase un cuvânt singur pe al doilea. */
 }
 
 /* @sub-module: 11.6 — TITLUL DE VOLUM */
@@ -3361,6 +3522,18 @@ micro-scalare asimetrice și blochează o rețea protectoare anti-stivuire avans
   color: var(--amber-glow) !important; /* @theme: Culoarea textului — setează prim-planul la var(--amber-glow) !important. Determină contrastul față de fundal și afectează direct lizibilitatea. */
   border-bottom-color: rgba(255, 179, 0, 0.2) !important; /* @line: Setează border-bottom-color la rgba(255, 179, 0, 0.2) !important. Această declarație configurează proprietatea CSS corespunzătoare pentru acest element. */
 }
+/* @reason: Miezul își păstrează menta și pe această pagină. Cele două reguli
+   de mai sus revopsesc în chihlimbar marginea stângă și titlul fiecărui card,
+   cu !important. Miezul nu are o margine stângă a lui (marginea lui este un
+   cerc mentă întreg), iar un arc de chihlimbar pe o parte s-ar citi ca un
+   defect. Regulile acestea au aceeași greutate și vin mai târziu, deci câștigă.
+   @bridge: Miezul este desenat în 11.5.1. */
+.blueprint-layout .hud-volume--core {
+  border-left-color: var(--solar-mint) !important; /* @theme: Arcul stâng al miezului rămâne mentă. */
+}
+.blueprint-layout .hud-volume--core .hud-volume-title {
+  color: var(--solar-mint) !important; /* @theme: Titlul Exocortexului rămâne mentă. */
+}
 .blueprint-layout p code {
   color: var(--solar-mint) !important; /* @theme: Culoarea textului — setează prim-planul la var(--solar-mint) !important. Determină contrastul față de fundal și afectează direct lizibilitatea. */
 }
@@ -3373,6 +3546,7 @@ micro-scalare asimetrice și blochează o rețea protectoare anti-stivuire avans
 @sub-module: 31.1 — Puntea Camerei
 @sub-module: 31.2 — Citirea Telemetriei de Călătorie
 @sub-module: 31.3 — Constelația Capsulelor
+@sub-module: 31.3.1 — Constelația-Reactor (Jurnalul de Bord ca miez)
 @sub-module: 31.4 — Stările Capsulelor
 @sub-module: 31.5 — Cristalul Adormitului
 @sub-module: 31.6 — Panoul Quiz Nav-Gate
@@ -3766,21 +3940,121 @@ Modulul 00 este întotdeauna ultimul modul al foii de stil.
 .capsule-constellation {
   display: grid; /* @layout: Ansamblu grid — constelația capsulelor sigilate. */
   grid-template-columns: repeat(3, 1fr); /* @layout: Column track definition — three capsules per row on desktop. */
-  gap: 14px; /* @layout: Inter-cell gutter — spacing between capsules. */
-  margin-bottom: 32px; /* @layout: Spațiere externă — separă constelația de cristal. */
+  gap: 0; /* @layout: Fără canal. Marginile laterale de 7px ale fiecărei capsule (31.3.1) fac cei 14px dintre coloane, așa că centrele coloanelor rămân acolo unde ajung conductele, ca în meniu (11.4). */
+  margin: 0 -7px 32px; /* @layout: -7px stânga și dreapta anulează marginile laterale ale capsulelor din margine, ca ele să rămână aliniate cu marginile camerei; 32px dedesubt separă constelația de cristal. */
 }
 
-/* @reason: O capsulă pentru fiecare volum, iar șapte volume nu se împart la
-   trei: a șaptea capsulă ar sta singură sub prima coloană, cu două celule
-   goale alături. Regula e bună; afișarea nu era. O capsulă care este ultima ȘI
-   prima de pe rândul ei (poziția 1, 4, 7 ... = 3n + 1) ia în schimb tot rândul,
-   așa că ultimul rând e mereu plin.
-   @concept: Selectorul descrie forma, nu capsula. Dacă seiful va ține vreodată
-   8 sau 9 capsule, nu se mai potrivește, iar grila se umple normal. Pe
-   telefoane (00.2.B) constelația are o singură coloană, deci întinderea nu
-   schimbă nimic acolo. */
-.capsule-constellation > .capsule:last-child:nth-child(3n + 1) {
-  grid-column: 1 / -1; /* @layout: Întinderea în grilă — ultima capsulă rămasă singură se întinde peste toate coloanele. */
+/* @sub-module: 31.3.1 — CONSTELAȚIA-REACTOR (Jurnalul de Bord ca miez)
+   @concept: Seiful vorbește limba meniului (11.5.1): șase capsule în tabelul
+     de 3 x 2, iar Jurnalul de Bord al Navigatorului, capsula Exocortexului, ca
+     miezul rotund dintre cele două rânduri, legat de toate șase.
+   @warning: Motorul (MECANISMUL 10 din script.js) adaugă capsulele în ordinea
+     din shared/data/vault-transmissions.json, iar regulile acestea numără
+     poziții. JSON-ul trebuie să le listeze în ordinea din DAY 08, cu Jurnalul
+     de Bord al 4-lea: Frontend, Puntea de Date, Backend, Exocortexul, Bazele
+     de Date, UX, Livrare. Forma este desenată pentru șapte; un al optulea volum
+     cere un layout nou, nu un rând în plus.
+   @reason: O constelație goală (manifestul nu s-a încărcat încă sau nu s-a
+     putut încărca) nu arată conducte rătăcite: rândul din mijloc își ia
+     înălțimea de la capsula-miez, deci fără capsule stratul conductelor nu
+     are înălțime. */
+.capsule-constellation::before {
+  content: ""; /* @component: Conținut generat — stratul conductelor, ca în meniu. */
+  grid-area: 2 / 1 / 3 / 4; /* @layout: Așezare în grilă — tot rândul din mijloc. */
+  background: var(--reactor-conduits) center / 100% 100% no-repeat; /* @theme: Aceleași conducte nemișcate ca în meniu (11.5.1), întinse pe rândul din mijloc al seifului. */
+  pointer-events: none; /* @component: Fără hit-testing — clicurile ajung la capsule. */
+}
+
+.capsule-constellation > .capsule {
+  margin: 0 7px; /* @layout: Margini laterale — 7px pe fiecare parte, 14px între două capsule: canalul pe care grila nu-l mai are. */
+}
+.capsule-constellation > .capsule:nth-child(-n + 3) {
+  grid-row: 1; /* @layout: Rândul 1 — primele trei capsule: Frontend, Puntea de Date, Backend. */
+}
+.capsule-constellation > .capsule:nth-child(n + 5) {
+  grid-row: 3; /* @layout: Rândul 3 — capsulele 5-7: Bazele de Date, UX, Livrare. */
+}
+
+/* @block: PORTURILE — aceleași inele mentă de 9px ca în meniu (11.5.1). */
+.capsule-constellation > .capsule:nth-child(-n + 3)::after,
+.capsule-constellation > .capsule:nth-child(n + 5)::before {
+  content: ""; /* @component: Conținut generat — o cutie goală pentru port. */
+  position: absolute; /* @layout: Așezat față de capsulă, care e deja context de poziționare (31.3). */
+  left: 50%; /* @layout: Ancora orizontală — mijlocul capsulei. */
+  width: 9px; /* @layout: Diametrul portului — 9px lățime... */
+  height: 9px; /* @layout: ...și 9px înălțime. */
+  margin-left: -4.5px; /* @layout: Înapoi cu jumătate din lățime, ca inelul să fie centrat. */
+  border-radius: 50%; /* @component: Rotund. */
+  background: rgb(10, 11, 30); /* @theme: Centru întunecat, ca inelul să pară gol pe dinăuntru. */
+  border: 1px solid var(--solar-mint); /* @theme: Inelul mentă al portului. */
+  box-shadow: 0 0 8px rgba(167, 243, 208, 0.6); /* @theme: O mică strălucire mentă. */
+  z-index: 2; /* @layout: Stivuire — deasupra sticlei capsulei. */
+}
+.capsule-constellation > .capsule:nth-child(-n + 3)::after {
+  bottom: -5px; /* @layout: Rândul de sus — portul atârnă pe jumătate în afara marginii de jos. */
+}
+.capsule-constellation > .capsule:nth-child(n + 5)::before {
+  top: -5px; /* @layout: Rândul de jos — portul atârnă pe jumătate în afara marginii de sus. */
+}
+
+/* @block: CAPSULA-MIEZ
+   @selector: Butonul Jurnalului de Bord, găsit după id-ul pe care motorul îl
+     scrie în data-capsule. Un selector de atribut numește capsula însăși, așa
+     că aspectul rotund urmează Jurnalul chiar dacă locul lui în JSON se schimbă.
+   @reason: Selectorul e mai greu (două clase și un atribut) decât regulile de
+     stare din 31.4 (câte o clasă), așa că marginea mentă rămâne în orice stare.
+     Singura excepție, rozul capsulei care se citește, e reluată mai jos cu un
+     selector și mai greu. */
+.capsule-constellation > .capsule[data-capsule="vault-second-brain"] {
+  grid-area: 2 / 2; /* @layout: Așezare în grilă — rândul 2, coloana 2: centrul tabelului. */
+  justify-self: center; /* @layout: Centrată pe lățimea coloanei... */
+  align-self: center; /* @layout: ...și pe înălțimea rândului. */
+  width: 216px; /* @layout: Diametrul miezului — 216px... */
+  height: 216px; /* @layout: ...în ambele direcții, ca cercul să rămână rotund. */
+  min-height: 0; /* @layout: Renunță la minimul de 130px al celorlalte capsule; mărimea e dată mai sus. */
+  margin: 10px 0; /* @layout: 10px deasupra și dedesubt: rândul din mijloc are 236px. */
+  padding: 24px; /* @layout: Spațiere interioară — ține textul departe de marginea curbă. */
+  align-items: center; /* @layout: Câmpurile capsulei, centrate pe lățime... */
+  justify-content: center; /* @layout: ...și pe înălțimea cercului. */
+  text-align: center; /* @layout: Rânduri centrate, pentru text într-un cadru rotund. */
+  border-color: var(--solar-mint); /* @theme: O margine mentă, oricare ar fi starea lacătului. */
+  border-radius: 50%; /* @component: Rotund — capsula devine un cerc. */
+  background:
+    radial-gradient(circle at 50% 45%, rgba(167, 243, 208, 0.14), rgba(10, 11, 30, 0.97) 62%),
+    rgb(10, 11, 30); /* @theme: O strălucire mentă slabă în inimă, peste o culoare plină de carenă. Stratul plin oprește conductele la margine; cât capsula e sigilată, tot butonul e estompat la 75% (31.4), așa că ele se văd prin el doar foarte slab. */
+  box-shadow:
+    0 0 0 7px rgb(10, 11, 30),
+    0 0 0 8px rgba(167, 243, 208, 0.35),
+    0 0 46px rgba(167, 243, 208, 0.2); /* @theme: Un gol întunecat de 7px care taie conductele înainte de margine, un inel exterior subțire mentă, un halou larg mentă. */
+  z-index: 3; /* @layout: Stivuire — deasupra conductelor și a porturilor. */
+}
+.capsule-constellation > .capsule--active[data-capsule="vault-second-brain"] {
+  border-color: var(--nebula-pink, #ff007f); /* @theme: În citire — marginea devine nebula-pink, ca la orice capsulă (31.4). */
+  box-shadow:
+    0 0 0 7px rgb(10, 11, 30),
+    0 0 0 8px rgba(255, 0, 127, 0.4),
+    0 0 22px rgba(255, 0, 127, 0.4); /* @theme: Aceleași inele, în roz. */
+}
+.capsule-constellation > .capsule[data-capsule="vault-second-brain"]::before {
+  content: ""; /* @component: Conținut generat — carcasa punctată a miezului. */
+  position: absolute; /* @layout: Așezată față de capsulă... */
+  inset: -20px; /* @layout: ...la 20px dincolo de fiecare latură a ei. */
+  border-radius: 50%; /* @component: Rotundă, ca miezul. */
+  border: 1px dashed rgba(167, 243, 208, 0.45); /* @theme: Carcasa mentă punctată; se rotește doar când mișcarea e permisă (00.2.D). */
+  pointer-events: none; /* @component: Fără hit-testing — inelul nu prinde niciodată un clic. */
+}
+.capsule-constellation > .capsule[data-capsule="vault-second-brain"] .capsule-day {
+  position: static; /* @layout: Înapoi în flux: o insignă de colț nu are colț pe un cerc... */
+  order: -1; /* @layout: ...așa că ziua urcă în vârful stivei. */
+}
+.capsule-constellation > .capsule[data-capsule="vault-second-brain"] .capsule-volume {
+  color: var(--solar-mint, #a7f3d0); /* @theme: Eticheta volumului în menta Exocortexului. */
+}
+.capsule-constellation > .capsule[data-capsule="vault-second-brain"] .capsule-lock {
+  margin-top: 6px; /* @layout: Un spațiu fix: lacătul nu mai trebuie împins spre marginea de jos (31.3). */
+}
+.capsule-constellation > .capsule[data-capsule="vault-second-brain"]:focus-visible {
+  outline-offset: 12px; /* @component: Inelul de focus de la tastatură stă la 12px în afară, dincolo de margine și de golul întunecat din jurul ei. */
 }
 
 .capsule {
@@ -4608,7 +4882,8 @@ ansamblul plasmatic poliedric volumetric cu 20 de fețe.
 @group: E — SECVENȚE DE PORNIRE A COMPONENTELOR // INTRARE EȘALONATĂ
 REZUMAT: Acest grup deține keyframe-urile de inițializare pentru componentele
 individuale care au nevoie de propria lor animație de intrare: cardurile de glisare
-în sus ale panoului HUD, cursorul mașinii de scris care clipește și plutirea cristalului.
+în sus ale panoului HUD, cursorul mașinii de scris care clipește și plutirea cristalului;
+și rotația lentă a inelului Miezului Reactorului.
 ========================================================================== */
 
 /* @keyframe: E1 — SECVENȚA DE PORNIRE A CARDURILOR DIN OVERLAY-UL HUD */
@@ -4642,6 +4917,16 @@ individuale care au nevoie de propria lor animație de intrare: cardurile de gli
   }
   50% {
     transform: translateY(-7px); /* @theme: Transformare geometrică — aplică translateY(-7px) fără a afecta fluxul documentului. */
+  }
+}
+
+/* @keyframe: E4 — ROTAȚIA INELULUI MIEZULUI REACTORULUI
+   @bridge: Rotește carcasa punctată a miezului Exocortexului din meniu (11.5.1)
+   și a capsulei Jurnalului de Bord din seif (31.3.1). E legată doar în 00.2.D,
+   deci nu rulează niciodată pentru un vizitator care a cerut mișcare redusă. */
+@keyframes reactor-ring-spin {
+  to {
+    transform: rotate(360deg); /* @theme: O tură întreagă; animația pornește din unghiul de repaus al inelului (0deg). */
   }
 }
 
@@ -4731,7 +5016,9 @@ vault-unseal ridică camera în; vault-rise ridică panoul Nav-Gate.
 @module: 00.2 — QUERY-URI MEDIA & MOTOARE DE IZOLARE SPAȚIALĂ
 @section: 00.2.A — Protocol Desktop: Ecrane Mari (min-width: 769px)
 @section: 00.2.B — Protocol Global de Mutație: Viewport-uri Mobile (max-width: 768px)
+@section: 00.2.B.5 — Coloana Vertebrală a Reactorului (max-width: 719px)
 @section: 00.2.C — Protocolul de Mișcare Redusă (prefers-reduced-motion: reduce)
+@section: 00.2.D — Protocolul de Mișcare Permisă (prefers-reduced-motion: no-preference)
 Scop: Ancorează reviziile adaptive ale viewport-ului, împărțite în două fluxuri
 comportamentale stricte. Protocolul Desktop îngheață viewport-urile de jurnal cu două coloane
 și tunelurile de derulare, în timp ce Protocolul Mobile strivește granițele într-o
@@ -4890,9 +5177,13 @@ Vizează grila panoului HUD specific pentru viewport-uri de dimensiune tabletă.
 ========================================================================== */
 
 @media screen and (max-width: 1024px) {
+  /* @reason: Panoul își păstrează aici cele trei coloane. Miezul Reactorului
+     are nevoie de tabelul de 3 x 2 de o parte și de alta a miezului (11.5.1),
+     iar la 1024px fiecare coloană are încă în jur de 320px, destul loc pentru
+     cele zece linkuri ale Backend-ului. Se strânge într-o singură coloană
+     abia sub 720px (00.2.B.5). */
   .hud-panel {
-    grid-template-columns: repeat(2, 1fr); /* @layout: Definiția pistelor de coloană — împarte grila în coloane: repeat(2, 1fr). */
-    padding: 20px; /* @layout: Spațiere interioară (padding) — 20px pe toate cele patru laturi. */
+    padding: 16px 10px; /* @layout: Spațiere interioară — 16px sus și jos, 10px stânga și dreapta; cu marginile laterale de 10px ale cardurilor, cardurile din margine stau la 20px de marginile laterale, ca înainte. @reason: 16px în loc de 20px sus și jos, ca pe un ecran de 1024 x 768 meniul românesc, cu etichetele lui mai lungi, să încapă tot fără bară de derulare. */
   }
 }
 
@@ -5291,10 +5582,11 @@ Vizează grila panoului HUD specific pentru viewport-uri de dimensiune tabletă.
     padding: 0 2px !important; /* @layout: Spațiere interioară (padding) — 0 sus și jos, 2px stânga și dreapta. !important o face să câștige în fața regulilor concurente. */
   }
 
+  /* @reason: De la 768px în jos până la 720px, Miezul Reactorului își păstrează
+     cele trei coloane, fiecare de în jur de 235px. Coloana unică, pe coloana ei
+     vertebrală, începe sub 720px (00.2.B.5); aici se strânge doar padding-ul. */
   .hud-panel {
-    grid-template-columns: 1fr; /* @layout: Definiția pistelor de coloană — împarte grila în coloane: 1fr. */
-    padding: 15px; /* @layout: Spațiere interioară (padding) — 15px pe toate cele patru laturi. */
-    gap: 12px; /* @layout: Canal inter-celular — setează spațierea între copiii grid/flex la 12px. */
+    padding: 15px 5px; /* @layout: Spațiere interioară — 15px sus și jos, 5px stânga și dreapta; cu marginile laterale de 10px ale cardurilor, cardurile din margine stau la 15px de margini, ca înainte. */
   }
   .hud-toggle {
     font-size: 0.6rem !important; /* @layout: Scala caracterelor — setează mărimea textului la 0.6rem !important. Stabilește ierarhia tipografică a componentei. */
@@ -5429,9 +5721,8 @@ Vizează grila panoului HUD specific pentru viewport-uri de dimensiune tabletă.
     grid-template-columns: repeat(2, 1fr); /* @layout: Definiția pistelor de coloană — două celule per rând pe tablete. */
   }
 
-  .capsule-constellation {
-    grid-template-columns: 1fr; /* @layout: Definiția pistelor de coloană — o capsulă per rând pe mobil. */
-  }
+  /* @reason: Constelația capsulelor își păstrează cele trei coloane până la
+     720px, ca meniul; coloana ei unică, cu coloana vertebrală, stă în 00.2.B.5. */
 
   /* ========================================================================
   @sub-section: B6 — COMPRESIA BANNERULUI „ÎN CONSTRUCȚIE"
@@ -5469,6 +5760,116 @@ Vizează grila panoului HUD specific pentru viewport-uri de dimensiune tabletă.
 
 
 /* ==========================================================================
+@section: 00.2.B.5 — COLOANA VERTEBRALĂ A REACTORULUI (max-width: 719px)
+@concept: Un telefon e prea îngust pentru trei coloane, așa că Miezul
+  Reactorului (11.5.1, 31.3.1) se strânge într-una: aceleași 3 + miez + 3,
+  citite de sus în jos, înșirate pe o coloană vertebrală, conducta din mijloc
+  desfășurată. Miezul rămâne la mijloc, iar ordinea rămâne ordinea din DOM,
+  așa că ce citește ochiul, ce atinge Tab și ce anunță un cititor de ecran
+  rămân la fel.
+@structure: Conductele de desktop (::before al grilei) sunt oprite. În locul
+  lor, fiecare element în afară de ultimul desenează bucata de coloană
+  vertebrală de sub el, cu ::after: o linie mentă de 1px peste golul de 26px,
+  plus un inel-port la fiecare capăt care atinge un compartiment. Un singur
+  pseudo-element ține toate trei semnele, pictate ca trei straturi de fundal
+  (primul din listă e pictat deasupra):
+    1. un inel la capătul de sus (radial-gradient: centru întunecat, margine mentă);
+    2. un inel la capătul de jos;
+    3. linia însăși, un linear-gradient lat de 1px pe mijloc.
+  Miezul nu are porturi proprii, așa că linia de deasupra lui (de la cardul 3)
+  și linia de sub el (a lui) poartă câte un singur inel, la capătul dinspre
+  compartiment.
+@pedagogy: De ce linii în goluri, și nu o singură linie lungă în spatele
+  întregii coloane? Cardurile și capsulele sigilate sunt sticlă transparentă:
+  o linie din spatele lor s-ar vedea prin fiecare dintre ele.
+========================================================================== */
+
+@media screen and (max-width: 719px) {
+  .hud-panel,
+  .capsule-constellation {
+    grid-template-columns: 1fr; /* @layout: O singură coloană — cele șapte stau în șir. */
+    row-gap: 26px; /* @layout: 26px între două elemente: lungimea fiecărei bucăți de coloană vertebrală. */
+  }
+  .hud-panel {
+    padding: 15px; /* @layout: Spațiere interioară — 15px pe toate laturile; marginile laterale ale cardurilor cad mai jos. */
+  }
+  .capsule-constellation {
+    margin: 0 0 32px; /* @layout: Fără margini laterale negative: capsulele și le pierd și ele pe ale lor. 32px dedesubt, până la cristal. */
+  }
+  .hud-panel::before,
+  .capsule-constellation::before {
+    display: none; /* @layout: Fără conducte curbe într-o singură coloană; coloana vertebrală le ține locul. */
+  }
+
+  /* @selector: Aceiași selectori ca regulile de așezare din 11.5.1 și 31.3.1,
+     ca acestea, venind mai târziu în fișier, să câștige. */
+  .hud-panel > .hud-volume:nth-child(-n + 3),
+  .hud-panel > .hud-volume:nth-child(n + 5),
+  .capsule-constellation > .capsule:nth-child(-n + 3),
+  .capsule-constellation > .capsule:nth-child(n + 5) {
+    grid-row: auto; /* @layout: Înapoi la așezarea automată: fiecare element ia următorul rând, în ordinea din DOM. */
+  }
+  .hud-panel > .hud-volume,
+  .capsule-constellation > .capsule {
+    margin: 0; /* @layout: Lățime întreagă — fără margini laterale într-o singură coloană. */
+  }
+  .hud-panel > .hud-volume--core {
+    grid-area: auto; /* @layout: Miezul intră în șir, al 4-lea din 7, la mărimea lui de desktop. Selectorul are aceeași greutate ca regula de margine de mai sus și vine după ea, așa că marginea proprie a miezului câștigă. */
+    margin: 8px auto; /* @layout: 8px de aer în plus deasupra și dedesubt pentru inelul punctat; auto îl centrează pe coloana vertebrală. */
+  }
+  .capsule-constellation > .capsule[data-capsule="vault-second-brain"] {
+    grid-area: auto; /* @layout: Jurnalul de Bord intră în șir, al 4-lea din 7, la mărimea lui de desktop. */
+    margin: 8px auto; /* @layout: Aer pentru inelul punctat; auto îl centrează pe coloana vertebrală. */
+  }
+
+  /* @block: COLOANA VERTEBRALĂ — porturile rândului de jos de pe desktop sunt
+     oprite; bucățile de coloană vertebrală de mai jos desenează în schimb
+     fiecare port. */
+  .hud-panel > .hud-volume:nth-child(n + 5)::before,
+  .capsule-constellation > .capsule:nth-child(n + 5)::before {
+    display: none; /* @layout: Portul de pe marginea de sus a unui card aparține acum bucății de coloană vertebrală de deasupra lui. */
+  }
+  .hud-panel > .hud-volume:not(:last-child)::after,
+  .capsule-constellation > .capsule:not(:last-child)::after {
+    content: ""; /* @component: Conținut generat — o bucată de coloană vertebrală. */
+    position: absolute; /* @layout: Așezată față de elementul de deasupra golului. */
+    top: calc(100% - 4.5px); /* @layout: Pornește la 4.5px în interiorul marginii de jos a elementului, ca primul inel să fie centrat pe acea margine. */
+    bottom: auto; /* @layout: Anulează decalajul de jos al portului de desktop (11.5.1). */
+    left: 50%; /* @layout: Pe linia de mijloc a coloanei... */
+    width: 9px; /* @layout: ...lată de 9px, cât un inel... */
+    margin-left: -4.5px; /* @layout: ...și trasă înapoi cu jumătate, ca să fie centrată. */
+    height: calc(26px + 9px); /* @layout: Golul de 26px, plus o jumătate de inel la fiecare capăt. */
+    border: 0; /* @component: Fără margine: inelele sunt pictate de straturile de fundal de mai jos. */
+    border-radius: 0; /* @component: O bandă simplă, nu un cerc. */
+    box-shadow: none; /* @theme: Fără strălucire pe bandă. */
+    background:
+      radial-gradient(circle at 50% 4.5px, rgb(10, 11, 30) 3.5px, var(--solar-mint) 3.5px 4.5px, transparent 5px),
+      radial-gradient(circle at 50% calc(100% - 4.5px), rgb(10, 11, 30) 3.5px, var(--solar-mint) 3.5px 4.5px, transparent 5px),
+      linear-gradient(rgba(167, 243, 208, 0.32), rgba(167, 243, 208, 0.32)) 50% 0 / 1px 100% no-repeat; /* @theme: Inelul de la capătul de sus, inelul de la capătul de jos, linia de 1px dintre ele. */
+    z-index: 2; /* @layout: Stivuire — deasupra sticlei elementului. */
+  }
+  /* @layout: Cardul 3, deasupra miezului: inelul lui doar sus (portul propriu);
+     linia continuă peste marginea de 8px a miezului, până în marginea lui. */
+  .hud-panel > .hud-volume:nth-child(3)::after,
+  .capsule-constellation > .capsule:nth-child(3)::after {
+    height: calc(26px + 8px + 4.5px); /* @layout: Golul, marginea miezului și o jumătate de inel. */
+    background:
+      radial-gradient(circle at 50% 4.5px, rgb(10, 11, 30) 3.5px, var(--solar-mint) 3.5px 4.5px, transparent 5px),
+      linear-gradient(rgba(167, 243, 208, 0.32), rgba(167, 243, 208, 0.32)) 50% 0 / 1px 100% no-repeat; /* @theme: Un inel, apoi linia. */
+  }
+  /* @layout: Miezul, al 4-lea: linia pleacă din marginea lui și se termină în
+     portul cardului 5. */
+  .hud-panel > .hud-volume:nth-child(4)::after,
+  .capsule-constellation > .capsule:nth-child(4)::after {
+    top: 100%; /* @layout: Pornește de pe marginea de jos a miezului: miezul nu are port. */
+    height: calc(8px + 26px + 4.5px); /* @layout: Marginea miezului, golul și o jumătate de inel. */
+    background:
+      radial-gradient(circle at 50% calc(100% - 4.5px), rgb(10, 11, 30) 3.5px, var(--solar-mint) 3.5px 4.5px, transparent 5px),
+      linear-gradient(rgba(167, 243, 208, 0.32), rgba(167, 243, 208, 0.32)) 50% 0 / 1px 100% no-repeat; /* @theme: Linia, apoi un inel. */
+  }
+}
+
+/* ==========================================================================
 @section: 00.2.C — PROTOCOLUL DE MIȘCARE REDUSĂ (prefers-reduced-motion: reduce)
 ==========================================================================
 @reason: Unii vizitatori îi cer sistemului de operare să reducă mișcarea,
@@ -5504,4 +5905,26 @@ Vizează grila panoului HUD specific pentru viewport-uri de dimensiune tabletă.
     scroll-behavior: auto !important; /* @reason: Salturile la ancore taie direct, fără să alunece pe pagină. */
   }
 }
+}
+
+/* ==========================================================================
+@section: 00.2.D — PROTOCOLUL DE MIȘCARE PERMISĂ (prefers-reduced-motion: no-preference)
+==========================================================================
+@reason: Cealaltă jumătate a lui 00.2.C. Mișcarea nouă de la bord este legată
+  doar aici, pentru vizitatorii al căror sistem NU a cerut mai puțină mișcare,
+  așa că cererea e respectată din oficiu, nu anulată după aceea. Tot ce
+  animează această secțiune este deja desenat, nemișcat, de regulile de mai
+  sus: conductele și inelele punctate se citesc singure, iar mișcarea doar
+  adaugă ceva peste ele.
+@bridge: Miezul Reactorului din meniu (11.5.1) și din seif (31.3.1).
+========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .hud-panel::before,
+  .capsule-constellation::before {
+    background-image: var(--reactor-conduits-live); /* @theme: Schimbă conductele nemișcate cu desenul în care pulsurile alunecă spre miez. Se schimbă doar imaginea; mărimea și poziția rămân. */
+  }
+  .hud-volume--core::before,
+  .capsule-constellation > .capsule[data-capsule="vault-second-brain"]::before {
+    animation: reactor-ring-spin 48s linear infinite; /* @theme: Carcasa punctată face o tură la fiecare 48s, cu viteză constantă, cât timp pagina e deschisă (keyframe E4). */
+  }
 }

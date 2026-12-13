@@ -277,8 +277,10 @@
 
       <!-- @block: HOLOGRAPHIC NAVIGATION OVERLAY
         A slide-down glassmorphism panel that displays all 7 project volumes
-        with their sub-log links. Each volume fades in with a staggered
-        boot-sequence delay (see CSS .hud-volume:nth-child delays).
+        with their sub-log links: the six in their 3 x 2 table, the
+        Exocortex as the round core between the two rows. Each volume fades in
+        with a staggered boot-sequence delay that starts at the core and
+        spreads out (see CSS 11.5).
         The overlay covers 70vh on desktop and full screen on mobile.
       -->
       <div class="hud-overlay">
@@ -317,6 +319,43 @@
               <li><a href="./backend/documentation-log.html">Documentation Log</a></li>
               <li><a href="./backend/performance-log.html">Performance Log</a></li>
               <li><a href="./backend/deployment-log.html">Deployment Log</a></li>
+            </ul>
+          </div>
+
+          <!-- @block: THE EXOCORTEX VOLUME — THE REACTOR CORE OF THE SIX
+            The seventh volume, study methods: the notes through which every
+            other volume is learned. It connects the other decks the way the
+            Data Bridge connects frontend and backend, so it is not drawn as a
+            seventh box beside them but as the round core between the two
+            rows, with a conduit running to each of the six.
+            @structure:
+              [div class="hud-volume hud-volume--core"] is the card. It is the
+              4th of the seven children of .hud-panel, after Backend and before
+              Database: the middle of the DOM, so Tab and a screen reader reach
+              it between the top row and the bottom row, where the eye finds
+              it. The modifier hud-volume--core makes the shared card round and
+              mint and places it at the centre of the grid (style.css 11.5.1);
+              the boot sequence starts with it (style.css 11.5).
+              [h3 class="hud-volume-title"] "Exocortex" is the volume's name, in
+              the menu's short form (as "Data Bridge" stands for "The Data
+              Bridge").
+              [p class="hud-core-kicker"] "links all six" says what the core is
+              for. It is real text, so a screen reader reads it too, between the
+              name and the link.
+              [a href="./second-brain/second-brain-log.html"] opens the volume's
+              one log. "./" is en/, the folder of this index.html, so the path
+              reaches en/second-brain/second-brain-log.html. "Second Brain Log"
+              follows the "<topic> Log" label of every HUD link.
+            @reason:
+              The conduits and their ports are drawn by CSS pseudo-elements
+              (style.css 11.5.1), not by elements here: they are decoration,
+              so the HTML holds only the seven volumes.
+          -->
+          <div class="hud-volume hud-volume--core">
+            <h3 class="hud-volume-title">Exocortex</h3>
+            <p class="hud-core-kicker">links all six</p>
+            <ul class="hud-log-links">
+              <li><a href="./second-brain/second-brain-log.html">Second Brain Log</a></li>
             </ul>
           </div>
 
@@ -360,39 +399,6 @@
                   and Backend lists already wrap the same way.
               -->
               <li><a href="./delivery/command-line-log.html">Command Line Log</a></li>
-            </ul>
-          </div>
-
-          <!-- @block: THE EXOCORTEX VOLUME — THE BAND UNDER THE SIX
-            The seventh volume, study methods: the notes through which every
-            other volume is learned. It connects the other decks the way the
-            Data Bridge connects frontend and backend, so it is not drawn as a
-            seventh cell beside them but as a band that runs under all six.
-            @structure:
-              [div class="hud-volume hud-volume--band"] is the card. It is the
-              seventh child of .hud-panel, the last in the DOM, so the boot
-              sequence reaches it last (style.css 11.5, nth-child(7) at 0.35s)
-              and a screen reader announces it after Delivery, in the order the
-              index page tells the volumes.
-              The second class, hud-volume--band, is a modifier: it adds
-              grid-column: 1 / -1 and the mint dashed top edge (style.css
-              11.5.1) to the shared .hud-volume card.
-              [h3 class="hud-volume-title"] "Exocortex" is the volume's name, in
-              the menu's short form (as "Data Bridge" stands for "The Data
-              Bridge").
-              [a href="./second-brain/second-brain-log.html"] opens the volume's
-              one log. "./" is en/, the folder of this index.html, so the path
-              reaches en/second-brain/second-brain-log.html. "Second Brain Log"
-              follows the "<topic> Log" label of every HUD link.
-            @reason:
-              grid-column: 1 / -1 spans the band across every column at every
-              breakpoint (3 on desktop, 2 at 1024px, 1 at 768px), so no card is
-              left alone on a row and the six keep their places.
-          -->
-          <div class="hud-volume hud-volume--band">
-            <h3 class="hud-volume-title">Exocortex</h3>
-            <ul class="hud-log-links">
-              <li><a href="./second-brain/second-brain-log.html">Second Brain Log</a></li>
             </ul>
           </div>
         </div>
@@ -863,9 +869,10 @@
           Landscape to the Backend Sector, so it follows the bridge's pattern
           (an annex section, a dashed border, a tinted h2, cosmic dividers)
           in solar-mint, the ship's colour for steady data streams.
-          It comes last on the page, after the Delivery Deck, because in the
-          Command Deck menu it is the band that runs under all six volumes:
-          the menu and the page tell the volumes in the same order.
+          It comes last on the page, after the Delivery Deck: a page is
+          read from top to bottom, so here the annex closes the sequence. In
+          the Command Deck menu, a two-dimensional table, it sits at the
+          centre instead, as the core the six are plugged into.
         @structure:
           [section id="second-brain" class="exocortex-volume"] is the volume.
           The id is the volume's slug, the same word as its folder
