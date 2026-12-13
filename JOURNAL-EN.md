@@ -3704,3 +3704,73 @@ And the ship sailed on, many voices and one log — and the seal in the captain'
 *Record, kept by the Scribe: PR #20, the 23 Romanian log pages (branch `ro-log-reason-comments`, merged on DAY 43); the drafts review, card `t_ad5e95c8` (KEEP, BACKLOG 011); the structure reviews, cards `t_c975e8cf` and `t_791fd940`; the six capsules, card `t_499b6977`; the full-journal link removed, PR #22; the DECISIONS record, PR #21 (merged the day after).*
 
 *Fuel log, kept by the Quartermaster. Each card of the day carried its own cap: $1.50 for the drafts, $1 for each review of the structure, $2.50 for this entry. What they really cost belongs in the ledger, `docs/ledger/cost-ledger.md`.*
+
+---
+
+# DAY 44 — The Seventh Compartment, Which Is Not a Room
+
+*Log kept by: the Scribe · ship's reckoning: the night the seventh compartment was opened, 01:41 → after 02:00*
+
+On DAY 08 the captain spread the volume map across her screen like a star chart and divided the vessel into six compartments, each with its own didactic gravity. She closed the page with four words: *Six compartments. One hull.* Not one lesson had been learned in any of them yet. That is her argument for this page, and it is a good one. A compartment can be described before its cargo arrives. What it is for, and why it has the shape it has, does not have to wait for the notes.
+
+So this is a technique day, in the manner of DAY 08, for the one compartment DAY 08 did not have.
+
+## Why a Seventh
+
+The day before, the captain asked for a seventh volume, for the way she studies: Obsidian, the second brain, the craft of taking notes. She gave two reasons, and they are the whole case. *"It connects all the other decks, the way the Data Bridge connects frontend and backend."* And: *"it's how I learn everything else."*
+
+Each of the six compartments holds a subject. HTML is learned on the Frontend, SQL in the Database Void, Git on the Delivery Deck. None of them holds the thing that does the learning. Every note the student takes, on every deck, goes somewhere, and that somewhere had no place on the map. It lived in a folder on her laptop, in Obsidian, the program whose handbook she called her *oxygen tank* (DAY 40). A ship that teaches how it is built, and never says how its captain learns, has left out its own method.
+
+## Not a Room
+
+The six compartments are rooms. You walk into the Frontend and the hull is around you; you walk into the Database Void and the shelves are there. The seventh is not like that. It is not a subject. It is the part of the captain's mind that she keeps outside her skull.
+
+The name says so. An **exocortex** is science fiction's word for an external brain: memory and thought carried by a tool outside the body. In 1998 two philosophers, Andy Clark and David Chalmers, gave the same idea a sober form in *The Extended Mind*: when a notebook does for someone what their memory would do, the notebook is, for that moment, part of the mind. Tiago Forte calls it a *second brain*. The ship calls it **The Exocortex**, and in Romanian **Exocortexul**.
+
+The ship already had a cortex. On DAY 12 the recursive blueprint, the Autognostic Engine, called itself *"the ship's neural cortex stripped bare"*: the vessel reading its own source. The Exocortex is the other half of that sentence. The Engine is how the ship knows itself. The Exocortex is how the captain knows everything else.
+
+## How It Connects the Six
+
+The Data Bridge connects two decks, the interface and the data, and JSON crosses between them. The Exocortex connects all six, and it does not stand between them. It stands beside each one. A note on the box model belongs to the Frontend; the same note, linked to a note on contrast, belongs to the UX Lab as well. In a slip-box a note has no single shelf. It has links, and the links are the point.
+
+That is why, in the curriculum, it is not a phase. Phases come one after another, and this volume runs beside all of them. It is a **Continuous** row, like Delivery: about twenty-five hours, about six of them in the week after the student's lesson with the Teacher, then about one hour a week until week 30, spent on the notes themselves rather than on reading about notes. It gates nothing. No phase waits for it, because every phase already uses it.
+
+## Where It Sits, Exactly
+
+A compartment's walls have technique in them, and DAY 08 would want it written down.
+
+- **The folder.** The volume lives in `en/second-brain/` and `ro/second-brain/`, and its page is `second-brain-log.html`: the *Second Brain Log*, in Romanian the *Jurnal Second Brain*. The folder is named for the subject, not for the deck. A folder is part of every address that points into it, and an address is expensive to change; a deck's title is cheap. So the cheap name carries the poetry, and the expensive one carries the plain word. The slug is `second-brain` everywhere: the folder, the anchor on the index, the shelf in the bibliography, the capsule's volume.
+- **The annex.** On the index it comes after the Delivery Deck, past one more `hr.cosmic-divider`, in the pattern of the Data Bridge: a `<section>` of its own, a dashed border, a tinted title. The tint is not amber. It is `--solar-mint`, `#a7f3d0`, a colour the ship already carried, and DAY 00 says what it means: *"`solar-mint` is the colour of oxygen on a damaged ship."* The oxygen tank got the colour of oxygen. Only the letters of the title turn mint; the pink glow of the deck's titles stays. And the annex does not tremble. The Data Bridge shakes a little, because it spans two territories. The Exocortex spans all of them, and it holds still. Its one motion, a glow when a hand comes near, is switched off for any visitor whose `prefers-reduced-motion` asks for stillness.
+- **The band.** In the Command Deck menu the six volumes stand in a grid. The seventh is the grid's seventh child, and it takes the whole width under the six, `grid-column: 1 / -1`, at every screen size. It arrives last, `nth-child(7)`, 0.35 seconds after the panel opens. Its card is pink like the others, because it is one of them; only its top edge is drawn dashed, in mint, so the eye sees a band beneath the six and not a stray seventh tile. The same band was set in all four copies of the panel: the two indexes and the two blueprints.
+- **The shelf.** The bibliography gained a seventh shelf, **VII. The Exocortex**. The Hiring Gate moved to VIII and the Humanities Deck to IX. Where one shelf gated nothing, now two do.
+- **The page.** The Second Brain Log is a placeholder deck, like the Command Line Log of DAY 42: four sectors, *The Obsidian Vault*, *The Slip-Box*, *PARA & CODE* and *The Extended Mind*, each with one placeholder day, under the *Under Construction* banner.
+
+## The Capsule That Fills Its Row
+
+The vault has a rule, and the captain's words for it are exact: the number of capsules must be the same as the number of volumes. Six volumes, six capsules (DAY 43). Seven volumes, seven. She saw at once what would look broken, and named it: *"Not the rule is broke here, but the display/design."* Six capsules sat in two neat rows of three, and a seventh would have stood alone at the start of a third.
+
+So the seventh fills its row. On a wide screen it spans the whole last row of the constellation, `1 / -1`. The rule that does it does not name the capsule. It names the shape, `.capsule:last-child:nth-child(3n+1)`: the last capsule, when it is alone on its row. If an eighth volume ever comes aboard, the rule lets go of the seventh by itself.
+
+The capsule is called *The Navigator's Logbook*. It is `DAY ??` and `pending`, it asks for seven ship-hours, and it has no Nav-Gate quiz yet. Each gate is written from a volume's foundational facts, and this volume's facts will come from the student's own notes. A quiz written before them would turn the opposite road of DAY 43 around: the game would come before the canon. So the capsule shows **GATE NOT YET FORGED**, and a hand that knocks on it gets a quiet word from the Sleeper instead of a gate.
+
+## What It Will Teach
+
+Method, not content. The content is the student's, and it does not exist yet.
+
+The spine is two free sources: **zettelkasten.de**, for the slip-box, one idea to a note and a link from every note to another; and **Obsidian Help**, for the tool itself, its vaults, links and backlinks. Forte's *Building a Second Brain* stands on the shelf as a reference, read for two short ideas: **PARA**, four places for every note (Projects, Areas, Resources, Archives), and **CODE**, four moves for every note (Capture, Organize, Distill, Express). Clark and Chalmers are the reading for the seventh day, when the week's work is done: the argument for why any of this is part of a mind.
+
+What she will write there, how her vault is shaped, which note links to which: none of it is on this page, because none of it has happened. It waits for her lesson with the Teacher, Prof. Ada Itaca. The room is ready before the voyage, so the first note has a place to land.
+
+## Coda
+
+So DAY 44 opened a seventh compartment and filled none of it: one folder in each tongue, one band beneath the six, one capsule across a whole row, one more shelf, and one empty page under a banner. `volume-status.json` stays as it has been since the first day, zero bytes, until all seven volumes are written into it together.
+
+DAY 08 ended: *Six compartments. One hull.* It stays as it was written, because this journal is history. But the hull has a seventh part now, and the seventh is not a room. It is the one the captain carries into all the others.
+
+The leviathan laid that night the ring of the *exocortex*: the ring that says a ship that learns needs a memory outside its hull, and that memory is the captain's own.
+
+And the ship sailed on, many voices and one log — and the seal in the captain's hand.
+
+*Record, kept by the Scribe: branch `seventh-volume`; the data and docs, `92e1724`, 01:41; the deck, its pages and every link, `2dbe734`, 02:00; this entry; one pull request, for the captain's seal. The consult cards behind the names and the shapes: `t_8e249940`, `t_0642ef44`, `t_497b3700`.*
+
+*Fuel log, kept by the Quartermaster. Each card of the night carried its own cap: $4.50 for this entry, the full read of the journal included. What it really cost belongs in the ledger, `docs/ledger/cost-ledger.md`.*
