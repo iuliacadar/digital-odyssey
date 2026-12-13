@@ -864,7 +864,7 @@ document.addEventListener("DOMContentLoaded", () => {
   //  Example: /digital-odyssey/en/frontend/html-log.html -> frontend/html-log
   const path = window.location.pathname.replace(/\/$/, ""); // Strip any trailing slash first, so the regex starts clean.
   const match = path.match(
-    /\/(frontend|backend|database|data-bridge|ux|delivery)\/([^/]+?)\.html$/,
+    /\/(frontend|backend|database|data-bridge|ux|delivery|second-brain)\/([^/]+?)\.html$/,
   );
   let currentWaypoint = null; // Holds the readable name for this page, or null if the page isn't a waypoint.
 
@@ -1116,8 +1116,14 @@ document.addEventListener("DOMContentLoaded", () => {
           : passed
             ? "ripening"  // quiz done, time still short.
             : "sealed";   // otherwise: locked.
+        //  A capsule can reach the manifest before its Nav-Gate is written: the
+        //  shell (title, teaser, ship-hours) first, the quiz once her notes
+        //  exist. Without a quiz there is no first key to turn, so the lock
+        //  says so instead of promising a test that is not there yet.
         const lockLabel = // Human-readable lock text, matching the state.
-          !passed && !ripened
+          !cap.quiz
+            ? `${lang === "ro" ? "POARTĂ ÎN LUCRU" : "GATE NOT YET FORGED"}`
+            : !passed && !ripened
             ? `${lang === "ro" ? "CHEIE DUALĂ: test + timp" : "DUAL KEY: quiz + time"}`
             : !passed
               ? `${lang === "ro" ? "TEST NECESAR" : "QUIZ REQUIRED"}`
@@ -1150,7 +1156,19 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    //  Case 2: quiz not yet passed — open the Nav-Gate.
+    //  Case 2a: no quiz written yet — there is no gate to open. The guard
+    //  stands before openNavGate(), which reads cap.quiz.title and would throw
+    //  a TypeError on a capsule that has no quiz.
+    if (!passed && !cap.quiz) {
+      setSleeperStatus(
+        lang === "ro"
+          ? "POARTA ACESTEI CAPSULE ÎNCĂ SE FĂUREȘTE — testul ei așteaptă notițele căpitanului. Întoarce-te când volumul are primele pagini."
+          : "THIS CAPSULE'S GATE IS STILL BEING FORGED — its test waits for the captain's notes. Return when the volume has its first pages.",
+      );
+      return;
+    }
+
+    //  Case 2b: quiz not yet passed — open the Nav-Gate.
     if (!passed) {
       openNavGate(cap); // First key still missing: give the test.
       return;

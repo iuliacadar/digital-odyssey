@@ -276,7 +276,7 @@
       </button>
 
       <!-- @block: HOLOGRAPHIC NAVIGATION OVERLAY
-        Identical panel to the index page — all 6 volumes with sub-log links.
+        Identical panel to the index page — all 7 volumes with sub-log links.
         The recursive page uses the same HUD so the crew never feels lost:
         they can teleport to any sector directly from the engine room.
       -->
@@ -345,6 +345,25 @@
                   moves to a second line, as the longer lists already do.
               -->
               <li><a href="./delivery/command-line-log.html">Command Line Log</a></li>
+            </ul>
+          </div>
+          <!-- @block: THE EXOCORTEX VOLUME — THE BAND UNDER THE SIX
+            The seventh volume, study methods, the same band index.html
+            carries: the seventh and last child of .hud-panel, so it boots last
+            (style.css 11.5, nth-child(7) at 0.35s).
+            [div class="hud-volume hud-volume--band"] adds the modifier that
+            spans the band across every column (grid-column: 1 / -1) and draws
+            its mint dashed top edge (style.css 11.5.1). On this page the cards
+            wear amber (style.css 30.11), which recolours only their left edge
+            and title, so the band keeps its mint seam here too.
+            [a href="./second-brain/second-brain-log.html"] is relative to this
+            page's folder (en/), so it opens en/second-brain/second-brain-log.html;
+            "Second Brain Log" is the label the other HUD uses for it.
+          -->
+          <div class="hud-volume hud-volume--band">
+            <h3 class="hud-volume-title">Exocortex</h3>
+            <ul class="hud-log-links">
+              <li><a href="./second-brain/second-brain-log.html">Second Brain Log</a></li>
             </ul>
           </div>
         </div>
@@ -477,7 +496,7 @@
           <h2 class="panel-title">Raw Source Stream</h2>
 
           <!-- @block: FILE SELECTOR CONSOLE
-            A horizontally scrollable console listing all 33 project files
+            A horizontally scrollable console listing all 34 project files
             grouped by volume. Each button carries a data-path attribute
             that JavaScript reads via the Fetch API to retrieve and display
             the source code. The first tab (recursive-blueprint.html) is
@@ -567,6 +586,27 @@
                 instead of starting a second row.
             -->
             <button class="tab-btn" data-path="delivery/command-line-log.html">command-line-log.html</button>
+
+            <!-- EXOCORTEX -->
+            <!-- @file:
+              The seventh volume's group, last in the strip as the Exocortex is
+              last in the HUD and on index.html.
+              [span class="volume-label"] "EXOCORTEX" is the group's label, in
+              the same capitals as the other volume labels; it is plain text,
+              not a control, so Tab skips it.
+              [button class="tab-btn" data-path="second-brain/second-brain-log.html"]
+              fetches en/second-brain/second-brain-log.html (relative to this
+              page's folder, en/) and shows it as raw text, comments included.
+              MECANISM 08 in script.js handles it through the one delegated
+              click listener on the console, so the tab needs no JavaScript of
+              its own.
+              @reason:
+                The console is one row that never wraps (white-space: nowrap,
+                overflow-x: auto), so the new group extends the horizontal
+                scroll instead of starting a second row.
+            -->
+            <span class="volume-label">EXOCORTEX</span>
+            <button class="tab-btn" data-path="second-brain/second-brain-log.html">second-brain-log.html</button>
           </div>
 
           <!-- @block: CODE INSPECTOR TERMINAL

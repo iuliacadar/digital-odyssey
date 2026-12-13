@@ -93,11 +93,13 @@ DIGITAL-ODYSSEY/
 │   ├── ux/                            # UX chapter
 │   │   ├── ux-foundations-log.html
 │   │   └── accessibility-log.html
-│   └── delivery/                      # Delivery chapter
-│       ├── command-line-log.html      # The Linux shell; placeholder deck (Under Construction) until her notes fill it
-│       ├── deployment-pipeline-log.html
-│       ├── git-log.html
-│       └── github-log.html
+│   ├── delivery/                      # Delivery chapter
+│   │   ├── command-line-log.html      # The Linux shell; placeholder deck (Under Construction) until her notes fill it
+│   │   ├── deployment-pipeline-log.html
+│   │   ├── git-log.html
+│   │   └── github-log.html
+│   └── second-brain/                  # Exocortex chapter
+│       └── second-brain-log.html      # Study methods; placeholder deck (Under Construction) until her notes fill it
 ├── ro/                                # Romanian volume (mirrors en/)
 │   ├── README.md                      # The Romanian translation of this README
 │   ├── index.html
@@ -116,7 +118,8 @@ DIGITAL-ODYSSEY/
 │   ├── database/
 │   ├── data-bridge/
 │   ├── ux/
-│   └── delivery/
+│   ├── delivery/
+│   └── second-brain/
 └── shared/                            # Shared across both volumes
     ├── README.md                      # What lives here and why (English)
     ├── README-ro.md                   # The same, in Romanian

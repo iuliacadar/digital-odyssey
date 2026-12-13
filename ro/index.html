@@ -280,7 +280,7 @@
       </button>
 
       <!-- @block: OVERLAY-UL DE NAVIGAȚIE HOLOGRAPHIC
-        Un panou glisant cu efect glassmorphism care afișează toate cele 6 volume
+        Un panou glisant cu efect glassmorphism care afișează toate cele 7 volume
         ale proiectului cu linkurile lor de jurnal. Fiecare volum apare cu o
         întârziere eșalonată de pornire (vezi CSS .hud-volume:nth-child delays).
         Overlay-ul acoperă 70vh pe desktop și ecranul complet pe mobil.
@@ -368,6 +368,40 @@
               <li><a href="./delivery/command-line-log.html">Jurnal Linie de Comandă</a></li>
             </ul>
           </div>
+
+          <!-- @block: VOLUMUL EXOCORTEXUL — BANDA DE SUB CELE ȘASE
+            Al șaptelea volum, metodele de studiu: notițele prin care se învață
+            toate celelalte volume. Leagă celelalte punți așa cum Puntea de Date
+            leagă frontend-ul de backend, de aceea nu e desenat ca a șaptea
+            celulă lângă ele, ci ca o bandă care trece pe sub toate șase.
+            @structure:
+              [div class="hud-volume hud-volume--band"] este cardul. Este al
+              șaptelea copil al lui .hud-panel, ultimul din DOM, așa că secvența
+              de pornire ajunge la el ultima (style.css 11.5, nth-child(7) la
+              0.35s), iar un cititor de ecran îl anunță după Livrare, în ordinea
+              în care pagina index povestește volumele.
+              A doua clasă, hud-volume--band, este un modificator: adaugă
+              grid-column: 1 / -1 și marginea de sus mentă, punctată (style.css
+              11.5.1), cardului comun .hud-volume.
+              [h3 class="hud-volume-title"] "Exocortexul" este numele volumului.
+              [a href="./second-brain/second-brain-log.html"] deschide singurul
+              jurnal al volumului. "./" este ro/, folderul acestui index.html,
+              deci calea ajunge la ro/second-brain/second-brain-log.html.
+              "Jurnal Second Brain" urmează eticheta "Jurnal <temă>" a fiecărui
+              link din HUD; "Second Brain" este termenul lui Forte și rămâne în
+              engleză.
+            @reason:
+              grid-column: 1 / -1 întinde banda peste toate coloanele, la orice
+              breakpoint (3 pe desktop, 2 la 1024px, 1 la 768px), așa că niciun
+              card nu rămâne singur pe un rând, iar cele șase își păstrează
+              locurile.
+          -->
+          <div class="hud-volume hud-volume--band">
+            <h3 class="hud-volume-title">Exocortexul</h3>
+            <ul class="hud-log-links">
+              <li><a href="./second-brain/second-brain-log.html">Jurnal Second Brain</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </nav>
@@ -379,7 +413,7 @@
     <div class="navbar-spacer"></div>
     <!-- @concept:
       Navbar-ul are acum două stări: restrâns (doar logo + buton de comutare) și
-      expandat (overlay-ul holografic cu toate cele 6 volume). Acest lucru menține
+      expandat (overlay-ul holografic cu toate cele 7 volume). Acest lucru menține
       puntea de comandă curată, făcând în același timp fiecare sector accesibil
       într-o singură atingere.
     -->
@@ -825,6 +859,54 @@
           <h3>Linia de Comandă</h3>
           <p>Consola de zbor — shell-ul Linux, comenzile și pipe-urile sale și interfața text care conduce întreaga navă de la un singur prompt.</p>
           <a href="./delivery/command-line-log.html" class="archive-link">Accesează Jurnalul Detaliat</a>
+        </article>
+      </section>
+
+      <!-- @structure: DIVIZOR COSMIC
+        @reason:
+          <hr> creează o pauză tematică între secțiunile majore. Aici desparte
+          Puntea de Livrare de anexa Exocortexului de dedesubt, așa cum un
+          divizor desparte anexa Punții de Date de vecinii ei.
+      -->
+      <hr class="cosmic-divider" />
+
+      <!-- @block: SECȚIUNEA EXOCORTEXUL — AL ȘAPTELEA VOLUM
+        @theme:
+          Exocortexul este al doilea volum-anexă al navei: metodele de studiu,
+          notițele prin care se învață toate celelalte volume. Leagă toate
+          celelalte punți așa cum Puntea de Date leagă Peisajul Frontend de
+          Sectorul Backend, de aceea urmează tiparul punții (o secțiune-anexă,
+          un chenar punctat, un h2 colorat, divizoare cosmice), în solar-mint,
+          culoarea navei pentru fluxurile constante de date.
+          Vine ultimul pe pagină, după Puntea de Livrare, pentru că în meniul
+          Punții de Comandă este banda care trece pe sub toate cele șase
+          volume: meniul și pagina povestesc volumele în aceeași ordine.
+        @structure:
+          [section id="second-brain" class="exocortex-volume"] este volumul.
+          Id-ul este slug-ul volumului, același cuvânt ca folderul lui
+          (second-brain/), deci un link spre index.html#second-brain ajunge
+          aici. Clasa îi dă rama mentă de anexă (style.css 25.4).
+          [header class="category-header"] ține h2-ul, numele volumului, și un
+          [p] de un rând care spune la ce folosește volumul.
+          [article id="second-brain-log" class="log-entry"] este singura fișă:
+          [h3] "Second Brain", subiectul jurnalului; [p] descrierea ei, întâi o
+          stație a navei, apoi ce cuprinde jurnalul; și link-ul de arhivă, care
+          deschide ro/second-brain/second-brain-log.html ("./" este ro/,
+          folderul acestui index.html).
+        @reason:
+          Jurnalul însuși este încă o punte provizorie, iar pagina lui o spune
+          cu un banner „În Construcție"; această fișă doar trimite spre el.
+      -->
+      <section id="second-brain" class="exocortex-volume">
+        <header class="category-header">
+          <h2>Exocortexul</h2>
+          <p>O memorie ținută în afara craniului — notițele prin care se învață toate celelalte punți.</p>
+        </header>
+
+        <article id="second-brain-log" class="log-entry">
+          <h3>Second Brain</h3>
+          <p>Nucleul de memorie — Obsidian, cartoteca Zettelkasten, PARA și CODE: metodele care fac din fiecare lecție notițe pe care nava le poate regăsi.</p>
+          <a href="./second-brain/second-brain-log.html" class="archive-link">Accesează Jurnalul Detaliat</a>
         </article>
       </section>
     </main>

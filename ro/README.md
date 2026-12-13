@@ -95,11 +95,13 @@ DIGITAL-ODYSSEY/
 │   ├── ux/                            # Capitolul UX
 │   │   ├── ux-foundations-log.html
 │   │   └── accessibility-log.html
-│   └── delivery/                      # Capitolul livrare
-│       ├── command-line-log.html      # Shell-ul Linux; punte provizorie („În Construcție”) până o umplu notițele ei
-│       ├── deployment-pipeline-log.html
-│       ├── git-log.html
-│       └── github-log.html
+│   ├── delivery/                      # Capitolul livrare
+│   │   ├── command-line-log.html      # Shell-ul Linux; punte provizorie („În Construcție”) până o umplu notițele ei
+│   │   ├── deployment-pipeline-log.html
+│   │   ├── git-log.html
+│   │   └── github-log.html
+│   └── second-brain/                  # Capitolul exocortex
+│       └── second-brain-log.html      # Metodele de studiu; punte provizorie („În Construcție”) până o umplu notițele ei
 ├── ro/                                # Volumul român (oglindă pentru en/)
 │   ├── README.md                      # Acest fișier: traducerea în română a README-ului din rădăcină
 │   ├── index.html
@@ -118,7 +120,8 @@ DIGITAL-ODYSSEY/
 │   ├── database/
 │   ├── data-bridge/
 │   ├── ux/
-│   └── delivery/
+│   ├── delivery/
+│   └── second-brain/
 └── shared/                            # Partajat între ambele volume
     ├── README.md                      # Ce se află aici și de ce (engleză)
     ├── README-ro.md                   # Același lucru, în română

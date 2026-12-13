@@ -1039,6 +1039,27 @@ adaptare mobilă pe ecran complet.
 .hud-volume:nth-child(6) {
   animation-delay: 0.3s; /* @theme: Sub-proprietate de animație — configurează comportamentul de redare: 0.3s. */
 }
+/* @reason: Al șaptelea volum, banda Exocortexului, pornește ultimul. Fără o
+   întârziere proprie n-ar moșteni niciuna, ar apărea PRIMUL și ar strica
+   secvența de pornire. */
+.hud-volume:nth-child(7) {
+  animation-delay: 0.35s; /* @theme: Sub-proprietate de animație — banda închide circuitul la 0.05s după Livrare. */
+}
+
+/* @sub-module: 11.5.1 — BANDA EXOCORTEXULUI (volumul care trece pe sub toate șase)
+   @concept: Exocortexul este volumul prin care se învață toate celelalte, așa
+     că nu e o a șaptea celulă lângă cele șase: e o chilă sub ele.
+     grid-column: 1 / -1 o întinde de la prima linie a grilei până la ultima,
+     deci acoperă 3 coloane pe desktop, 2 la 1024px și 1 la 768px, fără vreun
+     breakpoint propriu, și niciun card nu rămâne singur pe un rând.
+   @theme: Cardul păstrează marginea și titlul roz ale fraților lui, pentru că
+     în acest meniu niciun volum nu are culoarea lui. Doar marginea de sus,
+     punctată, e solar-mint, culoarea Exocortexului pe index.html, iar titlul
+     poartă sensul, deci culoarea nu-l poartă niciodată singură. */
+.hud-volume--band {
+  grid-column: 1 / -1; /* @layout: Întinderea în grilă — de la prima linie de coloană la ultima, la orice breakpoint. */
+  border-top: 1px dashed var(--solar-mint); /* @theme: Cusătura mentă punctată — semnul conectorului, ecoul chenarului anexei de pe index.html. */
+}
 
 /* @sub-module: 11.6 — TITLUL DE VOLUM */
 .hud-volume-title {
@@ -2337,8 +2358,9 @@ filtru de hibernare grayscale(0.8) și răspuns cinetic colorat complet la trezi
 @sub-module: 25.1 — Capsula Volume de Punte
 @sub-module: 25.2 — Răspunsul de Tremur la Hover
 @sub-module: 25.3 — Integrarea Schemei de Culori
+@sub-module: 25.4 — Anexa Exocortexului (mentă, fără tremur)
 Domeniu: .bridge-volume, .bridge-volume:hover, .bridge-volume .category-header,
-      .bridge-volume .archive-link.
+      .bridge-volume .archive-link; .exocortex-volume, h2-ul și paragraful ei.
 Scop: Volume anexe de tranziție care traversează golul conceptual dintre două
 sectoare majore. Utilizează spectrul de avertizare chihlimbar și o animație subtilă
 de tremur la hover, sugerând tremorul unei punți când este traversată.
@@ -2390,6 +2412,52 @@ de tremur la hover, sugerând tremorul unei punți când este traversată.
   background: var(--amber-glow); /* @theme: Randare de suprafață — aplică var(--amber-glow) ca fundal. Servește ca fundație vizuală pe care este afișat tot conținutul. */
   color: var(--space-dark); /* @theme: Culoarea textului — setează prim-planul la var(--space-dark). Determină contrastul față de fundal și afectează direct lizibilitatea. */
   box-shadow: 0 0 20px var(--amber-glow); /* @theme: Umbră de adâncime — aruncă 0 0 20px var(--amber-glow) sub element, creând adâncime și ierarhie vizuală. */
+}
+
+/* @sub-module: 25.4 — ANEXA EXOCORTEXULUI (volumul cu chenar mentă punctat)
+   @concept: Exocortexul este a doua anexă de pe index.html. Împrumută TIPARUL
+     Punții de Date (o secțiune-anexă, un chenar punctat, un h2 colorat,
+     despărțită de divizoare cosmice), dar nu și chihlimbarul ei: două volume
+     chihlimbar ar face ca chihlimbarul să însemne „un volum mic", nu „puntea".
+     Solar-mint este culoarea navei pentru fluxurile constante de date,
+     potrivită pentru o rețea de notițe.
+   @reason: Fără tremur la hover. Tremurul îi aparține unei punți pe care o
+     traversezi; această anexă doar se luminează la hover, iar schimbarea e o
+     tranziție, pe care protocolul de mișcare redusă (00.2.C) o face deja
+     instantanee.
+   @theme: Contrast pe --space-dark: h2-ul mentă are circa 14.9:1, iar
+     paragraful la 70% mentă circa 7.6:1, amândouă peste WCAG AA. Link-urile
+     de arhivă sunt deja mentă (23.3), deci nu au nevoie de suprascriere aici. */
+.exocortex-volume {
+  position: relative; /* @layout: Context de poziționare — aceeași ancoră pe care o setează anexa punții. */
+  padding: 30px 25px; /* @layout: Spațiere interioară — 30px sus și jos, 25px stânga și dreapta, ca la punte. */
+  margin: 30px 0; /* @layout: Spațiere exterioară — 30px deasupra și dedesubt, între divizoarele cosmice. */
+  border: 1px dashed var(--solar-mint); /* @component: Chenar — firul mentă punctat care marchează o anexă. */
+  border-radius: 6px; /* @component: Curbura colțurilor — cei 6px ai anexei punții. */
+  background: rgba(167, 243, 208, 0.03); /* @theme: Randare de suprafață — o placă solar-mint de 3% în spatele volumului. */
+  transition:
+    background 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* @theme: Animație de stare — doar placa și strălucirea se schimbă lin la hover. */
+}
+
+.exocortex-volume:hover {
+  background: rgba(167, 243, 208, 0.06); /* @theme: Randare de suprafață — placa se dublează la 6% mentă sub cursor. */
+  box-shadow:
+    inset 0 0 30px rgba(167, 243, 208, 0.06),
+    0 0 25px rgba(167, 243, 208, 0.08); /* @theme: Umbră de adâncime — o coroană mentă slabă, înăuntru și în afară. */
+}
+
+/* @warning: Doar literele devin mentă. Fiecare .category-header h2 rulează
+   neon-pulse-pink (04.6) cu fill-mode forwards, iar ultimul cadru al unei
+   animații are întâietate față de orice text-shadow scris aici, așa că
+   strălucirea rămâne roz, ca la h2-ul chihlimbar al punții. Un rând
+   text-shadow aici nu s-ar picta niciodată. */
+.exocortex-volume .category-header h2 {
+  color: var(--solar-mint); /* @theme: Culoarea textului — titlul volumului în solar-mint. */
+}
+
+.exocortex-volume .category-header p {
+  color: rgba(167, 243, 208, 0.7); /* @theme: Culoarea textului — paragraful în mentă 70%, circa 7.6:1 pe carena întunecată. */
 }
 
 /* ==========================================================================
@@ -3700,6 +3768,19 @@ Modulul 00 este întotdeauna ultimul modul al foii de stil.
   grid-template-columns: repeat(3, 1fr); /* @layout: Column track definition — three capsules per row on desktop. */
   gap: 14px; /* @layout: Inter-cell gutter — spacing between capsules. */
   margin-bottom: 32px; /* @layout: Spațiere externă — separă constelația de cristal. */
+}
+
+/* @reason: O capsulă pentru fiecare volum, iar șapte volume nu se împart la
+   trei: a șaptea capsulă ar sta singură sub prima coloană, cu două celule
+   goale alături. Regula e bună; afișarea nu era. O capsulă care este ultima ȘI
+   prima de pe rândul ei (poziția 1, 4, 7 ... = 3n + 1) ia în schimb tot rândul,
+   așa că ultimul rând e mereu plin.
+   @concept: Selectorul descrie forma, nu capsula. Dacă seiful va ține vreodată
+   8 sau 9 capsule, nu se mai potrivește, iar grila se umple normal. Pe
+   telefoane (00.2.B) constelația are o singură coloană, deci întinderea nu
+   schimbă nimic acolo. */
+.capsule-constellation > .capsule:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1; /* @layout: Întinderea în grilă — ultima capsulă rămasă singură se întinde peste toate coloanele. */
 }
 
 .capsule {

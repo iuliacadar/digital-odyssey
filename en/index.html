@@ -276,7 +276,7 @@
       </button>
 
       <!-- @block: HOLOGRAPHIC NAVIGATION OVERLAY
-        A slide-down glassmorphism panel that displays all 6 project volumes
+        A slide-down glassmorphism panel that displays all 7 project volumes
         with their sub-log links. Each volume fades in with a staggered
         boot-sequence delay (see CSS .hud-volume:nth-child delays).
         The overlay covers 70vh on desktop and full screen on mobile.
@@ -362,6 +362,39 @@
               <li><a href="./delivery/command-line-log.html">Command Line Log</a></li>
             </ul>
           </div>
+
+          <!-- @block: THE EXOCORTEX VOLUME — THE BAND UNDER THE SIX
+            The seventh volume, study methods: the notes through which every
+            other volume is learned. It connects the other decks the way the
+            Data Bridge connects frontend and backend, so it is not drawn as a
+            seventh cell beside them but as a band that runs under all six.
+            @structure:
+              [div class="hud-volume hud-volume--band"] is the card. It is the
+              seventh child of .hud-panel, the last in the DOM, so the boot
+              sequence reaches it last (style.css 11.5, nth-child(7) at 0.35s)
+              and a screen reader announces it after Delivery, in the order the
+              index page tells the volumes.
+              The second class, hud-volume--band, is a modifier: it adds
+              grid-column: 1 / -1 and the mint dashed top edge (style.css
+              11.5.1) to the shared .hud-volume card.
+              [h3 class="hud-volume-title"] "Exocortex" is the volume's name, in
+              the menu's short form (as "Data Bridge" stands for "The Data
+              Bridge").
+              [a href="./second-brain/second-brain-log.html"] opens the volume's
+              one log. "./" is en/, the folder of this index.html, so the path
+              reaches en/second-brain/second-brain-log.html. "Second Brain Log"
+              follows the "<topic> Log" label of every HUD link.
+            @reason:
+              grid-column: 1 / -1 spans the band across every column at every
+              breakpoint (3 on desktop, 2 at 1024px, 1 at 768px), so no card is
+              left alone on a row and the six keep their places.
+          -->
+          <div class="hud-volume hud-volume--band">
+            <h3 class="hud-volume-title">Exocortex</h3>
+            <ul class="hud-log-links">
+              <li><a href="./second-brain/second-brain-log.html">Second Brain Log</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </nav>
@@ -373,7 +406,7 @@
     <div class="navbar-spacer"></div>
     <!-- @concept:
       The navbar now has two states: collapsed (just logo + toggle button) and
-      expanded (the holographic overlay with all 6 volumes). This keeps the
+      expanded (the holographic overlay with all 7 volumes). This keeps the
       command deck clean while making every sector accessible in one tap.
     -->
 
@@ -811,6 +844,54 @@
           <h3>Command Line</h3>
           <p>The flight console — the Linux shell, its commands and pipes, and the plain-text interface that steers the whole vessel from a single prompt.</p>
           <a href="./delivery/command-line-log.html" class="archive-link">Access Detailed Log</a>
+        </article>
+      </section>
+
+      <!-- @structure: COSMIC DIVIDER
+        @reason:
+          <hr> creates a thematic break between major sections. Here it
+          separates the Delivery Deck from the Exocortex annex below, the same
+          way a divider sets the Data Bridge annex apart from its neighbours.
+      -->
+      <hr class="cosmic-divider" />
+
+      <!-- @block: THE EXOCORTEX SECTION — THE SEVENTH VOLUME
+        @theme:
+          The Exocortex is the ship's second annex volume: study methods, the
+          notes through which every other volume is learned. It connects all
+          the other decks the way the Data Bridge connects the Frontend
+          Landscape to the Backend Sector, so it follows the bridge's pattern
+          (an annex section, a dashed border, a tinted h2, cosmic dividers)
+          in solar-mint, the ship's colour for steady data streams.
+          It comes last on the page, after the Delivery Deck, because in the
+          Command Deck menu it is the band that runs under all six volumes:
+          the menu and the page tell the volumes in the same order.
+        @structure:
+          [section id="second-brain" class="exocortex-volume"] is the volume.
+          The id is the volume's slug, the same word as its folder
+          (second-brain/), so a link to index.html#second-brain lands here.
+          The class gives it the mint annex frame (style.css 25.4).
+          [header class="category-header"] holds the h2, the volume's name, and
+          a one-line [p] that says what the volume is for.
+          [article id="second-brain-log" class="log-entry"] is the one card:
+          [h3] "Second Brain", the subject of the log; [p] its blurb, a ship's
+          station first, then what the log covers; and the archive link, which
+          opens en/second-brain/second-brain-log.html ("./" is en/, the folder
+          of this index.html).
+        @reason:
+          The log itself is still a placeholder deck, and its own page says so
+          with an Under Construction banner; this card only points at it.
+      -->
+      <section id="second-brain" class="exocortex-volume">
+        <header class="category-header">
+          <h2>The Exocortex</h2>
+          <p>A memory kept outside the skull — the notes through which every other deck is learned.</p>
+        </header>
+
+        <article id="second-brain-log" class="log-entry">
+          <h3>Second Brain</h3>
+          <p>The memory core — Obsidian, the Zettelkasten slip-box, PARA and CODE: the methods that turn each lesson into notes the ship can find again.</p>
+          <a href="./second-brain/second-brain-log.html" class="archive-link">Access Detailed Log</a>
         </article>
       </section>
     </main>
