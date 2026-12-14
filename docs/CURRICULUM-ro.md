@@ -77,7 +77,7 @@ obține altfel.
 
 ## 2. Ordinea sectoarelor, și de ce
 
-Cele șase punți **nu** se studiază în ordinea în care apar în registru. Două
+Cele șapte punți **nu** se studiază în ordinea în care apar în registru. Două
 principii fixează secvența:
 
 1. **Angajabilitatea întâi.** Ștacheta juniorului frontend este HTML/CSS →
@@ -97,8 +97,9 @@ principii fixează secvența:
 | 4 | Cealaltă jumătate | 25–30 | 180 | Bază de date — SQL, apoi Backend M0 |
 | 5 | Continuu | 1–30 | ~60 | Livrare — Git/GitHub, din săptămâna 1 |
 | 6 | Țesut în restul | 1–30 | ~40 | UX Lab — niciodată un bloc, mereu o lentilă |
+| 7 | Continuu | de la lecția de Obsidian la 30 | ~25 | Exocortexul — metode de studiu, felul în care se învață toate celelalte punți |
 
-**UX și Livrarea nu sunt faze, în mod deliberat.** Git se folosește din prima zi
+**UX-ul, Livrarea și Exocortexul nu sunt faze, în mod deliberat.** Git se folosește din prima zi
 pe commit-uri reale, așa că se învață prin uz, nu prin curs.
 UX-ul/accesibilitatea se aplică fiecărui artefact pe măsură ce e construit — o
 trecere WCAG pe o pagină făcută de tine te învață mai mult decât un curs WCAG pe
@@ -228,6 +229,30 @@ Certificatul Google UX are **~6 luni** — acela e un program de reconversie
 profesională pentru un designer UX, nu pentru un inginer frontend. **Nu intră în
 planul acesta.**
 
+### Continuu — Exocortexul (~25 h, nu condiționează nimic)
+
+Al șaptelea volum e cel prin care se învață toate celelalte. Cu vorbele
+căpitanului: *„It connects all the other decks, the way the Data Bridge
+connects frontend and backend”* — *„it's how I learn everything else”*. Adică:
+leagă toate celelalte punți, cum leagă Data Bridge frontendul de backend; e
+felul în care căpitanul învață tot restul.
+
+De încărcat în față **~6 h în săptămâna de după lecția de Obsidian cu
+Prof. Ada**: **Obsidian Help** (elementele de bază: vaults, links, backlinks),
+**introducerea de pe zettelkasten.de** și cele două articole gratuite ale lui
+Forte, **PARA** și **CODE**. Apoi **~1 h pe săptămână până în săptămâna 30**,
+petrecută pe notițele înseși, nu pe lecturi despre notițe.
+
+| Rol | Sursă |
+|---|---|
+| Coloană vertebrală | **zettelkasten.de — Introduction to the Zettelkasten Method** |
+| Coloană vertebrală | **Obsidian Help** (manualul oficial) |
+| Referință | **Forte, *Building a Second Brain*** — metoda o duc articolele PARA și CODE; cartea e de consultat |
+| A șaptea zi | **Karpathy, *LLM Wiki*** · **Clark & Chalmers, *The Extended Mind*** (pe raftul de filozofie) |
+
+**Fără poartă de ieșire.** Puntea aceasta nu condiționează nimic; dovada ei
+sunt fișele de notițe ale celorlalte punți.
+
 ### A șaptea zi — Puntea Umanioarelor
 
 Adăugată la cererea căpitanului; formația ei este **filosofie și filologie**.
@@ -257,7 +282,7 @@ Apoi, în ordinea aproximativă a utilității pentru acest curriculum:
 | Când te descurajezi | **Dijkstra, *The Humble Programmer*** — aforistic, superb de arțăgos, și despre limitele minții omenești, nu ale mașinii. |
 | Pentru recursivitate | **Hofstadter, *Gödel, Escher, Bach*** — chiar metafora centrală a acestui proiect, în 800 de pagini. Un tovarăș de ani, nu o sarcină. |
 
-Raftul complet — 28 de intrări în *Origins*, *The craft as a human activity*,
+Raftul complet — 29 de intrări în *Origins*, *The craft as a human activity*,
 *Narrative histories*, *Bookish but load-bearing* și *Magazines* — în
 `docs/notes/resource-library.md`. Aproape toate gratuite sau împrumutabile de pe
 Archive.org.

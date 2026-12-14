@@ -276,7 +276,7 @@
       </button>
 
       <!-- @block: HOLOGRAPHIC NAVIGATION OVERLAY
-        Identical panel to the index page — all 6 volumes with sub-log links.
+        Identical panel to the index page — all 7 volumes with sub-log links.
         The recursive page uses the same HUD so the crew never feels lost:
         they can teleport to any sector directly from the engine room.
       -->
@@ -311,6 +311,28 @@
               <li><a href="./backend/documentation-log.html">Documentation Log</a></li>
               <li><a href="./backend/performance-log.html">Performance Log</a></li>
               <li><a href="./backend/deployment-log.html">Deployment Log</a></li>
+            </ul>
+          </div>
+          <!-- @block: THE EXOCORTEX VOLUME — THE REACTOR CORE OF THE SIX
+            The seventh volume, study methods, the same core index.html
+            carries: the 4th of the seven children of .hud-panel, between
+            Backend and Database, so Tab and a screen reader reach it between
+            the two rows, and the boot sequence starts with it (style.css 11.5).
+            [div class="hud-volume hud-volume--core"] adds the modifier that
+            makes the card round and places it at the centre of the grid, with
+            the six conduits around it (style.css 11.5.1). On this page the
+            cards wear amber (style.css 30.11); the core keeps its mint here
+            too, because 30.11 gives it back its mint rim and title.
+            [p class="hud-core-kicker"] "links all six" is the core's caption.
+            [a href="./second-brain/second-brain-log.html"] is relative to this
+            page's folder (en/), so it opens en/second-brain/second-brain-log.html;
+            "Second Brain Log" is the label the other HUD uses for it.
+          -->
+          <div class="hud-volume hud-volume--core">
+            <h3 class="hud-volume-title">Exocortex</h3>
+            <p class="hud-core-kicker">links all six</p>
+            <ul class="hud-log-links">
+              <li><a href="./second-brain/second-brain-log.html">Second Brain Log</a></li>
             </ul>
           </div>
           <div class="hud-volume">
@@ -477,7 +499,7 @@
           <h2 class="panel-title">Raw Source Stream</h2>
 
           <!-- @block: FILE SELECTOR CONSOLE
-            A horizontally scrollable console listing all 33 project files
+            A horizontally scrollable console listing all 34 project files
             grouped by volume. Each button carries a data-path attribute
             that JavaScript reads via the Fetch API to retrieve and display
             the source code. The first tab (recursive-blueprint.html) is
@@ -567,6 +589,27 @@
                 instead of starting a second row.
             -->
             <button class="tab-btn" data-path="delivery/command-line-log.html">command-line-log.html</button>
+
+            <!-- EXOCORTEX -->
+            <!-- @file:
+              The seventh volume's group, last in the strip as the Exocortex is
+              last in the HUD and on index.html.
+              [span class="volume-label"] "EXOCORTEX" is the group's label, in
+              the same capitals as the other volume labels; it is plain text,
+              not a control, so Tab skips it.
+              [button class="tab-btn" data-path="second-brain/second-brain-log.html"]
+              fetches en/second-brain/second-brain-log.html (relative to this
+              page's folder, en/) and shows it as raw text, comments included.
+              MECANISM 08 in script.js handles it through the one delegated
+              click listener on the console, so the tab needs no JavaScript of
+              its own.
+              @reason:
+                The console is one row that never wraps (white-space: nowrap,
+                overflow-x: auto), so the new group extends the horizontal
+                scroll instead of starting a second row.
+            -->
+            <span class="volume-label">EXOCORTEX</span>
+            <button class="tab-btn" data-path="second-brain/second-brain-log.html">second-brain-log.html</button>
           </div>
 
           <!-- @block: CODE INSPECTOR TERMINAL

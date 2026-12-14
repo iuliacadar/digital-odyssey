@@ -21,6 +21,7 @@ mixed (`legend-en.md` / `legend-ro.md`, `work-deontology.md` / `work-deontology-
 | Cost ledger | What the voyage has cost, round by round, at API prices: the tables, the totals and the method, kept by the Quartermaster; the journal's *Fuel log* lines point here | `ledger/cost-ledger.md` / `ledger/cost-ledger-ro.md` |
 | Audits | Dated, read-only audits of the whole repository; each states the commit it audited | `audits/` (English only) |
 | Drafts | Working drafts, not final text (e.g. the DAY 22 retouch, BACKLOG item 011) | `drafts/day22-draft-en.md` / `drafts/day22-draft-ro.md` |
+| Design archive | Static prototypes and stills of design concepts, kept after a choice is made; `seven-volumes/` holds the three concepts for seven volumes and says which one was built and why | `design/` (each folder has README.md / README-ro.md) |
 | Notes | The captain's working notes, one per-source sheet per chapter, and the resource library (the ledger of every source); raw material for the `*-log.html` pages | `notes/` (see its own README) |
 
 ## Conventions

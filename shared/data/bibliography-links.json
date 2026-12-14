@@ -1,6 +1,6 @@
 {
   "schema": "D::0dy55ey bibliography index — v2",
-  "note": "Machine-readable digest of docs/notes/resource-library.md. One entry per source. category maps to the site sectors: frontend, data-bridge, backend-sector, database-void, ux-lab, delivery-deck, meta, plus two decks added 2026-09-10 — interview (hiring preparation) and humanities (historical, philosophical and beletristic reading, off the critical path). access tells how a resource is reached: free (no payment), subscription (paid platform like Everand/Scribd), purchase (fixed price per book), borrow (Archive.org temporary lending).",
+  "note": "Machine-readable digest of docs/notes/resource-library.md. One entry per source. category maps to the site sectors: frontend, data-bridge, backend-sector, database-void, ux-lab, delivery-deck, meta, plus two decks added 2026-09-10 — interview (hiring preparation) and humanities (historical, philosophical and beletristic reading, off the critical path) — and later second-brain (The Exocortex: study methods, note-taking, Obsidian). access tells how a resource is reached: free (no payment), subscription (paid platform like Everand/Scribd), purchase (fixed price per book), borrow (Archive.org temporary lending).",
   "sources": [
     {
       "title": "Intro to HTML/CSS",
@@ -1614,6 +1614,42 @@
       "annotation": "Short practical examples for each command."
     },
     {
+      "title": "Building a Second Brain",
+      "url": "https://www.buildingasecondbrain.com/book",
+      "category": "second-brain",
+      "kind": "book",
+      "status": "queued",
+      "access": "purchase",
+      "annotation": "Tiago Forte (2022). Capture, organise, turn it into work. Reference, not spine; the free PARA and CODE articles on fortelabs.com carry the method."
+    },
+    {
+      "title": "Introduction to the Zettelkasten Method",
+      "url": "https://zettelkasten.de/introduction/",
+      "category": "second-brain",
+      "kind": "article",
+      "status": "queued",
+      "access": "free",
+      "annotation": "Sascha Fast & Christian Tietze. Luhmann's slip-box: atomic notes, links, why it works."
+    },
+    {
+      "title": "Obsidian Help",
+      "url": "https://help.obsidian.md/",
+      "category": "second-brain",
+      "kind": "docs",
+      "status": "queued",
+      "access": "free",
+      "annotation": "The official manual: vaults, links, backlinks, graph view, core plugins."
+    },
+    {
+      "title": "LLM Wiki",
+      "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+      "category": "second-brain",
+      "kind": "article",
+      "status": "queued",
+      "access": "free",
+      "annotation": "Andrej Karpathy. An idea file for a personal knowledge base that an LLM agent builds and keeps in Markdown. Seventh-day reading."
+    },
+    {
       "title": "roadmap.sh",
       "url": "https://roadmap.sh/",
       "category": "meta",
@@ -1891,6 +1927,15 @@
       "status": "queued",
       "access": "borrow",
       "annotation": "Hofstadter on recursion and self-reference — this project's own central metaphor."
+    },
+    {
+      "title": "The Extended Mind (1998)",
+      "url": "https://consc.net/papers/extended.html",
+      "category": "humanities",
+      "kind": "essay",
+      "status": "queued",
+      "access": "free",
+      "annotation": "Andy Clark & David J. Chalmers, Analysis 58(1). Otto's notebook: a notebook can be part of the mind. The philosophy under the second brain. Author-hosted copy."
     },
     {
       "title": "The Soul of a New Machine",

@@ -930,11 +930,13 @@ laser wires, and symmetrical high-contrast shunting shimmers.
 @sub-module: 11.3 — Holographic Overlay Container
 @sub-module: 11.4 — Glass Panel Grid
 @sub-module: 11.5 — Volume Cards
+@sub-module: 11.5.1 — The Reactor Core (the Exocortex at the centre of the six)
 @sub-module: 11.6 — Volume Titles
 @sub-module: 11.7 — Log Link Lists
 @sub-module: 11.8 — Icosahedron Portal Link
 Scope: .hud-toggle, .hud-arrow, .hud-overlay, .hud-panel, .hud-volume,
-      .hud-volume-title, .hud-log-links, .reactor-portal.
+      .hud-volume--core, .hud-core-kicker, .hud-volume-title, .hud-log-links,
+      .reactor-portal.
 Purpose: Implements the slide-down glassmorphism navigation panel that replaces
 the old 2-link nav-lists on index and recursive pages. Provides a toggleable
 overlay with staggered boot-sequence animation, CRT scanline texture, and
@@ -998,8 +1000,8 @@ full-screen mobile adaptation.
 .hud-panel {
   display: grid; /* @layout: Box type — switches to Grid mode, enabling two-dimensional layout control with explicit row and column placement. */
   grid-template-columns: repeat(3, 1fr); /* @layout: Column track definition — divides the grid into columns: repeat(3, 1fr). */
-  gap: 20px; /* @layout: Inter-cell gutter — sets spacing between grid/flex children to 20px. */
-  padding: 30px 40px; /* @layout: Inner spacing (padding) — 30px top and bottom, 40px left and right. */
+  gap: 0; /* @layout: No grid gutter. The 20px between two cards now comes from each card's own 10px side margins (11.5), and the space between the two rows is the Reactor Core's row (11.5.1). @reason: A gutter would pull the centre of each column away from 1/6, 1/2 and 5/6 of the grid's width, which is where the conduits drawn in 11.5.1 land; with margins, every column centre stays exactly there. */
+  padding: 30px; /* @layout: Inner spacing — 30px on all four sides. With the cards' 10px side margins, the outer cards still stand 40px from the panel's edges, as they did with the old 40px padding. */
   max-width: 1200px; /* @layout: Maximum width constraint — caps expansion at 1200px. Prevents the element from exceeding this limit, preserving layout integrity. */
   margin: 0 auto; /* @layout: Outer spacing (margin) — 0 top and bottom; auto left and right splits the leftover width equally, which centres the block. */
   height: 100%; /* @layout: Vertical dimension — sets the element height to 100%. Determines the vertical screen real estate allocated to this component. */
@@ -1015,25 +1017,198 @@ full-screen mobile adaptation.
   border-left: 2px solid var(--nebula-pink); /* @component: Edge boundary — draws a left border: 2px solid var(--nebula-pink). The border defines the element perimeter and separates it from adjacent components. */
   background: rgba(255, 255, 255, 0.03); /* @theme: Surface rendering — applies rgba(255, 255, 255, 0.03) as the background. Serves as the visual foundation upon which all content is displayed. */
   border-radius: 4px; /* @component: Corner curvature — rounds corners to 4px. Softens rigid geometric appearance, suggesting polished hardware edges. */
+  position: relative; /* @layout: Positioning context — the conduit ports (11.5.1) are absolutely placed on the card's edges, so they measure from the card. */
+  margin: 0 10px; /* @layout: Side margins — 10px left and right, 20px between two neighbours: the gutter the panel no longer has (11.4). */
 }
 
-.hud-volume:nth-child(1) {
-  animation-delay: 0.05s; /* @theme: Animation sub-property — configures playback behavior: 0.05s. */
+/* @block: THE BOOT SEQUENCE RADIATES FROM THE CORE
+   @concept: The power starts at the centre. The Exocortex core boots first;
+     then the two volumes in its own column, the Data Bridge above it and the
+     UX Lab below it; then the four corners. On a phone, where the seven stand
+     in one column (00.2.B.5), the same delays still spread out from the
+     middle of the column.
+   @structure: The positions are the menu's DOM order in index.html and
+     recursive-blueprint.html: 1 Frontend, 2 Data Bridge, 3 Backend,
+     4 Exocortex (the core), 5 Database, 6 UX, 7 Delivery.
+   @warning: Every card needs a delay. A card with no rule here would boot at
+     0s, ahead of the core. */
+.hud-volume--core {
+  animation-delay: 0.05s; /* @theme: Animation delay — the core lights first, 0.05s after the panel opens. */
 }
-.hud-volume:nth-child(2) {
-  animation-delay: 0.1s; /* @theme: Animation sub-property — configures playback behavior: 0.1s. */
-}
-.hud-volume:nth-child(3) {
-  animation-delay: 0.15s; /* @theme: Animation sub-property — configures playback behavior: 0.15s. */
-}
-.hud-volume:nth-child(4) {
-  animation-delay: 0.2s; /* @theme: Animation sub-property — configures playback behavior: 0.2s. */
-}
-.hud-volume:nth-child(5) {
-  animation-delay: 0.25s; /* @theme: Animation sub-property — configures playback behavior: 0.25s. */
-}
+.hud-volume:nth-child(2),
 .hud-volume:nth-child(6) {
-  animation-delay: 0.3s; /* @theme: Animation sub-property — configures playback behavior: 0.3s. */
+  animation-delay: 0.15s; /* @theme: Animation delay — the core's nearest neighbours, straight above and below it, 0.1s later. */
+}
+.hud-volume:nth-child(1),
+.hud-volume:nth-child(3),
+.hud-volume:nth-child(5),
+.hud-volume:nth-child(7) {
+  animation-delay: 0.25s; /* @theme: Animation delay — the four corners last, at the far ends of the curved conduits. */
+}
+
+/* @sub-module: 11.5.1 — THE REACTOR CORE (the Exocortex at the centre of the six)
+   @concept: The six volumes keep the 3 × 2 table of DAY 08: the touchable row
+     on top (Frontend, Data Bridge, Backend) and the untouchable row below
+     (Database, UX, Delivery). The Exocortex is not a seventh box beside them.
+     It is the round core in the gap between the two rows, and six conduits run
+     from it to a port on each compartment: the volume every other volume is
+     learned through, drawn as the thing that powers them. Three above, the
+     core, three below: seven becomes symmetric about a point.
+   @structure: The core is the 4th of the seven cards in the DOM, the middle
+     one, so Tab goes top row, core, bottom row, the order the eye reads it.
+     Each card is then placed in the grid explicitly:
+       cards 1 to 3 -> row 1 (they take the three columns in order);
+       the core     -> row 2, column 2;
+       cards 5 to 7 -> row 3.
+     Row 2 has no fixed height. It is at least as tall as the core plus its
+     top and bottom margins (212px), and, like the other two rows, it takes an
+     equal share of the panel's spare height: the panel fills the overlay
+     (11.4), and a grid stretches its auto rows to fill it, exactly as the
+     3 x 2 table always did.
+   @bridge: The Seldon Vault draws the same shape with its capsules (31.3.1).
+     Below 720px the seven stand in one column on a vertical spine (00.2.B.5);
+     the moving parts only run when the visitor allows motion (00.2.D). */
+
+/* @block: THE CONDUITS, KEPT AS TWO CUSTOM PROPERTIES
+   @pedagogy: A data URI writes a whole file inside url(): here a small SVG of
+     six curves in a 600 x 200 box. They start at the middle of each column, at
+     the top edge (x = 100, 300, 500; y = 0) and at the bottom edge (y = 200),
+     and all end at the centre (300, 100). preserveAspectRatio='none' lets the
+     box stretch to any width and height, and vector-effect: non-scaling-stroke
+     keeps each line 1.2px thick while it stretches. Inside a data URI the '#'
+     character would end the address, so the colours are written as rgb() and
+     rgba(), never as hex.
+   @reason: Two drawings. --reactor-conduits is still. --reactor-conduits-live
+     adds short mint dashes that slide along the same curves toward the core.
+     The page chooses which one to load, in its own media query (00.2.D), so
+     the moving version follows the same rule as every other motion aboard.
+   @bridge: Drawn by .hud-panel::before below and by
+     .capsule-constellation::before in the vault (31.3.1). */
+:root {
+  --reactor-conduits: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'><style>path{fill:none;stroke:rgba(167,243,208,0.32);stroke-width:1.2px;vector-effect:non-scaling-stroke}</style><path d='M100 0C100 70 300 35 300 100M300 0V100M500 0C500 70 300 35 300 100M100 200C100 130 300 165 300 100M300 200V100M500 200C500 130 300 165 300 100'/></svg>"); /* @theme: The six still conduits, a mint line at 32% opacity. */
+  --reactor-conduits-live: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'><style>path{fill:none;stroke:rgba(167,243,208,0.32);stroke-width:1.2px;vector-effect:non-scaling-stroke}.p{stroke:rgb(167,243,208);stroke-width:2px;stroke-dasharray:3 22;animation:f 2.8s linear infinite}@keyframes f{to{stroke-dashoffset:-50}}</style><path d='M100 0C100 70 300 35 300 100M300 0V100M500 0C500 70 300 35 300 100M100 200C100 130 300 165 300 100M300 200V100M500 200C500 130 300 165 300 100'/><path class='p' d='M100 0C100 70 300 35 300 100M300 0V100M500 0C500 70 300 35 300 100M100 200C100 130 300 165 300 100M300 200V100M500 200C500 130 300 165 300 100'/></svg>"); /* @theme: The same six conduits, with a pulse every 25 units sliding toward the core in 2.8s. */
+}
+
+/* @block: THE GRID PLACEMENT
+   @pedagogy: :nth-child(-n + 3) matches positions 3, 2 and 1 (n = 0, 1, 2;
+     n = 3 would give 0, which is no position). :nth-child(n + 5) matches 5,
+     6, 7 and every later one. With only the row fixed, a card takes the next
+     free column of that row, from left to right. */
+.hud-panel > .hud-volume:nth-child(-n + 3) {
+  grid-row: 1; /* @layout: Row 1 — the touchable row: Frontend, Data Bridge, Backend. */
+}
+.hud-panel > .hud-volume:nth-child(n + 5) {
+  grid-row: 3; /* @layout: Row 3 — the untouchable row: Database, UX, Delivery. */
+}
+
+/* @block: THE CONDUIT LAYER
+   @pedagogy: The ::before of a grid container is a grid item too, so
+     grid-area can place it like any card: from row line 2 to 3 and from
+     column line 1 to 4, the whole middle row. It holds no text, so it adds no
+     height of its own; it stretches to fill the row the core makes.
+   @reason: A pseudo-element instead of an extra element in the HTML. The
+     conduits are decoration: screen readers and the Tab key never meet them. */
+.hud-panel::before {
+  content: ""; /* @component: Generated content — an empty box; without a content value the pseudo-element is not drawn at all. */
+  grid-area: 2 / 1 / 3 / 4; /* @layout: Grid placement — row line 2 to 3, column line 1 to 4: the full middle row. */
+  background: var(--reactor-conduits) center / 100% 100% no-repeat; /* @theme: The still conduits, stretched to exactly the box of the middle row. */
+  pointer-events: none; /* @component: Hit-testing off — a click on a conduit passes through to whatever lies under it. */
+}
+
+/* @block: THE PORTS (where a conduit plugs into a compartment)
+   @layout: A 9px ring on the middle of the card's edge. left: 50% puts the
+     ring's left side at the middle; margin-left: -4.5px, half its width, pulls
+     it back so that its centre sits there. bottom (or top): -5px lets half of
+     it hang outside the card, on the line where the conduit begins.
+   @structure: A top-row card wears its port on ::after, on its bottom edge; a
+     bottom-row card wears it on ::before, on its top edge. */
+.hud-panel > .hud-volume:nth-child(-n + 3)::after,
+.hud-panel > .hud-volume:nth-child(n + 5)::before {
+  content: ""; /* @component: Generated content — an empty box for the port. */
+  position: absolute; /* @layout: Taken out of the flow and placed against the card (11.5 makes the card the positioning context). */
+  left: 50%; /* @layout: Horizontal anchor — the middle of the card. */
+  width: 9px; /* @layout: Port diameter — 9px wide... */
+  height: 9px; /* @layout: ...and 9px tall. */
+  margin-left: -4.5px; /* @layout: Half the width back, so the ring is centred on the middle of the card. */
+  border-radius: 50%; /* @component: Round — a square with 50% corners is a circle. */
+  background: rgb(10, 11, 30); /* @theme: The overlay's own hull colour (11.3), so the ring looks hollow. */
+  border: 1px solid var(--solar-mint); /* @theme: The mint ring of the port. */
+  box-shadow: 0 0 8px rgba(167, 243, 208, 0.6); /* @theme: A small mint glow, the port drawing power. */
+  z-index: 2; /* @layout: Stacking — above the card's own background and text. */
+}
+.hud-panel > .hud-volume:nth-child(-n + 3)::after {
+  bottom: -5px; /* @layout: Top row — the port hangs half out of the card's bottom edge. */
+}
+.hud-panel > .hud-volume:nth-child(n + 5)::before {
+  top: -5px; /* @layout: Bottom row — the port hangs half out of the card's top edge. */
+}
+
+/* @block: THE CORE
+   @component: The Exocortex card, made round. It keeps the shared card's
+     boot animation and the delay of 11.5, and changes its shape and colour.
+   @theme: Solar-mint is the Exocortex's colour on index.html. The colour is
+     not the only sign: the title names the volume, and the shape and the place
+     at the centre say what it is. Contrast: the mint title is about 15:1 on
+     the dark hull; the grey kicker about 7:1 on the core's faintly lit middle. */
+.hud-volume--core {
+  grid-area: 2 / 2; /* @layout: Grid placement — row 2, column 2: the centre of the table. */
+  justify-self: center; /* @layout: Centred across its column... */
+  align-self: center; /* @layout: ...and down its row. */
+  width: 188px; /* @layout: Core diameter — 188px, room for the longest label, the Romanian menu's "JURNAL SECOND BRAIN", on one line... */
+  height: 188px; /* @layout: ...in both directions, so the circle stays round. */
+  margin: 12px 0; /* @layout: 12px above and below: with the 188px core they make the middle row at least 212px tall. Replaces the cards' 10px side margins. */
+  padding: 12px; /* @layout: Inner spacing — keeps the text off the curved edge. */
+  display: flex; /* @layout: Flexbox — stacks the title, the kicker and the link... */
+  flex-direction: column; /* @layout: ...top to bottom... */
+  align-items: center; /* @layout: ...centred across... */
+  justify-content: center; /* @layout: ...and centred down, in the middle of the circle. */
+  text-align: center; /* @layout: Centred lines, for text in a round frame. */
+  border: 1px solid var(--solar-mint); /* @component: A full mint rim; it replaces the pink left edge of the other cards. */
+  border-radius: 50%; /* @component: Round — the card becomes a circle. */
+  background:
+    radial-gradient(circle at 50% 45%, rgba(167, 243, 208, 0.16), rgba(10, 11, 30, 0.96) 62%),
+    rgb(10, 11, 30); /* @theme: Two layers, the first on top: a faint mint glow at the heart, fading to the dark hull, over a solid hull colour. @reason: The solid layer makes the core opaque, so the conduits stop at its rim and never cross its text. */
+  box-shadow:
+    0 0 0 7px rgb(10, 11, 30),
+    0 0 0 8px rgba(167, 243, 208, 0.35),
+    0 0 46px rgba(167, 243, 208, 0.22),
+    inset 0 0 26px rgba(167, 243, 208, 0.12); /* @theme: Four shadows, first on top: a 7px hull-coloured gap that cuts the conduits off before they touch the rim, a thin mint outer ring, a wide mint halo, and a glow inside. */
+  z-index: 3; /* @layout: Stacking — above the conduit layer and the ports. */
+}
+
+/* @block: THE CORE'S DASHED RING
+   @theme: A dashed mint circle 18px outside the rim, the reactor's casing.
+     It turns slowly (48s a turn) only when motion is allowed (00.2.D). */
+.hud-volume--core::before {
+  content: ""; /* @component: Generated content — an empty box for the ring. */
+  position: absolute; /* @layout: Placed against the core... */
+  inset: -18px; /* @layout: ...18px beyond each of its sides. */
+  border-radius: 50%; /* @component: Round, like the core. */
+  border: 1px dashed rgba(167, 243, 208, 0.45); /* @theme: The dashed mint casing; the dashes are what make a turn visible. */
+  pointer-events: none; /* @component: Hit-testing off — the ring never catches a click. */
+}
+
+.hud-volume--core .hud-volume-title {
+  color: var(--solar-mint); /* @theme: The Exocortex's name in solar-mint. */
+  margin: 0 0 2px; /* @layout: Only 2px below, to the kicker. */
+  padding: 0; /* @layout: No padding under the title... */
+  border-bottom: 0; /* @component: ...and no underline: a straight rule would cut across a round frame. */
+  letter-spacing: 3px; /* @layout: Wider tracking, for a short title in a large circle. */
+}
+
+/* @component: The kicker, the core's one line of explanation. */
+.hud-core-kicker {
+  margin: 0 0 6px; /* @layout: 6px above the link. */
+  font-family: var(--font-main); /* @theme: The menu's typeface. */
+  font-size: 0.56rem; /* @layout: Small — a caption, quieter than the title and the link. */
+  letter-spacing: 2px; /* @layout: Wide tracking, the HUD's caption voice. */
+  text-transform: uppercase; /* @layout: Capitals, like every label in the menu. */
+  color: #a2a2aa; /* @theme: Dim grey, a secondary label (about 7:1 here). */
+}
+
+.hud-volume--core .hud-log-links {
+  justify-content: center; /* @layout: The link list is a wrapping flex row (11.7); here its links are centred. */
+  text-wrap: balance; /* @layout: If a label needs two lines in the circle, the browser makes the two lines about equally long, instead of leaving one word alone on the second. */
 }
 
 /* @sub-module: 11.6 — VOLUME TITLE */
@@ -2328,8 +2503,9 @@ filter and full-color kinetic response upon hover awakening.
 @sub-module: 25.1 — Bridge Volume Capsule
 @sub-module: 25.2 — Hover Shake Response
 @sub-module: 25.3 — Color Theme Integration
+@sub-module: 25.4 — The Exocortex Annex (mint, no shake)
 Scope: .bridge-volume, .bridge-volume:hover, .bridge-volume .category-header,
-      .bridge-volume .archive-link.
+      .bridge-volume .archive-link; .exocortex-volume and its h2 and lede.
 Purpose: Transitional annex volumes spanning the conceptual gap between two
 major sectors. Uses the amber warning spectrum and a subtle shake animation
 on hover, suggesting the tremor of a bridge when crossed.
@@ -2381,6 +2557,49 @@ on hover, suggesting the tremor of a bridge when crossed.
   background: var(--amber-glow); /* @theme: Surface rendering — applies var(--amber-glow) as the background. Serves as the visual foundation upon which all content is displayed. */
   color: var(--space-dark); /* @theme: Text color — sets foreground to var(--space-dark). Determines contrast against the background and affects readability directly. */
   box-shadow: 0 0 20px var(--amber-glow); /* @theme: Depth shadow — casts 0 0 20px var(--amber-glow) beneath the element, creating visual depth and hierarchy. */
+}
+
+/* @sub-module: 25.4 — THE EXOCORTEX ANNEX (the mint-dashed volume)
+   @concept: The Exocortex is the second annex on index.html. It borrows the
+     Data Bridge's PATTERN (an annex section, a dashed border, a tinted h2,
+     set off by cosmic dividers) but not its amber: two amber volumes would
+     make amber mean "a small volume" instead of "the bridge". Solar-mint is
+     the ship's colour for steady data streams, a fit for a network of notes.
+   @reason: No hover shake. The tremor belongs to a bridge you cross; this
+     annex only brightens on hover, and the change is a transition, which the
+     reduced-motion protocol (00.2.C) already makes instant.
+   @theme: Contrast on --space-dark: the mint h2 is about 14.9:1 and the
+     lede at 70% mint about 7.6:1, both above WCAG AA. Archive links are
+     already mint (23.3), so they need no override here. */
+.exocortex-volume {
+  position: relative; /* @layout: Positioning context — the same anchor the bridge annex sets. */
+  padding: 30px 25px; /* @layout: Inner spacing — 30px top and bottom, 25px left and right, as on the bridge. */
+  margin: 30px 0; /* @layout: Outer spacing — 30px above and below, between the cosmic dividers. */
+  border: 1px dashed var(--solar-mint); /* @component: Edge boundary — the mint dashed wire that marks an annex. */
+  border-radius: 6px; /* @component: Corner curvature — the bridge annex's 6px. */
+  background: rgba(167, 243, 208, 0.03); /* @theme: Surface rendering — a 3% solar-mint plate behind the volume. */
+  transition:
+    background 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* @theme: State animation — only the plate and the glow ease on hover. */
+}
+
+.exocortex-volume:hover {
+  background: rgba(167, 243, 208, 0.06); /* @theme: Surface rendering — the plate doubles to 6% mint under the pointer. */
+  box-shadow:
+    inset 0 0 30px rgba(167, 243, 208, 0.06),
+    0 0 25px rgba(167, 243, 208, 0.08); /* @theme: Depth shadow — a faint mint corona inside and out. */
+}
+
+/* @warning: Only the letters turn mint. Every .category-header h2 runs
+   neon-pulse-pink (04.6) with fill-mode forwards, and an animation's final
+   frame outranks any text-shadow written here, so the glow stays pink, as it
+   does on the bridge's amber h2. A text-shadow line here would never paint. */
+.exocortex-volume .category-header h2 {
+  color: var(--solar-mint); /* @theme: Text color — the volume's title in solar-mint. */
+}
+
+.exocortex-volume .category-header p {
+  color: rgba(167, 243, 208, 0.7); /* @theme: Text color — the lede in 70% mint, about 7.6:1 on the dark hull. */
 }
 
 /* ==========================================================================
@@ -3281,6 +3500,18 @@ micro-scaling wrappers, and locks an advanced anti-stacking protective network.
   color: var(--amber-glow) !important; /* @theme: Text color — sets foreground to var(--amber-glow) !important. Determines contrast against the background and affects readability directly. */
   border-bottom-color: rgba(255, 179, 0, 0.2) !important; /* @line: Sets border-bottom-color to rgba(255, 179, 0, 0.2) !important. This declaration configures the corresponding CSS property for this element. */
 }
+/* @reason: The core keeps its mint on this page too. The two rules above
+   repaint every card's left edge and title in amber, with !important. The core
+   has no left edge of its own (its border is a full mint circle), and an amber
+   arc on one side of it would read as a fault. These rules carry the same
+   weight and come later, so they win.
+   @bridge: The core is drawn in 11.5.1. */
+.blueprint-layout .hud-volume--core {
+  border-left-color: var(--solar-mint) !important; /* @theme: The left arc of the core stays mint. */
+}
+.blueprint-layout .hud-volume--core .hud-volume-title {
+  color: var(--solar-mint) !important; /* @theme: The Exocortex title stays mint. */
+}
 .blueprint-layout p code {
   color: var(--solar-mint) !important; /* @theme: Text color — sets foreground to var(--solar-mint) !important. Determines contrast against the background and affects readability directly. */
 }
@@ -3293,6 +3524,7 @@ micro-scaling wrappers, and locks an advanced anti-stacking protective network.
 @sub-module: 31.1 — The Chamber Deck
 @sub-module: 31.2 — Voyage Telemetry Readout
 @sub-module: 31.3 — Capsule Constellation
+@sub-module: 31.3.1 — The Reactor Constellation (the Logbook as the core)
 @sub-module: 31.4 — Capsule States
 @sub-module: 31.5 — The Sleeper's Crystal
 @sub-module: 31.6 — Nav-Gate Quiz Panel
@@ -3687,8 +3919,120 @@ Module 00 is always the last module of the stylesheet.
 .capsule-constellation {
   display: grid; /* @layout: Grid assembly — the constellation of sealed capsules. */
   grid-template-columns: repeat(3, 1fr); /* @layout: Column track definition — three capsules per row on desktop. */
-  gap: 14px; /* @layout: Inter-cell gutter — spacing between capsules. */
-  margin-bottom: 32px; /* @layout: External spacing — separates constellation from the crystal. */
+  gap: 0; /* @layout: No gutter. Each capsule's 7px side margins (31.3.1) make the 14px between columns, so the column centres stay where the conduits land, as in the menu (11.4). */
+  margin: 0 -7px 32px; /* @layout: -7px left and right cancels the outer capsules' side margins, so the capsules stay flush with the chamber's edges; 32px below separates the constellation from the crystal. */
+}
+
+/* @sub-module: 31.3.1 — THE REACTOR CONSTELLATION (the Logbook as the core)
+   @concept: The vault speaks the menu's language (11.5.1): six capsules in the
+     3 x 2 table, and The Navigator's Logbook, the Exocortex's capsule, as the
+     round core between the two rows, plugged into all six.
+   @warning: The engine (MECANISM 10 in script.js) appends the capsules in the
+     order of shared/data/vault-transmissions.json, and these rules count
+     positions. The JSON must list them in DAY 08's order, with the Logbook
+     4th: Frontend, Data Bridge, Backend, Exocortex, Database, UX, Delivery.
+     The shape is drawn for seven; an eighth volume needs a new layout, not an
+     extra row.
+   @reason: An empty constellation (the manifest has not loaded yet, or failed
+     to) shows no stray conduits: the middle row takes its height from the
+     core capsule, so without capsules the conduit layer has no height. */
+.capsule-constellation::before {
+  content: ""; /* @component: Generated content — the conduit layer, as in the menu. */
+  grid-area: 2 / 1 / 3 / 4; /* @layout: Grid placement — the full middle row. */
+  background: var(--reactor-conduits) center / 100% 100% no-repeat; /* @theme: The same still conduits as the menu (11.5.1), stretched to the vault's middle row. */
+  pointer-events: none; /* @component: Hit-testing off — clicks reach the capsules. */
+}
+
+.capsule-constellation > .capsule {
+  margin: 0 7px; /* @layout: Side margins — 7px each side, 14px between two capsules: the gutter the grid no longer has. */
+}
+.capsule-constellation > .capsule:nth-child(-n + 3) {
+  grid-row: 1; /* @layout: Row 1 — the first three capsules: Frontend, Data Bridge, Backend. */
+}
+.capsule-constellation > .capsule:nth-child(n + 5) {
+  grid-row: 3; /* @layout: Row 3 — capsules 5 to 7: Database, UX, Delivery. */
+}
+
+/* @block: THE PORTS — the same 9px mint rings as the menu's (11.5.1). */
+.capsule-constellation > .capsule:nth-child(-n + 3)::after,
+.capsule-constellation > .capsule:nth-child(n + 5)::before {
+  content: ""; /* @component: Generated content — an empty box for the port. */
+  position: absolute; /* @layout: Placed against the capsule, which is already a positioning context (31.3). */
+  left: 50%; /* @layout: Horizontal anchor — the middle of the capsule. */
+  width: 9px; /* @layout: Port diameter — 9px wide... */
+  height: 9px; /* @layout: ...and 9px tall. */
+  margin-left: -4.5px; /* @layout: Half the width back, so the ring is centred. */
+  border-radius: 50%; /* @component: Round. */
+  background: rgb(10, 11, 30); /* @theme: Dark centre, so the ring looks hollow. */
+  border: 1px solid var(--solar-mint); /* @theme: The mint ring of the port. */
+  box-shadow: 0 0 8px rgba(167, 243, 208, 0.6); /* @theme: A small mint glow. */
+  z-index: 2; /* @layout: Stacking — above the capsule's glass. */
+}
+.capsule-constellation > .capsule:nth-child(-n + 3)::after {
+  bottom: -5px; /* @layout: Top row — the port hangs half out of the bottom edge. */
+}
+.capsule-constellation > .capsule:nth-child(n + 5)::before {
+  top: -5px; /* @layout: Bottom row — the port hangs half out of the top edge. */
+}
+
+/* @block: THE CORE CAPSULE
+   @selector: The Logbook's button, found by the id the engine writes into
+     data-capsule. An attribute selector names the capsule itself, so the round
+     look follows the Logbook even if its place in the JSON changes.
+   @reason: The selector is heavier (two classes and an attribute) than the
+     state rules of 31.4 (one class each), so the mint rim stays in every
+     state. The one exception, the pink of the capsule being read, is restated
+     below with an even heavier selector. */
+.capsule-constellation > .capsule[data-capsule="vault-second-brain"] {
+  grid-area: 2 / 2; /* @layout: Grid placement — row 2, column 2: the centre of the table. */
+  justify-self: center; /* @layout: Centred across its column... */
+  align-self: center; /* @layout: ...and down its row. */
+  width: 216px; /* @layout: Core diameter — 216px... */
+  height: 216px; /* @layout: ...both ways, so the circle stays round. */
+  min-height: 0; /* @layout: Drops the 130px minimum of the other capsules; the size is set above. */
+  margin: 10px 0; /* @layout: 10px above and below: the middle row is 236px tall. */
+  padding: 24px; /* @layout: Inner spacing — keeps the text off the curved edge. */
+  align-items: center; /* @layout: The capsule's fields, centred across... */
+  justify-content: center; /* @layout: ...and down the circle. */
+  text-align: center; /* @layout: Centred lines, for text in a round frame. */
+  border-color: var(--solar-mint); /* @theme: A mint rim, whatever the lock state. */
+  border-radius: 50%; /* @component: Round — the capsule becomes a circle. */
+  background:
+    radial-gradient(circle at 50% 45%, rgba(167, 243, 208, 0.14), rgba(10, 11, 30, 0.97) 62%),
+    rgb(10, 11, 30); /* @theme: A faint mint glow at the heart over a solid hull colour. The solid layer stops the conduits at the rim; while the capsule is sealed, the whole button is dimmed to 75% (31.4), so they show through only faintly. */
+  box-shadow:
+    0 0 0 7px rgb(10, 11, 30),
+    0 0 0 8px rgba(167, 243, 208, 0.35),
+    0 0 46px rgba(167, 243, 208, 0.2); /* @theme: A 7px dark gap that cuts the conduits off before the rim, a thin mint outer ring, a wide mint halo. */
+  z-index: 3; /* @layout: Stacking — above the conduits and the ports. */
+}
+.capsule-constellation > .capsule--active[data-capsule="vault-second-brain"] {
+  border-color: var(--nebula-pink, #ff007f); /* @theme: Being read — the rim turns nebula-pink, as on every capsule (31.4). */
+  box-shadow:
+    0 0 0 7px rgb(10, 11, 30),
+    0 0 0 8px rgba(255, 0, 127, 0.4),
+    0 0 22px rgba(255, 0, 127, 0.4); /* @theme: The same rings, in pink. */
+}
+.capsule-constellation > .capsule[data-capsule="vault-second-brain"]::before {
+  content: ""; /* @component: Generated content — the core's dashed casing. */
+  position: absolute; /* @layout: Placed against the capsule... */
+  inset: -20px; /* @layout: ...20px beyond each of its sides. */
+  border-radius: 50%; /* @component: Round, like the core. */
+  border: 1px dashed rgba(167, 243, 208, 0.45); /* @theme: The dashed mint casing; it turns only when motion is allowed (00.2.D). */
+  pointer-events: none; /* @component: Hit-testing off — the ring never catches a click. */
+}
+.capsule-constellation > .capsule[data-capsule="vault-second-brain"] .capsule-day {
+  position: static; /* @layout: Back in the flow: a corner badge has no corner on a circle... */
+  order: -1; /* @layout: ...so the day moves to the top of the stack instead. */
+}
+.capsule-constellation > .capsule[data-capsule="vault-second-brain"] .capsule-volume {
+  color: var(--solar-mint, #a7f3d0); /* @theme: The volume tag in the Exocortex's mint. */
+}
+.capsule-constellation > .capsule[data-capsule="vault-second-brain"] .capsule-lock {
+  margin-top: 6px; /* @layout: A fixed gap: the lock no longer needs to be pushed to the bottom edge (31.3). */
+}
+.capsule-constellation > .capsule[data-capsule="vault-second-brain"]:focus-visible {
+  outline-offset: 12px; /* @component: The keyboard focus ring stands 12px out, clear of the rim and of the dark gap around it. */
 }
 
 .capsule {
@@ -4508,7 +4852,8 @@ volumetric 20-faced polyhedral plasma assembly.
 @group: E — COMPONENT BOOT SEQUENCES // STAGGERED ENTRY
 SUMMARY: This group holds the initialisation keyframes for individual
 components that need their own entry animation: the HUD panel slide-up
-cards, the typewriter cursor blink, and the crystal float.
+cards, the typewriter cursor blink, and the crystal float; and the slow turn
+of the Reactor Core's ring.
 ========================================================================== */
 
 /* @keyframe: E1 — HUD OVERLAY CARD BOOT SEQUENCE */
@@ -4542,6 +4887,16 @@ cards, the typewriter cursor blink, and the crystal float.
   }
   50% {
     transform: translateY(-7px); /* @theme: Geometric transformation — applies translateY(-7px) without affecting document flow. */
+  }
+}
+
+/* @keyframe: E4 — REACTOR CORE RING SPIN
+   @bridge: Turns the dashed casing of the Exocortex core in the menu (11.5.1)
+   and of the Logbook capsule in the vault (31.3.1). It is bound only inside
+   00.2.D, so it never runs for a visitor who asked for reduced motion. */
+@keyframes reactor-ring-spin {
+  to {
+    transform: rotate(360deg); /* @theme: One full turn; the animation starts from the ring's resting angle (0deg). */
   }
 }
 
@@ -4631,7 +4986,9 @@ vault-unseal rises the chamber in; vault-rise lifts the Nav-Gate panel.
 @module: 00.2 — MEDIA QUERIES & SPATIAL ISOLATION ENGINES
 @section: 00.2.A — Desktop Protocol: Large Screens (min-width: 769px)
 @section: 00.2.B — Global Mutation Protocol: Mobile Viewports (max-width: 768px)
+@section: 00.2.B.5 — The Reactor Spine (max-width: 719px)
 @section: 00.2.C — Reduced Motion Protocol (prefers-reduced-motion: reduce)
+@section: 00.2.D — Motion-Permitted Protocol (prefers-reduced-motion: no-preference)
 Purpose: Anchors the adaptive viewport overhauls, split into two strict
 behavioral streams. The Desktop Protocol freezes the dual-column log viewports
 and scroll tunnels, while the Mobile Protocol squashes boundaries into an
@@ -4790,9 +5147,12 @@ Targets the HUD panel grid specifically for tablet-sized viewports.
 ========================================================================== */
 
 @media screen and (max-width: 1024px) {
+  /* @reason: The panel keeps its three columns here. The Reactor Core needs
+     the 3 x 2 table on both sides of the core (11.5.1), and at 1024px each
+     column is still about 320px wide, room enough for Backend's ten links.
+     It folds to one column only below 720px (00.2.B.5). */
   .hud-panel {
-    grid-template-columns: repeat(2, 1fr); /* @layout: Column track definition — divides the grid into columns: repeat(2, 1fr). */
-    padding: 20px; /* @layout: Inner spacing (padding) — 20px on all four sides. */
+    padding: 16px 10px; /* @layout: Inner spacing — 16px top and bottom, 10px left and right; with the cards' 10px side margins the outer cards stand 20px from the side edges, as before. @reason: 16px rather than 20px above and below, so that on a 1024 x 768 screen the Romanian menu, whose labels run longer, still fits without a scrollbar. */
   }
 }
 
@@ -5191,10 +5551,11 @@ Targets the HUD panel grid specifically for tablet-sized viewports.
     padding: 0 2px !important; /* @layout: Inner spacing (padding) — 0 top and bottom, 2px left and right. !important lets it win over competing rules. */
   }
 
+  /* @reason: From 768px down to 720px the Reactor Core keeps its three
+     columns, each about 235px wide. The single column on its spine starts
+     below 720px (00.2.B.5); here only the padding tightens. */
   .hud-panel {
-    grid-template-columns: 1fr; /* @layout: Column track definition — divides the grid into columns: 1fr. */
-    padding: 15px; /* @layout: Inner spacing (padding) — 15px on all four sides. */
-    gap: 12px; /* @layout: Inter-cell gutter — sets spacing between grid/flex children to 12px. */
+    padding: 15px 5px; /* @layout: Inner spacing — 15px top and bottom, 5px left and right; with the cards' 10px side margins the outer cards stand 15px from the edges, as before. */
   }
   .hud-toggle {
     font-size: 0.6rem !important; /* @layout: Character scale — sets text size to 0.6rem !important. Establishes the typographic hierarchy for the component. */
@@ -5329,9 +5690,8 @@ Targets the HUD panel grid specifically for tablet-sized viewports.
     grid-template-columns: repeat(2, 1fr); /* @layout: Column track definition — two cells per row on tablets. */
   }
 
-  .capsule-constellation {
-    grid-template-columns: 1fr; /* @layout: Column track definition — one capsule per row on mobile. */
-  }
+  /* @reason: The capsule constellation keeps its three columns down to 720px,
+     like the menu; its one-column spine lives in 00.2.B.5. */
 
   /* ========================================================================
   @sub-section: B6 — UNDER CONSTRUCTION BANNER COMPRESSION
@@ -5369,6 +5729,111 @@ Targets the HUD panel grid specifically for tablet-sized viewports.
 
 
 /* ==========================================================================
+@section: 00.2.B.5 — THE REACTOR SPINE (max-width: 719px)
+@concept: A phone is too narrow for three columns, so the Reactor Core
+  (11.5.1, 31.3.1) folds into one: the same 3 + core + 3, read top to bottom,
+  threaded on a vertical spine, the middle conduit unrolled. The core is still
+  in the middle, and the order is still the DOM order, so what the eye reads,
+  what Tab reaches and what a screen reader announces stay the same.
+@structure: The desktop conduits (::before of the grid) are switched off.
+  Instead, each item except the last draws the piece of spine under it, with
+  its ::after: a 1px mint line across the 26px gap, plus a port ring at each
+  end that touches a compartment. One pseudo-element holds all three marks,
+  painted as three background layers (the first listed is painted on top):
+    1. a ring at the top end (radial-gradient: dark centre, mint rim);
+    2. a ring at the bottom end;
+    3. the line itself, a 1px-wide linear-gradient down the middle.
+  The core has no ports of its own, so the line above it (from card 3) and
+  the line below it (its own) carry one ring each, at the compartment's end.
+@pedagogy: Why lines in the gaps, rather than one long line behind the whole
+  column? The cards and the sealed capsules are see-through glass: a line
+  behind them would show through every one of them.
+========================================================================== */
+
+@media screen and (max-width: 719px) {
+  .hud-panel,
+  .capsule-constellation {
+    grid-template-columns: 1fr; /* @layout: One column — the seven stand in a single file. */
+    row-gap: 26px; /* @layout: 26px between two items: the length of each piece of spine. */
+  }
+  .hud-panel {
+    padding: 15px; /* @layout: Inner spacing — 15px on all sides; the cards' side margins are dropped below. */
+  }
+  .capsule-constellation {
+    margin: 0 0 32px; /* @layout: No negative side margins: the capsules lose theirs too. 32px below, to the crystal. */
+  }
+  .hud-panel::before,
+  .capsule-constellation::before {
+    display: none; /* @layout: No curved conduits in one column; the spine replaces them. */
+  }
+
+  /* @selector: The same selectors as the placement rules in 11.5.1 and
+     31.3.1, so that, later in the file, these win. */
+  .hud-panel > .hud-volume:nth-child(-n + 3),
+  .hud-panel > .hud-volume:nth-child(n + 5),
+  .capsule-constellation > .capsule:nth-child(-n + 3),
+  .capsule-constellation > .capsule:nth-child(n + 5) {
+    grid-row: auto; /* @layout: Back to automatic placement: each item takes the next row, in DOM order. */
+  }
+  .hud-panel > .hud-volume,
+  .capsule-constellation > .capsule {
+    margin: 0; /* @layout: Full width — no side margins in one column. */
+  }
+  .hud-panel > .hud-volume--core {
+    grid-area: auto; /* @layout: The core joins the single file, 4th of 7, at its desktop size. The selector carries the same weight as the margin rule above and comes after it, so the core's own margin wins. */
+    margin: 8px auto; /* @layout: 8px more air above and below for the dashed ring; auto centres it on the spine. */
+  }
+  .capsule-constellation > .capsule[data-capsule="vault-second-brain"] {
+    grid-area: auto; /* @layout: The Logbook joins the single file, 4th of 7, at its desktop size. */
+    margin: 8px auto; /* @layout: Air for the dashed ring; auto centres it on the spine. */
+  }
+
+  /* @block: THE SPINE — the bottom-row ports of the desktop are switched off;
+     the pieces of spine below draw every port instead. */
+  .hud-panel > .hud-volume:nth-child(n + 5)::before,
+  .capsule-constellation > .capsule:nth-child(n + 5)::before {
+    display: none; /* @layout: The port on a card's top edge now belongs to the piece of spine above it. */
+  }
+  .hud-panel > .hud-volume:not(:last-child)::after,
+  .capsule-constellation > .capsule:not(:last-child)::after {
+    content: ""; /* @component: Generated content — one piece of spine. */
+    position: absolute; /* @layout: Placed against the item above the gap. */
+    top: calc(100% - 4.5px); /* @layout: Starts 4.5px inside the item's bottom edge, so the first ring is centred on that edge. */
+    bottom: auto; /* @layout: Cancels the desktop port's bottom offset (11.5.1). */
+    left: 50%; /* @layout: On the centre line of the column... */
+    width: 9px; /* @layout: ...9px wide, the size of a ring... */
+    margin-left: -4.5px; /* @layout: ...and pulled back by half, so it is centred. */
+    height: calc(26px + 9px); /* @layout: The 26px gap, plus half a ring at each end. */
+    border: 0; /* @component: No border: the rings are painted by the background layers below. */
+    border-radius: 0; /* @component: A plain strip, not a circle. */
+    box-shadow: none; /* @theme: No glow on the strip. */
+    background:
+      radial-gradient(circle at 50% 4.5px, rgb(10, 11, 30) 3.5px, var(--solar-mint) 3.5px 4.5px, transparent 5px),
+      radial-gradient(circle at 50% calc(100% - 4.5px), rgb(10, 11, 30) 3.5px, var(--solar-mint) 3.5px 4.5px, transparent 5px),
+      linear-gradient(rgba(167, 243, 208, 0.32), rgba(167, 243, 208, 0.32)) 50% 0 / 1px 100% no-repeat; /* @theme: The ring at the top end, the ring at the bottom end, the 1px line between them. */
+    z-index: 2; /* @layout: Stacking — above the glass of the item. */
+  }
+  /* @layout: Card 3, above the core: its ring only at the top (its own port);
+     the line runs on past the core's 8px margin, into the core's rim. */
+  .hud-panel > .hud-volume:nth-child(3)::after,
+  .capsule-constellation > .capsule:nth-child(3)::after {
+    height: calc(26px + 8px + 4.5px); /* @layout: The gap, the core's margin, and half a ring. */
+    background:
+      radial-gradient(circle at 50% 4.5px, rgb(10, 11, 30) 3.5px, var(--solar-mint) 3.5px 4.5px, transparent 5px),
+      linear-gradient(rgba(167, 243, 208, 0.32), rgba(167, 243, 208, 0.32)) 50% 0 / 1px 100% no-repeat; /* @theme: One ring, then the line. */
+  }
+  /* @layout: The core, 4th: the line leaves its rim and ends in card 5's port. */
+  .hud-panel > .hud-volume:nth-child(4)::after,
+  .capsule-constellation > .capsule:nth-child(4)::after {
+    top: 100%; /* @layout: Starts on the core's bottom edge: the core has no port. */
+    height: calc(8px + 26px + 4.5px); /* @layout: The core's margin, the gap, and half a ring. */
+    background:
+      radial-gradient(circle at 50% calc(100% - 4.5px), rgb(10, 11, 30) 3.5px, var(--solar-mint) 3.5px 4.5px, transparent 5px),
+      linear-gradient(rgba(167, 243, 208, 0.32), rgba(167, 243, 208, 0.32)) 50% 0 / 1px 100% no-repeat; /* @theme: The line, then one ring. */
+  }
+}
+
+/* ==========================================================================
 @section: 00.2.C — REDUCED MOTION PROTOCOL (prefers-reduced-motion: reduce)
 ==========================================================================
 @reason: Some visitors ask their operating system to reduce motion, because
@@ -5403,4 +5868,25 @@ Targets the HUD panel grid specifically for tablet-sized viewports.
     scroll-behavior: auto !important; /* @reason: Anchor jumps cut instead of gliding across the page. */
   }
 }
+}
+
+/* ==========================================================================
+@section: 00.2.D — MOTION-PERMITTED PROTOCOL (prefers-reduced-motion: no-preference)
+==========================================================================
+@reason: The other half of 00.2.C. New motion aboard is bound only here, for
+  visitors whose system has NOT asked for less motion, so the request is
+  honoured by default rather than undone afterwards. Everything this section
+  animates is already drawn, still, by the rules above: the conduits and the
+  dashed rings read on their own, and the motion only adds to them.
+@bridge: The Reactor Core of the menu (11.5.1) and of the vault (31.3.1).
+========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .hud-panel::before,
+  .capsule-constellation::before {
+    background-image: var(--reactor-conduits-live); /* @theme: Swaps the still conduits for the drawing with pulses sliding toward the core. Only the image changes; size and position stay. */
+  }
+  .hud-volume--core::before,
+  .capsule-constellation > .capsule[data-capsule="vault-second-brain"]::before {
+    animation: reactor-ring-spin 48s linear infinite; /* @theme: The dashed casing turns once every 48s, at an even speed, for as long as the page is open (keyframe E4). */
+  }
 }

@@ -22,6 +22,7 @@ coloana Fișiere dă numele reale.
 | Registrul costurilor | Cât a costat călătoria, rundă cu rundă, la prețurile API-ului: tabelele, totalurile și metoda, ținute de Intendent; rândurile *Jurnalul combustibilului* din jurnal trimit aici | `ledger/cost-ledger.md` / `ledger/cost-ledger-ro.md` |
 | Audituri | Audituri datate, doar în citire, ale întregului repository; fiecare spune ce commit a auditat | `audits/` (doar în engleză) |
 | Ciorne | Ciorne de lucru, nu text final (de exemplu retușul ZILEI 22, punctul 011 din BACKLOG) | `drafts/day22-draft-en.md` / `drafts/day22-draft-ro.md` |
+| Arhiva de design | Prototipuri statice și imagini ale conceptelor de design, păstrate după ce s-a făcut alegerea; `seven-volumes/` ține cele trei concepte pentru șapte volume și spune care a fost construit și de ce | `design/` (fiecare folder are README.md / README-ro.md) |
 | Note | Notele de lucru ale căpitanului, câte o foaie pentru fiecare sursă și fiecare capitol, și biblioteca de resurse (registrul tuturor surselor); materia brută pentru paginile `*-log.html` | `notes/` (vezi propriul README) |
 
 ## Convenții

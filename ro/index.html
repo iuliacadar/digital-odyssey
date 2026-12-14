@@ -280,9 +280,11 @@
       </button>
 
       <!-- @block: OVERLAY-UL DE NAVIGAȚIE HOLOGRAPHIC
-        Un panou glisant cu efect glassmorphism care afișează toate cele 6 volume
-        ale proiectului cu linkurile lor de jurnal. Fiecare volum apare cu o
-        întârziere eșalonată de pornire (vezi CSS .hud-volume:nth-child delays).
+        Un panou glisant cu efect glassmorphism care afișează toate cele 7 volume
+        ale proiectului cu linkurile lor de jurnal: cele șase în tabelul lor de
+        3 x 2, Exocortexul ca miezul rotund dintre cele două rânduri. Fiecare
+        volum apare cu o întârziere eșalonată de pornire, care începe din miez
+        și se răspândește în afară (vezi CSS 11.5).
         Overlay-ul acoperă 70vh pe desktop și ecranul complet pe mobil.
       -->
       <div class="hud-overlay">
@@ -321,6 +323,44 @@
               <li><a href="./backend/documentation-log.html">Jurnal Documentație</a></li>
               <li><a href="./backend/performance-log.html">Jurnal Performanță</a></li>
               <li><a href="./backend/deployment-log.html">Jurnal Deployment</a></li>
+            </ul>
+          </div>
+
+          <!-- @block: VOLUMUL EXOCORTEXUL — MIEZUL REACTORULUI CELOR ȘASE
+            Al șaptelea volum, metodele de studiu: notițele prin care se învață
+            toate celelalte volume. Leagă celelalte punți așa cum Puntea de Date
+            leagă frontend-ul de backend, de aceea nu e desenat ca a șaptea
+            cutie lângă ele, ci ca miezul rotund dintre cele două rânduri, cu
+            câte o conductă spre fiecare dintre cele șase.
+            @structure:
+              [div class="hud-volume hud-volume--core"] este cardul. Este al
+              4-lea dintre cei șapte copii ai lui .hud-panel, după Backend și
+              înaintea Bazelor de Date: mijlocul DOM-ului, așa că Tab și un
+              cititor de ecran ajung la el între rândul de sus și cel de jos,
+              acolo unde îl găsește și ochiul. Modificatorul hud-volume--core
+              face cardul comun rotund și mentă și îl așază în centrul grilei
+              (style.css 11.5.1); secvența de pornire începe cu el (style.css
+              11.5).
+              [h3 class="hud-volume-title"] "Exocortexul" este numele volumului.
+              [p class="hud-core-kicker"] "leagă toate cele șase" spune la ce
+              folosește miezul. E text adevărat, așa că un cititor de ecran îl
+              citește și el, între nume și link.
+              [a href="./second-brain/second-brain-log.html"] deschide singurul
+              jurnal al volumului. "./" este ro/, folderul acestui index.html,
+              deci calea ajunge la ro/second-brain/second-brain-log.html.
+              "Jurnal Second Brain" urmează eticheta "Jurnal <temă>" a fiecărui
+              link din HUD; "Second Brain" este termenul lui Forte și rămâne în
+              engleză.
+            @reason:
+              Conductele și porturile lor sunt desenate de pseudo-elemente CSS
+              (style.css 11.5.1), nu de elemente de aici: sunt decor, așa că
+              HTML-ul ține doar cele șapte volume.
+          -->
+          <div class="hud-volume hud-volume--core">
+            <h3 class="hud-volume-title">Exocortexul</h3>
+            <p class="hud-core-kicker">leagă toate cele șase</p>
+            <ul class="hud-log-links">
+              <li><a href="./second-brain/second-brain-log.html">Jurnal Second Brain</a></li>
             </ul>
           </div>
 
@@ -379,7 +419,7 @@
     <div class="navbar-spacer"></div>
     <!-- @concept:
       Navbar-ul are acum două stări: restrâns (doar logo + buton de comutare) și
-      expandat (overlay-ul holografic cu toate cele 6 volume). Acest lucru menține
+      expandat (overlay-ul holografic cu toate cele 7 volume). Acest lucru menține
       puntea de comandă curată, făcând în același timp fiecare sector accesibil
       într-o singură atingere.
     -->
@@ -825,6 +865,55 @@
           <h3>Linia de Comandă</h3>
           <p>Consola de zbor — shell-ul Linux, comenzile și pipe-urile sale și interfața text care conduce întreaga navă de la un singur prompt.</p>
           <a href="./delivery/command-line-log.html" class="archive-link">Accesează Jurnalul Detaliat</a>
+        </article>
+      </section>
+
+      <!-- @structure: DIVIZOR COSMIC
+        @reason:
+          <hr> creează o pauză tematică între secțiunile majore. Aici desparte
+          Puntea de Livrare de anexa Exocortexului de dedesubt, așa cum un
+          divizor desparte anexa Punții de Date de vecinii ei.
+      -->
+      <hr class="cosmic-divider" />
+
+      <!-- @block: SECȚIUNEA EXOCORTEXUL — AL ȘAPTELEA VOLUM
+        @theme:
+          Exocortexul este al doilea volum-anexă al navei: metodele de studiu,
+          notițele prin care se învață toate celelalte volume. Leagă toate
+          celelalte punți așa cum Puntea de Date leagă Peisajul Frontend de
+          Sectorul Backend, de aceea urmează tiparul punții (o secțiune-anexă,
+          un chenar punctat, un h2 colorat, divizoare cosmice), în solar-mint,
+          culoarea navei pentru fluxurile constante de date.
+          Vine ultimul pe pagină, după Puntea de Livrare: o pagină se citește
+          de sus în jos, așa că aici anexa încheie șirul. În meniul Punții de
+          Comandă, un tabel cu două dimensiuni, stă în schimb în centru, ca
+          miezul în care sunt conectate cele șase.
+        @structure:
+          [section id="second-brain" class="exocortex-volume"] este volumul.
+          Id-ul este slug-ul volumului, același cuvânt ca folderul lui
+          (second-brain/), deci un link spre index.html#second-brain ajunge
+          aici. Clasa îi dă rama mentă de anexă (style.css 25.4).
+          [header class="category-header"] ține h2-ul, numele volumului, și un
+          [p] de un rând care spune la ce folosește volumul.
+          [article id="second-brain-log" class="log-entry"] este singura fișă:
+          [h3] "Second Brain", subiectul jurnalului; [p] descrierea ei, întâi o
+          stație a navei, apoi ce cuprinde jurnalul; și link-ul de arhivă, care
+          deschide ro/second-brain/second-brain-log.html ("./" este ro/,
+          folderul acestui index.html).
+        @reason:
+          Jurnalul însuși este încă o punte provizorie, iar pagina lui o spune
+          cu un banner „În Construcție"; această fișă doar trimite spre el.
+      -->
+      <section id="second-brain" class="exocortex-volume">
+        <header class="category-header">
+          <h2>Exocortexul</h2>
+          <p>O memorie ținută în afara craniului — notițele prin care se învață toate celelalte punți.</p>
+        </header>
+
+        <article id="second-brain-log" class="log-entry">
+          <h3>Second Brain</h3>
+          <p>Cartoteca căpitanului — Obsidian, Zettelkasten-ul, PARA și CODE, și meșteșugul de a face din fiecare lecție notițe care pot fi regăsite.</p>
+          <a href="./second-brain/second-brain-log.html" class="archive-link">Accesează Jurnalul Detaliat</a>
         </article>
       </section>
     </main>

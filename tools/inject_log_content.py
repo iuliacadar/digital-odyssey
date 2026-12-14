@@ -65,6 +65,14 @@ TARGETS = {
     #    Under Construction banner. Its five shells are exactly the shape
     #    LOG_TEXT_RE below matches.
     "commandline": "delivery/command-line-log.html",
+    #  @reason: the Second Brain Log, the one page of the seventh volume, the
+    #    Exocortex. The key "secondbrain" is the topic name a content file uses
+    #    ({"secondbrain": {"en": [...], "ro": [...]}}); the value reaches both
+    #    en/second-brain/second-brain-log.html and its ro/ twin. Until a content
+    #    file carries the key, main() prints "secondbrain: no content, skipped"
+    #    and leaves the page as it is: four Lorem shells plus the Under
+    #    Construction banner, each shell the shape LOG_TEXT_RE below matches.
+    "secondbrain": "second-brain/second-brain-log.html",
 }
 
 #  @reason: Matches a log-text div holding a single Lorem-ipsum paragraph.

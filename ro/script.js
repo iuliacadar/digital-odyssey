@@ -869,7 +869,7 @@ document.addEventListener("DOMContentLoaded", () => {
   //  Exemplu: /digital-odyssey/en/frontend/html-log.html -> frontend/html-log
   const path = window.location.pathname.replace(/\/$/, ""); // Îndepărtează întâi orice bară finală, ca regexul să pornească curat.
   const match = path.match(
-    /\/(frontend|backend|database|data-bridge|ux|delivery)\/([^/]+?)\.html$/,
+    /\/(frontend|backend|database|data-bridge|ux|delivery|second-brain)\/([^/]+?)\.html$/,
   );
   let currentWaypoint = null; // Păstrează numele lizibil al acestei pagini, sau null dacă pagina nu e un punct de reper.
 
@@ -1134,8 +1134,14 @@ document.addEventListener("DOMContentLoaded", () => {
           : passed
             ? "ripening"  // quiz făcut, timpul încă scurt.
             : "sealed";   // altfel: blocat.
+        //  O capsulă poate intra în manifest înainte să-i fie scrisă Nav-Gate-ul:
+        //  întâi carcasa (titlu, teaser, ore-navă), quizul abia când există
+        //  notițele ei. Fără quiz nu există nicio cheie întâi de întors, așa
+        //  că lacătul spune asta, în loc să promită un test care încă nu e acolo.
         const lockLabel = // Text lizibil al lacătului, potrivit cu starea.
-          !passed && !ripened
+          !cap.quiz
+            ? `${lang === "ro" ? "POARTĂ ÎN LUCRU" : "GATE NOT YET FORGED"}`
+            : !passed && !ripened
             ? `${lang === "ro" ? "CHEIE DUALĂ: test + timp" : "DUAL KEY: quiz + time"}`
             : !passed
               ? `${lang === "ro" ? "TEST NECESAR" : "QUIZ REQUIRED"}`
@@ -1169,7 +1175,19 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    //  Cazul 2: quizul încă netrecut — deschide Nav-Gate-ul.
+    //  Cazul 2a: niciun quiz scris încă — nu există nicio poartă de deschis.
+    //  Garda stă înaintea lui openNavGate(), care citește cap.quiz.title și
+    //  ar arunca un TypeError pe o capsulă fără quiz.
+    if (!passed && !cap.quiz) {
+      setSleeperStatus(
+        lang === "ro"
+          ? "POARTA ACESTEI CAPSULE ÎNCĂ SE FĂUREȘTE — testul ei așteaptă notițele căpitanului. Întoarce-te când volumul are primele pagini."
+          : "THIS CAPSULE'S GATE IS STILL BEING FORGED — its test waits for the captain's notes. Return when the volume has its first pages.",
+      );
+      return;
+    }
+
+    //  Cazul 2b: quizul încă netrecut — deschide Nav-Gate-ul.
     if (!passed) {
       openNavGate(cap); // Cheia întâi încă lipsește: dă testul.
       return;

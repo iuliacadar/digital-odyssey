@@ -194,6 +194,158 @@
 			]
 		},
 		{
+			"id": "vault-data-bridge",
+			"volume": "data-bridge",
+			"day": "DAY 22",
+			"status": "pending",
+			"requiredShipHours": 4,
+			"title": {
+				"en": "The Encrypted Ferry",
+				"ro": "Luntrea Încifrată"
+			},
+			"teaser": {
+				"en": "Charon, revised for a newer age — the bridge between frontend and data systems. The cargo hold of this volume is still being loaded.",
+				"ro": "Charon, updatat pentru o nouă eră — puntea dintre frontend și sistemele de date. Cala acestui volum este încă în curs de încărcare."
+			},
+			"quiz": {
+				"title": {
+					"en": "Nav-Gate: Volume IV — Data Bridge",
+					"ro": "Poartă de Navigație: Volumul IV — Puntea de Date"
+				},
+				"passThreshold": 4,
+				"questions": [
+					{
+						"q": {
+							"en": "What does JSON stand for?",
+							"ro": "Ce înseamnă JSON?"
+						},
+						"options": [
+							{
+								"en": "JavaScript Object Notation",
+								"ro": "JavaScript Object Notation"
+							},
+							{
+								"en": "Java Standard Output Network",
+								"ro": "Java Standard Output Network"
+							},
+							{
+								"en": "Joint Script Ordering Notation",
+								"ro": "Joint Script Ordering Notation"
+							},
+							{
+								"en": "Json Syntax Object Naming",
+								"ro": "Json Syntax Object Naming"
+							}
+						],
+						"correct": 0
+					},
+					{
+						"q": {
+							"en": "Which is valid JSON?",
+							"ro": "Care este JSON valid?"
+						},
+						"options": [
+							{
+								"en": "{name: \"ship\"}",
+								"ro": "{name: \"ship\"}"
+							},
+							{
+								"en": "{\"name\": \"ship\"}",
+								"ro": "{\"name\": \"ship\"}"
+							},
+							{
+								"en": "{name: ship}",
+								"ro": "{name: ship}"
+							},
+							{
+								"en": "(\"name\": \"ship\")",
+								"ro": "(\"name\": \"ship\")"
+							}
+						],
+						"correct": 1
+					},
+					{
+						"q": {
+							"en": "What does JSON.stringify() do?",
+							"ro": "Ce face JSON.stringify()?"
+						},
+						"options": [
+							{
+								"en": "Converts a JavaScript object into a JSON string",
+								"ro": "Convertește un obiect JavaScript într-un string JSON"
+							},
+							{
+								"en": "Parses a JSON string into an object",
+								"ro": "Parsează un string JSON într-un obiect"
+							},
+							{
+								"en": "Minifies HTML",
+								"ro": "Minimifică HTML"
+							},
+							{
+								"en": "Validates SQL",
+								"ro": "Validează SQL"
+							}
+						],
+						"correct": 0
+					},
+					{
+						"q": {
+							"en": "JSON is built on which fundamental structure?",
+							"ro": "Pe ce structură fundamentală este construit JSON?"
+						},
+						"options": [
+							{
+								"en": "XML tags",
+								"ro": "Etichete XML"
+							},
+							{
+								"en": "Key-value pairs",
+								"ro": "Perechi cheie-valoare"
+							},
+							{
+								"en": "SQL rows",
+								"ro": "Rânduri SQL"
+							},
+							{
+								"en": "CSS rules",
+								"ro": "Reguli CSS"
+							}
+						],
+						"correct": 1
+					},
+					{
+						"q": {
+							"en": "What does JSON.parse() return?",
+							"ro": "Ce întoarce JSON.parse()?"
+						},
+						"options": [
+							{
+								"en": "A JSON string",
+								"ro": "Un string JSON"
+							},
+							{
+								"en": "A JavaScript value or object",
+								"ro": "O valoare sau un obiect JavaScript"
+							},
+							{
+								"en": "A file handle",
+								"ro": "Un handle de fișier"
+							},
+							{
+								"en": "undefined",
+								"ro": "undefined"
+							}
+						],
+						"correct": 1
+					}
+				]
+			},
+			"days": [
+				"DAY 22"
+			]
+		},
+		{
 			"id": "vault-backend",
 			"volume": "backend",
 			"day": "DAY 23 – 26",
@@ -352,6 +504,23 @@
 			]
 		},
 		{
+			"id": "vault-second-brain",
+			"volume": "second-brain",
+			"day": "DAY ??",
+			"status": "pending",
+			"requiredShipHours": 7,
+			"journalSection": null,
+			"title": {
+				"en": "The Navigator's Logbook",
+				"ro": "Jurnalul de Bord al Navigatorului"
+			},
+			"teaser": {
+				"en": "A memory kept outside the skull, through which every other hold is read. The logbook lies open; its first page waits for the first lesson.",
+				"ro": "O memorie ținută în afara craniului, prin care se citesc toate celelalte cale. Jurnalul stă deschis; prima lui pagină așteaptă prima lecție."
+			},
+			"days": []
+		},
+		{
 			"id": "vault-database",
 			"volume": "database",
 			"day": "DAY ??",
@@ -506,158 +675,6 @@
 				]
 			},
 			"days": []
-		},
-		{
-			"id": "vault-data-bridge",
-			"volume": "data-bridge",
-			"day": "DAY 22",
-			"status": "pending",
-			"requiredShipHours": 4,
-			"title": {
-				"en": "The Encrypted Ferry",
-				"ro": "Luntrea Încifrată"
-			},
-			"teaser": {
-				"en": "Charon, revised for a newer age — the bridge between frontend and data systems. The cargo hold of this volume is still being loaded.",
-				"ro": "Charon, updatat pentru o nouă eră — puntea dintre frontend și sistemele de date. Cala acestui volum este încă în curs de încărcare."
-			},
-			"quiz": {
-				"title": {
-					"en": "Nav-Gate: Volume IV — Data Bridge",
-					"ro": "Poartă de Navigație: Volumul IV — Puntea de Date"
-				},
-				"passThreshold": 4,
-				"questions": [
-					{
-						"q": {
-							"en": "What does JSON stand for?",
-							"ro": "Ce înseamnă JSON?"
-						},
-						"options": [
-							{
-								"en": "JavaScript Object Notation",
-								"ro": "JavaScript Object Notation"
-							},
-							{
-								"en": "Java Standard Output Network",
-								"ro": "Java Standard Output Network"
-							},
-							{
-								"en": "Joint Script Ordering Notation",
-								"ro": "Joint Script Ordering Notation"
-							},
-							{
-								"en": "Json Syntax Object Naming",
-								"ro": "Json Syntax Object Naming"
-							}
-						],
-						"correct": 0
-					},
-					{
-						"q": {
-							"en": "Which is valid JSON?",
-							"ro": "Care este JSON valid?"
-						},
-						"options": [
-							{
-								"en": "{name: \"ship\"}",
-								"ro": "{name: \"ship\"}"
-							},
-							{
-								"en": "{\"name\": \"ship\"}",
-								"ro": "{\"name\": \"ship\"}"
-							},
-							{
-								"en": "{name: ship}",
-								"ro": "{name: ship}"
-							},
-							{
-								"en": "(\"name\": \"ship\")",
-								"ro": "(\"name\": \"ship\")"
-							}
-						],
-						"correct": 1
-					},
-					{
-						"q": {
-							"en": "What does JSON.stringify() do?",
-							"ro": "Ce face JSON.stringify()?"
-						},
-						"options": [
-							{
-								"en": "Converts a JavaScript object into a JSON string",
-								"ro": "Convertește un obiect JavaScript într-un string JSON"
-							},
-							{
-								"en": "Parses a JSON string into an object",
-								"ro": "Parsează un string JSON într-un obiect"
-							},
-							{
-								"en": "Minifies HTML",
-								"ro": "Minimifică HTML"
-							},
-							{
-								"en": "Validates SQL",
-								"ro": "Validează SQL"
-							}
-						],
-						"correct": 0
-					},
-					{
-						"q": {
-							"en": "JSON is built on which fundamental structure?",
-							"ro": "Pe ce structură fundamentală este construit JSON?"
-						},
-						"options": [
-							{
-								"en": "XML tags",
-								"ro": "Etichete XML"
-							},
-							{
-								"en": "Key-value pairs",
-								"ro": "Perechi cheie-valoare"
-							},
-							{
-								"en": "SQL rows",
-								"ro": "Rânduri SQL"
-							},
-							{
-								"en": "CSS rules",
-								"ro": "Reguli CSS"
-							}
-						],
-						"correct": 1
-					},
-					{
-						"q": {
-							"en": "What does JSON.parse() return?",
-							"ro": "Ce întoarce JSON.parse()?"
-						},
-						"options": [
-							{
-								"en": "A JSON string",
-								"ro": "Un string JSON"
-							},
-							{
-								"en": "A JavaScript value or object",
-								"ro": "O valoare sau un obiect JavaScript"
-							},
-							{
-								"en": "A file handle",
-								"ro": "Un handle de fișier"
-							},
-							{
-								"en": "undefined",
-								"ro": "undefined"
-							}
-						],
-						"correct": 1
-					}
-				]
-			},
-			"days": [
-				"DAY 22"
-			]
 		},
 		{
 			"id": "vault-ux",

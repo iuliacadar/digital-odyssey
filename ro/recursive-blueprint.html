@@ -271,7 +271,7 @@
       </button>
 
       <!-- @block: OVERLAY-UL DE NAVIGAȚIE HOLOGRAPHIC
-        Același panou ca pe pagina index — toate cele 6 volume cu linkurile
+        Același panou ca pe pagina index — toate cele 7 volume cu linkurile
         de jurnal. Pagina recursive folosește același HUD pentru ca echipajul
         să nu se simtă niciodată pierdut: poate teletransporta în orice sector
         direct din sala motoarelor.
@@ -330,6 +330,33 @@
               </li>
               <li>
                 <a href="./backend/deployment-log.html">Jurnal Deployment</a>
+              </li>
+            </ul>
+          </div>
+          <!-- @block: VOLUMUL EXOCORTEXUL — MIEZUL REACTORULUI CELOR ȘASE
+            Al șaptelea volum, metodele de studiu, același miez pe care îl
+            poartă index.html: al 4-lea dintre cei șapte copii ai lui
+            .hud-panel, între Backend și Bazele de Date, așa că Tab și un cititor
+            de ecran ajung la el între cele două rânduri, iar secvența de pornire
+            începe cu el (style.css 11.5).
+            [div class="hud-volume hud-volume--core"] adaugă modificatorul care
+            face cardul rotund și îl așază în centrul grilei, cu cele șase
+            conducte în jur (style.css 11.5.1). Pe această pagină cardurile
+            poartă chihlimbar (style.css 30.11); miezul își păstrează și aici
+            menta, pentru că 30.11 îi dă înapoi marginea și titlul mentă.
+            [p class="hud-core-kicker"] "leagă toate cele șase" este legenda
+            miezului.
+            [a href="./second-brain/second-brain-log.html"] este relativ la
+            folderul acestei pagini (ro/), deci deschide
+            ro/second-brain/second-brain-log.html; "Jurnal Second Brain" este
+            eticheta pe care o folosește și celălalt HUD.
+          -->
+          <div class="hud-volume hud-volume--core">
+            <h3 class="hud-volume-title">Exocortexul</h3>
+            <p class="hud-core-kicker">leagă toate cele șase</p>
+            <ul class="hud-log-links">
+              <li>
+                <a href="./second-brain/second-brain-log.html">Jurnal Second Brain</a>
               </li>
             </ul>
           </div>
@@ -522,7 +549,7 @@
           <h2 class="panel-title">Fluxul Brut al Codului Sursă</h2>
 
           <!-- @block: CONSOLA DE SELECȚIE FIȘIERE
-            O consolă derulantă orizontal care listează toate cele 33 de fișiere
+            O consolă derulantă orizontal care listează toate cele 34 de fișiere
             ale proiectului grupate pe volume. Fiecare buton poartă un atribut
             data-path pe care JavaScript îl citește prin Fetch API pentru a
             prelua și afișa codul sursă. Primul tab (recursive-blueprint.html)
@@ -682,6 +709,32 @@
             -->
             <button class="tab-btn" data-path="delivery/command-line-log.html">
               command-line-log.html
+            </button>
+
+            <!-- EXOCORTEX -->
+            <!-- @file:
+              Grupul celui de-al șaptelea volum, ultimul din bandă, așa cum
+              Exocortexul este ultimul în HUD și pe index.html.
+              [span class="volume-label"] "EXOCORTEX" este eticheta grupului,
+              cu aceleași majuscule ca celelalte etichete de volum; e text
+              simplu, nu un control, deci Tab îl sare.
+              [button class="tab-btn" data-path="second-brain/second-brain-log.html"]
+              preia ro/second-brain/second-brain-log.html (relativ la folderul
+              acestei pagini, ro/) și îl afișează ca text brut, cu tot cu
+              comentarii. MECANISMUL 08 din script.js îl gestionează prin
+              singurul ascultător de clic delegat al consolei, deci tabul nu are
+              nevoie de JavaScript propriu.
+              @reason:
+                Consola este un singur rând care nu se împachetează niciodată
+                (white-space: nowrap, overflow-x: auto), deci grupul nou
+                prelungește derularea orizontală în loc să înceapă un rând nou.
+            -->
+            <span class="volume-label">EXOCORTEX</span>
+            <button
+              class="tab-btn"
+              data-path="second-brain/second-brain-log.html"
+            >
+              second-brain-log.html
             </button>
           </div>
 

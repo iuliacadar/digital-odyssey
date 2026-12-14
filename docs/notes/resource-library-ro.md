@@ -380,6 +380,21 @@ Ce acoperă fiecare:
 | Deploy a Website with Netlify | Scrimba / Coursera | Curs | https://www.coursera.org/learn/how-to-deploy-with-netlify | gratuit | coadă | — |
 | GitLab CI/CD learning path | GitLab University | Curs | https://university.gitlab.com/pages/ci-cd-content | gratuit | coadă | — |
 
+## Exocortexul — metode de studiu (the second brain)
+
+Al șaptelea volum: felul în care se învață celelalte șase. Coloana vertebrală:
+zettelkasten.de și Obsidian Help. *Building a Second Brain* rămâne de
+referință; LLM Wiki e lectură de ziua a șaptea, alături de Clark & Chalmers,
+pe raftul de filozofie al Punții Umanioarelor (deocamdată doar în varianta
+engleză a acestei biblioteci).
+
+| Resursa | Autor / Canal | Felul | Unde | Acces | Stare | Fișă de note |
+|---|---|---|---|---|---|---|
+| Building a Second Brain (2022): ce înveți se adună, se rânduiește și devine lucru făcut (PARA: https://fortelabs.com/blog/para/ · CODE: https://fortelabs.com/blog/basboverview/) | Tiago Forte (Atria / Simon & Schuster, 2022) | Carte | https://www.buildingasecondbrain.com/book | cumpărare / împrumut (bibliotecă); articolele PARA și CODE sunt gratuite | coadă | — |
+| Introduction to the Zettelkasten Method: cutia cu fișe a lui Luhmann, notițe atomice, legături, de ce funcționează | Sascha Fast și Christian Tietze (zettelkasten.de) | Articol | https://zettelkasten.de/introduction/ | gratuit | coadă | — *Notă:* *How to Take Smart Notes* (2017) de Sönke Ahrens e cartea care a făcut metoda cunoscută în lumea anglofonă și vorbește despre scrisul care pornește *din* lectură; de citit după această introducere, dacă fișele prind rădăcini (https://www.soenkeahrens.de/en/takesmartnotes). |
+| Obsidian Help: manualul oficial (vaults, links, backlinks, graph view, core plugins) | Obsidian | Documentație | https://help.obsidian.md/ | gratuit | coadă | — |
+| LLM Wiki: un „idea file” pentru o bază de cunoștințe personală pe care un agent LLM o construiește și o întreține în Markdown | Andrej Karpathy | Articol (idea file, gist) | https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f | gratuit | coadă | — |
+
 ---
 
 ## Puntea Umanioarelor — ficțiune în care mașina e intriga

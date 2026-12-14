@@ -26,6 +26,7 @@
 | DAY 41 | Wednesday 2026-11-11 → Tuesday 2026-11-17, written later. The captain's rule "everything goes into the journal", 2026-11-18. The handbook request, Wednesday the 11th (2026-11-11), heading 15:02. The `---` line since 5 August (2026-08-05). The primer for visitors, Tuesday (2026-11-17) 16:18. The captain's notes on the primer, the 17th (2026-11-17). | `70fb8b5` 2026-08-05 17:13 · `75b324e` 2026-11-11 17:08 · `cb257b7` 17:13 · PR #17, #18 | EN L3542, 3544, 3546, 3548, 3566, 3572, 3574, 3576 · RO L3572, 3574, 3576, 3578, 3598, 3604, 3606, 3608 |
 | DAY 42 | Wednesday 2026-11-18, 16:50 → 21:59. | `08551fb` 2026-11-18 18:01 · `65170a3` 18:15 · `5d7ef46` 21:57 · PR #19 | EN L3598, 3600 · RO L3632, 3634 |
 | DAY 43 | Thursday 2026-11-19, 14:30 → 20:53. The Record: PR #20 merged 2026-11-19; PR #21 merged 2026-11-20. | PR #20, #21, #22 | EN L3654, 3656, 3704 · RO L3690, 3692, 3740 |
+| DAY 44 | Saturday 2026-12-12: the captain's words for the seventh volume and her *"All recommended."* ("the day before"). Sunday 2026-12-13, 01:41 → after 02:00: the two commits on `seventh-volume`, then this entry. | `92e1724` 2026-12-13 01:41 · `2dbe734` 02:00 · PR #34 | EN L3712, 3720 · RO L3748, 3756 |
 
 ## 2. Every removed date, line by line
 

@@ -336,6 +336,42 @@ La momentul redactării, URL-urile canonice din `og:url` și `link[rel=canonical
 
 ---
 
+### 018 — Jurnal Second Brain: primul conținut, după lecția de Obsidian
+
+**Titlu:** Jurnal Second Brain: primul conținut, după lecția de Obsidian
+
+**Descriere:** Al șaptelea volum, Exocortexul (metode de studiu: Obsidian, the second brain, luatul notițelor), intră ca structură goală, la fel ca Jurnalul Liniei de Comandă: `second-brain/second-brain-log.html` în EN și RO, cu bannerul „În Construcție". Primele lui zile se scriu din notițele ei, după lecția de Obsidian cu Prof. Ada și după cele ~6 h încărcate în față din `docs/CURRICULUM-ro.md` §3 „Continuu — Exocortexul”.
+
+**Status:** Planificat
+**Prioritate:** Medie
+**Fază:** Crearea conținutului, după lecția de Obsidian
+
+**Fișiere afectate:** `en/second-brain/second-brain-log.html`, `ro/second-brain/second-brain-log.html`
+
+**Condiții de finalizare:**
+- fiecare zi de pe pagină poartă proza ei reală, în EN și RO;
+- `tools/check-uc-banner.py` raportează ambele pagini drept CONTENT, fără niciun banner rămas.
+
+---
+
+### 019 — Testul Nav-Gate al celei de-a șaptea capsule, *Jurnalul de Bord al Navigatorului*
+
+**Titlu:** Testul Nav-Gate al celei de-a șaptea capsule
+
+**Descriere:** A șaptea capsulă din seif (`vault-second-brain` în `shared/data/vault-transmissions.json`) intră ca o simplă carcasă: `DAY ??`, `pending`, 7 ore-navă și fără cheia `quiz`. Testul ei Nav-Gate rămâne datorat: cinci întrebări, EN + RO, după forma testelor celorlalte capsule, scrise din notițele ei abia după ce 018 are conținut, nu înainte.
+
+**Status:** Planificat
+**Prioritate:** Medie
+**Fază:** După 018
+
+**Fișiere afectate:** `shared/data/vault-transmissions.json`
+
+**Condiții de finalizare:**
+- capsula poartă un `quiz` cu `title`, `passThreshold` și întrebările lui, în EN și RO;
+- întrebările verifică ce spun notițele ei.
+
+---
+
 ## Implementat
 
 Mută aici itemii finalizați, păstrând data și o scurtă notă despre ce s-a schimbat.

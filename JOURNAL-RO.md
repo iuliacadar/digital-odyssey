@@ -3740,3 +3740,73 @@ Leviathanul, inel după inel, așeză în ziua aceea inelul *drumului invers*: i
 *Registru, ținut de Scrib: PR #20, cele 23 de pagini de log românești (ramura `ro-log-reason-comments`, unit în ZIUA 43); verificarea ciornelor, cardul `t_ad5e95c8` (KEEP, BACKLOG 011); recenziile structurii, cardurile `t_c975e8cf` și `t_791fd940`; cele șase capsule, cardul `t_499b6977`; legătura spre tot jurnalul scoasă, PR #22; registrul DECISIONS, PR #21 (unit a doua zi).*
 
 *Jurnalul combustibilului, ținut de Intendent. Fiecare card al zilei a avut plafonul lui: 1,50 dolari pentru ciorne, câte 1 dolar pentru fiecare recenzie a structurii, 2,50 dolari pentru această intrare. Cât au costat cu adevărat se va număra în registru, `docs/ledger/cost-ledger-ro.md`.*
+
+---
+
+# ZIUA 44 — Al șaptelea compartiment, care nu e o încăpere
+
+*Jurnal ținut de: Scribul · socoteala navei: noaptea în care s-a deschis al șaptelea compartiment, 01:41 → după 02:00*
+
+În ZIUA 08 căpitanul a împărțit nava în volume, fiecare după gravitatea lui didactică, și a încheiat pagina cu o frază pe care o țin minte: *Fiecare volum respiră diferit, pentru că fiecare domeniu învață diferit.* Atunci nu se învățase încă nicio lecție în vreunul dintre ele. Acesta e argumentul ei pentru pagina de față, și e un argument bun. Un compartiment poate fi descris înainte să-i sosească marfa. Ce rost are și de ce are forma pe care o are nu trebuie să aștepte notițele.
+
+Așadar aceasta e o zi de tehnică, în felul ZILEI 08, pentru singurul compartiment pe care ZIUA 08 nu l-a avut.
+
+## De ce un al șaptelea
+
+Cu o zi înainte, căpitanul a cerut un al șaptelea volum, pentru felul în care învață ea: Obsidian, the second brain, meșteșugul notițelor. A dat două motive, și ele sunt tot dosarul. *„It connects all the other decks, the way the Data Bridge connects frontend and backend.”* Le leagă pe toate celelalte, cum leagă Puntea de Date frontend-ul de backend. Și: *„it's how I learn everything else”*, așa învăț tot restul.
+
+Fiecare dintre cele șase compartimente ține câte o materie. HTML se învață în Peisajul Frontend, SQL în Vidul Bazelor de Date, Git pe Puntea de Livrare. Niciunul nu ține lucrul care învață. Fiecare notiță a studentei, de pe fiecare punte, ajunge undeva, iar acel undeva nu avea loc pe hartă. Stătea într-un dosar pe laptopul ei, în Obsidian, programul al cărui manual ea l-a numit *tubul de oxigen* (ZIUA 40). O navă care predă cum e construită și nu spune niciodată cum învață căpitanul ei și-a lăsat pe dinafară propria metodă.
+
+## Nu e o încăpere
+
+Cele șase compartimente sunt încăperi. Intri în Peisajul Frontend și carena e în jurul tău; intri în Vidul Bazelor de Date și rafturile sunt acolo. Al șaptelea nu e așa. Nu e o materie. E partea din mintea căpitanului pe care ea o ține în afara craniului.
+
+Numele o spune. **Exocortexul** e cuvântul science-fiction-ului pentru un creier din afară: memorie și gândire purtate de o unealtă, nu de corp. În 1998, doi filozofi, Andy Clark și David Chalmers, i-au dat aceleiași idei o formă sobră în *The Extended Mind*: când un carnet face pentru cineva ce i-ar face memoria, carnetul e, pentru clipa aceea, parte din minte. Tiago Forte îi spune *second brain*. Nava îi spune **Exocortexul**, iar în engleză **The Exocortex**.
+
+Nava avea deja un cortex. În ZIUA 12, planul recursiv, Motorul Autognostic, s-a numit pe sine *„cortexul neural al navei dezgolit”*: vasul care își citește propriul cod. Exocortexul e cealaltă jumătate a frazei. Motorul e felul în care nava se cunoaște pe sine. Exocortexul e felul în care căpitanul cunoaște tot restul.
+
+## Cum le leagă pe cele șase
+
+Puntea de Date leagă două punți, interfața și datele, iar JSON-ul trece dintr-una în alta. Exocortexul le leagă pe toate șase, dar nu stă între ele. Stă lângă fiecare. O notiță despre box model ține de Peisajul Frontend; aceeași notiță, legată de una despre contrast, ține și de Laboratorul UX. Într-o cartotecă o notiță nu are un singur raft. Are legături, iar legăturile sunt tot rostul ei.
+
+De aceea, în curriculum, nu e o fază. Fazele vin una după alta, iar volumul acesta merge alături de toate. E un rând **Continuu**, ca Livrarea: vreo douăzeci și cinci de ore, vreo șase dintre ele în săptămâna de după lecția studentei cu Profesoara, apoi cam o oră pe săptămână până în săptămâna 30, petrecută cu notițele însele, nu cu cititul despre notițe. Nu închide nicio poartă. Nicio fază nu-l așteaptă, pentru că fiecare fază se folosește deja de el.
+
+## Unde stă, exact
+
+Pereții unui compartiment au tehnică în ei, iar ZIUA 08 ar vrea-o scrisă.
+
+- **Dosarul.** Volumul locuiește în `en/second-brain/` și `ro/second-brain/`, iar pagina lui e `second-brain-log.html`: *Jurnal Second Brain*, în engleză *Second Brain Log*. Dosarul poartă numele materiei, nu al punții. Un dosar intră în fiecare adresă care trimite în el, iar o adresă se schimbă greu; titlul unei punți se schimbă ușor. Așa că numele ieftin poartă poezia, iar cel scump poartă cuvântul simplu. Slug-ul e `second-brain` peste tot: dosarul, ancora de pe index, raftul din bibliografie, volumul capsulei.
+- **Anexa.** Pe index vine după Puntea de Livrare, dincolo de încă un `hr.cosmic-divider`, după modelul Punții de Date: o `<section>` a ei, o bordură punctată, un titlu colorat. Culoarea nu e chihlimbarul. E `--solar-mint`, `#a7f3d0`, o culoare pe care nava o avea deja, iar ZIUA 00 spune ce înseamnă: *„`solar-mint` e culoarea oxigenului pe o navă avariată.”* Tubul de oxigen a primit culoarea oxigenului. Doar literele titlului se fac mentă; strălucirea roz a titlurilor de punte rămâne. Iar anexa nu tremură. Puntea de Date se scutură puțin, pentru că se întinde peste două teritorii. Exocortexul se întinde peste toate și stă nemișcat. Singura lui mișcare, o strălucire când se apropie o mână, se stinge pentru orice vizitator al cărui `prefers-reduced-motion` cere liniște.
+- **Miezul.** În meniul Command Deck cele șase volume își păstrează tabelul din ZIUA 08, trei pe două: Peisajul Frontend, Puntea de Date și Sectorul Backend sus, Vidul Bazelor de Date, Laboratorul UX și Puntea de Livrare jos. Al șaptelea nu e o a șaptea cutie lângă ele. E un miez rotund în golul dintre cele două rânduri, `grid-area: 2 / 2`, rândul din mijloc și coloana din mijloc: 188 de pixeli în diametru, o margine de mentă, `border-radius: 50%`. Din el pornesc șase conducte, câte una spre un port al fiecărui compartiment, un mic inel de mentă pe marginea dinspre miez. Sunt un singur SVG, desenat în `::before`-ul panoului, așa că nici cititorul de ecran, nici tasta Tab nu le întâlnesc vreodată. Trei sus, miezul, trei jos: șapte devine simetric față de un punct. În HTML miezul e al patrulea dintre cei șapte, cel din mijloc, așa că Tab trece prin rândul de sus, prin miez, apoi prin rândul de jos, în ordinea în care citește ochiul. Când se deschide panoul, miezul se aprinde primul, la 0,05 secunde; apoi cele două volume din coloana lui; apoi cele patru colțuri, la capătul îndepărtat al conductelor. Sub 720 de pixeli cele șapte stau într-o singură coloană, trei, miezul, trei, înșirate pe o axă verticală. Lumina curge pe conducte, iar inelul punctat din jurul miezului face o rotație în 48 de secunde, dar numai pentru vizitatorul al cărui `prefers-reduced-motion` îngăduie mișcarea; nemișcat, desenul spune același lucru. Același miez a fost pus în toate cele patru copii ale panoului: cele două indexuri și cele două planuri recursive.
+- **Raftul.** Bibliografia a primit un al șaptelea raft, **VII. Exocortexul**. Poarta Angajării a trecut la VIII, iar Puntea Umanioarelor la IX. Unde un singur raft nu închidea nicio poartă, acum sunt două.
+- **Pagina.** Jurnalul Second Brain e o punte de așteptare, ca Jurnalul Liniei de Comandă din ZIUA 42: patru sectoare, *Vault-ul Obsidian*, *Cartoteca*, *PARA & CODE* și *Mintea Extinsă*, fiecare cu o zi de așteptare, sub bannerul *În Construcție*.
+
+## Capsula din miez
+
+Seiful are o regulă, iar cuvintele căpitanului pentru ea sunt exacte: numărul capsulelor trebuie să fie același cu numărul volumelor. Șase volume, șase capsule (ZIUA 43). Șapte volume, șapte. A văzut îndată ce ar fi arătat stricat și a spus-o: *„Not the rule is broke here, but the display/design.”* Nu regula e stricată, ci afișajul. Șase capsule stăteau în două rânduri cuminți de câte trei, iar a șaptea ar fi rămas singură la începutul celui de-al treilea.
+
+Așa că a șaptea nu începe un al treilea rând. Cele șase capsule își păstrează cele două rânduri de câte trei, iar a șaptea e miezul dintre ele, rotund și de mentă, legat de toate șase prin conductele meniului. Regulile numără pozițiile, așa că `vault-transmissions.json` înșiră capsulele în ordinea din ZIUA 08, cu Jurnalul de Bord al patrulea. Nimic altceva n-a trebuit mutat: motorul găsește o capsulă după id, niciodată după locul ei în listă. Forma e desenată pentru șapte. Un al optulea volum ar cere un layout nou, nu încă un rând.
+
+Capsula se numește *Jurnalul de Bord al Navigatorului*. E `DAY ??` și `pending`, cere șapte ore-navă și nu are încă un test Nav-Gate. Fiecare poartă se scrie din faptele de temelie ale unui volum, iar faptele volumului acesta vor veni din notițele studentei. Un test scris înaintea lor ar întoarce pe dos drumul invers din ZIUA 43: jocul ar veni înaintea canonului. Așa că pe capsulă scrie **POARTĂ ÎN LUCRU**, iar mâna care bate la ea primește un cuvânt liniștit de la Adormită, nu o poartă.
+
+## Ce va preda
+
+Metodă, nu conținut. Conținutul e al studentei, și încă nu există.
+
+Coloana vertebrală sunt două surse gratuite: **zettelkasten.de**, pentru cartotecă, câte o idee pe notiță și o legătură de la fiecare notiță spre alta; și **Obsidian Help**, pentru unealta însăși, cu vault-urile, legăturile și backlink-urile ei. *Building a Second Brain* al lui Forte stă pe raft ca referință, citită pentru două idei scurte: **PARA**, patru locuri pentru orice notiță (Projects, Areas, Resources, Archives), și **CODE**, patru mișcări pentru orice notiță (Capture, Organize, Distill, Express). Clark și Chalmers sunt lectura zilei a șaptea, când munca săptămânii s-a încheiat: argumentul pentru care toate acestea țin de minte.
+
+Ce va scrie ea acolo, cum va arăta vault-ul ei, care notiță trimite spre care: nimic din toate astea nu e pe pagina de față, pentru că nimic nu s-a întâmplat încă. Totul așteaptă lecția ei cu Profesoara, prof. Ada Itaca. Încăperea e gata înaintea călătoriei, ca prima notiță să aibă unde să aterizeze.
+
+## Încheiere
+
+Așadar ZIUA 44 a deschis un al șaptelea compartiment și n-a umplut nimic din el: câte un dosar în fiecare limbă, un miez între rânduri, legat de toate cele șase, o capsulă în inima seifului, încă un raft și o pagină goală sub un banner. `volume-status.json` rămâne cum a fost din prima zi, zero octeți, până când toate cele șapte volume vor fi scrise în el deodată.
+
+ZIUA 08 s-a încheiat spunând că fiecare volum respiră diferit. Rămâne cum a fost scrisă, pentru că jurnalul acesta e istorie. Dar carena are acum o a șaptea parte, iar a șaptea nu e o încăpere. E cea pe care căpitanul o poartă cu ea în toate celelalte.
+
+Leviathanul, inel după inel, așeză în noaptea aceea inelul *exocortexului*: inelul care spune că o navă care învață are nevoie de o memorie în afara carenei, iar memoria aceea e a căpitanului.
+
+Și nava a navigat mai departe, multe voci și un singur jurnal — și sigiliul în mâna căpitanului.
+
+*Registru, ținut de Scrib: ramura `seventh-volume`; datele și documentele, `92e1724`, 01:41; puntea, paginile ei și fiecare legătură, `2dbe734`, 02:00; această intrare; un singur pull request, pentru sigiliul căpitanului. Cardurile de consultare din spatele numelor și al formelor: `t_8e249940`, `t_0642ef44`, `t_497b3700`.*
+
+*Jurnalul combustibilului, ținut de Intendent. Fiecare card al nopții și-a avut plafonul lui: 4,50 dolari pentru această intrare, cu tot cu citirea întregului jurnal. Cât a costat cu adevărat ține de registru, `docs/ledger/cost-ledger-ro.md`.*
